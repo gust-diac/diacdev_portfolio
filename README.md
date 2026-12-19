@@ -69,3 +69,8 @@ Mantenha apenas fatos verdadeiros e publicos. Nao adicione telefone, endereco, d
 - Suporte a `prefers-reduced-motion`.
 - Canvas leve com pausa fora da tela e limite de densidade de pixels.
 - Sem fontes externas, sem bibliotecas e sem rastreadores.
+
+
+## V2 experience
+
+Original lightweight interaction layer: short boot sequence, HUD cursor on fine pointers, magnetic controls, particle trail, scroll pipeline rail, kinetic headings, ticker, tilt project modules with expandable details, skill scan effects, animated counters, parallax portrait, liquid reveal transitions and streaming-style AI terminal typing. Mobile uses fewer particles and no custom cursor. Reduced motion disables the boot, cursor, canvas and heavy movement while keeping all content and chat available.
