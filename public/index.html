@@ -163,6 +163,101 @@
     .footer-inner{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     .reveal{opacity:0;transform:translateY(28px);transition:opacity .75s ease,transform .75s ease}
     .reveal.visible{opacity:1;transform:none}
+
+    /* V2 experience layer: original lightweight interaction system */
+    body{--scroll:0;--mx:50vw;--my:40vh}
+    .boot{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:radial-gradient(700px 420px at 50% 45%,rgba(0,212,200,.16),transparent 62%),#070a0f;transition:opacity .55s ease,clip-path .7s cubic-bezier(.76,0,.24,1);clip-path:inset(0 0 0 0)}
+    .boot.done{opacity:0;pointer-events:none;clip-path:inset(0 0 100% 0)}
+    .boot-core{width:min(520px,calc(100% - 40px));font-family:var(--mono)}
+    .boot-logo{font-family:var(--display);font-size:clamp(3rem,12vw,7rem);line-height:.85;letter-spacing:-.07em}
+    .boot-logo span{color:transparent;-webkit-text-stroke:1px var(--teal)}
+    .boot-lines{margin-top:26px;color:var(--dim);font-size:.78rem;line-height:2;text-transform:uppercase;letter-spacing:.12em}
+    .boot-lines i{display:block;height:3px;margin-top:18px;background:linear-gradient(90deg,var(--teal),var(--lime));transform-origin:left;animation:bootLoad .85s cubic-bezier(.76,0,.24,1) both}
+    @keyframes bootLoad{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+    .cursor,.cursor-ring{position:fixed;left:0;top:0;z-index:180;pointer-events:none;border-radius:50%;opacity:0;will-change:transform}
+    .cursor{width:8px;height:8px;background:var(--lime);box-shadow:0 0 18px rgba(200,255,61,.8)}
+    .cursor-ring{width:42px;height:42px;border:1px solid rgba(0,212,200,.72);transition:width .22s,height .22s,border-color .22s,background .22s}
+    .cursor-ring::before,.cursor-ring::after{content:"";position:absolute;background:rgba(0,212,200,.65)}
+    .cursor-ring::before{left:50%;top:-7px;width:1px;height:7px}.cursor-ring::after{left:-7px;top:50%;width:7px;height:1px}
+    body.cursor-on .cursor,body.cursor-on .cursor-ring{opacity:1}
+    body.cursor-hot .cursor-ring{width:68px;height:68px;border-color:rgba(200,255,61,.9);background:rgba(200,255,61,.05)}
+    @media(pointer:fine){body.cursor-on,body.cursor-on a,body.cursor-on button,body.cursor-on input{cursor:none}}
+    .progress-rail{position:fixed;right:22px;top:50%;z-index:60;width:34px;height:min(52vh,520px);transform:translateY(-50%);pointer-events:none}
+    .progress-rail svg{width:100%;height:100%;overflow:visible}
+    .progress-rail .rail-bg{fill:none;stroke:rgba(232,237,242,.13);stroke-width:1}
+    .progress-rail .rail-live{fill:none;stroke:url(#railGradient);stroke-width:2;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:calc(100 - var(--scroll) * 100)}
+    .progress-rail circle{fill:#0a0e14;stroke:rgba(232,237,242,.38);transition:fill .25s,stroke .25s,r .25s}
+    .progress-rail circle.active{fill:var(--lime);stroke:var(--lime);r:5}
+    .hero{isolation:isolate;overflow:hidden}
+    .hero::before{content:"SYSTEM";position:absolute;z-index:-1;right:-.08em;bottom:-.16em;font-family:var(--display);font-size:clamp(7rem,24vw,24rem);line-height:.78;letter-spacing:-.08em;color:transparent;-webkit-text-stroke:1px rgba(0,212,200,.12);transform:translateY(calc(var(--scroll) * -70px)) rotate(-3deg)}
+    .hero::after{content:"";position:absolute;inset:auto -10% -18% -10%;height:34%;z-index:-1;background:radial-gradient(55% 100% at 50% 100%,rgba(0,212,200,.22),transparent 70%);filter:blur(18px)}
+    .hero h1 span{display:block;overflow:hidden}
+    .hero h1 .signal{display:inline-block;position:relative}
+    .hero h1 .signal::after{content:"";position:absolute;left:0;right:0;bottom:.04em;height:.08em;background:var(--lime);transform:scaleX(0);transform-origin:left;animation:signalLine 1s .75s cubic-bezier(.76,0,.24,1) both}
+    @keyframes signalLine{to{transform:scaleX(1)}}
+    .portrait-card{transform:rotate(1.2deg) translate3d(var(--px,0),var(--py,0),0);transition:transform .35s ease}
+    .portrait-card .portrait{transform:scale(1.06) translate3d(var(--ix,0),var(--iy,0),0);transition:transform .45s ease,filter .45s ease}
+    .portrait-card:hover .portrait{filter:saturate(1.05) contrast(1.1) hue-rotate(-4deg)}
+    .orbit{position:absolute;z-index:3;font-family:var(--mono);font-size:.68rem;font-weight:900;letter-spacing:.12em;color:#041114;background:var(--teal);padding:8px 11px;border-radius:999px;box-shadow:0 12px 34px rgba(0,212,200,.25);animation:floaty 5s ease-in-out infinite}
+    .orbit.one{left:-28px;top:16%}.orbit.two{right:-22px;top:42%;background:var(--lime);animation-delay:-1.7s}.orbit.three{left:8%;bottom:-18px;background:var(--warm);color:#170b07;animation-delay:-3s}
+    @keyframes floaty{50%{transform:translateY(-12px) rotate(-2deg)}}
+    .ticker{overflow:hidden;border-block:1px solid var(--line);background:rgba(8,11,16,.72);transform:rotate(-1deg) scale(1.02);position:relative;z-index:2}
+    .ticker-track{display:flex;width:max-content;animation:tickerMove 26s linear infinite}
+    .ticker span{padding:15px 26px;font-family:var(--mono);font-size:.78rem;font-weight:900;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap;color:var(--muted)}
+    .ticker b{color:var(--teal)} .ticker em{color:var(--lime);font-style:normal}
+    @keyframes tickerMove{to{transform:translateX(-50%)}}
+    section{position:relative}
+    section:not(.hero)::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(620px 340px at var(--gx,80%) 0%,rgba(0,212,200,.075),transparent 65%);opacity:0;transition:opacity .8s}
+    section.in-view::before{opacity:1}
+    .section-head h2{position:relative}
+    .section-head h2::after{content:attr(data-ghost);position:absolute;left:-.04em;top:-.52em;z-index:-1;font-size:.42em;letter-spacing:.08em;color:transparent;-webkit-text-stroke:1px rgba(0,212,200,.16);white-space:nowrap}
+    .reveal{transition-delay:var(--d,0ms);clip-path:inset(0 0 12% 0 round 18px)}
+    .reveal.visible{clip-path:inset(0 0 0 0 round 18px)}
+    .magnetic{will-change:transform}
+    .btn{position:relative;overflow:hidden}
+    .btn::before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 25%,rgba(255,255,255,.34),transparent 62%);transform:translateX(-120%);transition:transform .55s}
+    .btn:hover::before{transform:translateX(120%)}
+    .step,.skill-item,.project{transform-style:preserve-3d}
+    .step:hover,.skill-item:hover{border-color:rgba(0,212,200,.48)}
+    .skill-item{position:relative;overflow:hidden;background:radial-gradient(240px 160px at var(--hx,50%) var(--hy,50%),rgba(0,212,200,.17),transparent 65%),rgba(10,14,20,.42)}
+    .skill-item::after{content:"";position:absolute;left:0;right:0;top:-40%;height:36%;background:linear-gradient(180deg,transparent,rgba(95,245,232,.13),transparent);transform:translateY(-120%);pointer-events:none}
+    .skill-item:hover::after{animation:scan .8s ease}
+    @keyframes scan{to{transform:translateY(420%)}}
+    .level i{transform-origin:left;transform:scaleX(0);transition:transform 1.1s cubic-bezier(.76,0,.24,1)}
+    .visible .level i{transform:scaleX(1)}
+    .project{--rx:0deg;--ry:0deg;transform:perspective(1000px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(var(--lift,0));transition:transform .28s ease,border-color .28s}
+    .project:hover{--lift:-7px}
+    .project::after{content:"";position:absolute;inset:-40%;background:conic-gradient(from var(--angle,0deg),transparent 0 72%,rgba(95,245,232,.34) 82%,transparent 92%);opacity:0;transition:opacity .3s;pointer-events:none}
+    .project:hover::after{opacity:1;animation:traceSpin 2.4s linear infinite}
+    @keyframes traceSpin{to{--angle:360deg}}
+    @property --angle{syntax:"<angle>";initial-value:0deg;inherits:false}
+    .project-detail{max-height:0;overflow:hidden;opacity:0;transform:translateY(8px);transition:max-height .5s cubic-bezier(.76,0,.24,1),opacity .35s,transform .35s}
+    .project.expanded .project-detail{max-height:220px;opacity:1;transform:none}
+    .project-detail p{border-top:1px dashed rgba(0,212,200,.28);padding-top:16px;font-size:.94rem}
+    .expand-btn{margin-top:18px;align-self:flex-start;border:1px solid rgba(0,212,200,.38);background:rgba(0,212,200,.07);color:var(--teal2);border-radius:999px;padding:9px 13px;font-family:var(--mono);font-size:.72rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;position:relative;z-index:2}
+    .expand-btn:hover{background:rgba(0,212,200,.16)}
+    .glitch{position:relative}
+    .glitch::before,.glitch::after{content:attr(data-text);position:absolute;inset:0;opacity:0;pointer-events:none;overflow:hidden}
+    .glitch:hover::before,.glitch:focus-visible::before{opacity:.75;color:var(--warm);transform:translate(2px,-1px);clip-path:inset(12% 0 58% 0)}
+    .glitch:hover::after,.glitch:focus-visible::after{opacity:.75;color:var(--teal);transform:translate(-2px,1px);clip-path:inset(62% 0 8% 0)}
+    .chat-panel{position:relative;box-shadow:0 30px 90px rgba(0,0,0,.42),0 0 0 1px rgba(0,212,200,.08),0 0 70px rgba(0,212,200,.08)}
+    .chat-panel::before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(180deg,transparent 0 3px,rgba(95,245,232,.018) 4px);z-index:2}
+    .terminal-lights{display:inline-flex;gap:7px;margin-right:12px;vertical-align:middle}
+    .terminal-lights i{width:9px;height:9px;border-radius:50%;background:var(--warm);box-shadow:0 0 12px rgba(255,107,74,.55)}
+    .terminal-lights i:nth-child(2){background:var(--lime)}.terminal-lights i:nth-child(3){background:var(--teal)}
+    .msg.bot{box-shadow:inset 3px 0 0 rgba(0,212,200,.65)}
+    .msg.typing::after{content:"▋";color:var(--lime);animation:blink .75s steps(1) infinite;margin-left:3px}
+    @keyframes blink{50%{opacity:0}}
+    .suggestions button{transition:transform .2s,background .2s,border-color .2s}
+    .suggestions button:hover{transform:translateY(-3px) rotate(-1deg);border-color:var(--lime)}
+    .portrait-card.reveal,.portrait-card.reveal.visible{clip-path:none;overflow:visible}
+    .contact-card::after{content:"READY";position:absolute;right:-.08em;bottom:-.28em;font-family:var(--display);font-size:clamp(5rem,15vw,13rem);line-height:1;color:transparent;-webkit-text-stroke:1px rgba(200,255,61,.14);pointer-events:none}
+    @media(max-width:760px){
+      .progress-rail{right:8px;width:22px;height:38vh;opacity:.72}.orbit.one{left:8px}.orbit.two{right:8px}.orbit.three{left:18px}
+      .ticker{transform:none}.project:hover{--lift:0}.cursor,.cursor-ring{display:none}
+      .hero::before{font-size:9rem;right:-.35em}.section-head h2::after{display:none}
+    }
+    @media(pointer:coarse){.cursor,.cursor-ring{display:none}.btn:active,.project:active,.skill-item:active{transform:scale(.985)}}
     @media (max-width:1080px){
       nav a{display:none}.hero-grid,.chat-layout,.skills{grid-template-columns:1fr}
       .portrait-card{max-width:560px}.pipeline{grid-template-columns:repeat(2,1fr)}.pipeline::before{display:none}
@@ -179,11 +274,14 @@
     }
     @media (prefers-reduced-motion:reduce){
       html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
-      .reveal{opacity:1;transform:none}#coreCanvas{display:none}.portrait-card{transform:none}
+      .reveal{opacity:1;transform:none;clip-path:none}#coreCanvas,.cursor,.cursor-ring,.progress-rail,.boot{display:none!important}.portrait-card,.project,.ticker{transform:none}.ticker-track{animation:none}.orbit{animation:none}
     }
   </style>
 </head>
 <body>
+  <div class="boot" id="boot" aria-hidden="true"><div class="boot-core"><div class="boot-logo">GD<span>.SYS</span></div><div class="boot-lines"><span data-i18n="bootLine">Inicializando sistema / dados / automação / IA</span><i></i></div></div></div>
+  <div class="cursor" aria-hidden="true"></div><div class="cursor-ring" aria-hidden="true"></div>
+  <div class="progress-rail" aria-hidden="true"><svg viewBox="0 0 34 520" preserveAspectRatio="none"><defs><linearGradient id="railGradient" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#00d4c8"/><stop offset=".72" stop-color="#c8ff3d"/><stop offset="1" stop-color="#ff6b4a"/></linearGradient></defs><path class="rail-bg" d="M17 8 C4 120 30 210 17 320 C8 405 24 465 17 512" pathLength="100"/><path class="rail-live" d="M17 8 C4 120 30 210 17 320 C8 405 24 465 17 512" pathLength="100"/><circle data-rail="top" cx="17" cy="14" r="4"/><circle data-rail="trajectory" cx="13" cy="132" r="4"/><circle data-rail="projects" cx="22" cy="244" r="4"/><circle data-rail="skills" cx="15" cy="350" r="4"/><circle data-rail="ai" cx="20" cy="438" r="4"/><circle data-rail="contact" cx="17" cy="506" r="4"/></svg></div>
   <a class="skip" href="#main" data-i18n="skip">Pular para o conteúdo</a>
   <header class="topbar">
     <div class="wrap topbar-inner">
@@ -222,17 +320,17 @@
           <h1 id="hero-title">Gustavo <span class="outline">Diaciunas</span> <span class="signal" data-i18n="heroSignal">conecta sistemas.</span></h1>
           <p class="hero-copy" data-i18n-html="heroCopy">Estudante de <strong>Análise e Desenvolvimento de Sistemas na UMC</strong>, em Suzano. Transformo processos reais em automação, dados claros e software útil, com foco em <strong>desenvolvimento, dados, IA e SAP</strong>.</p>
           <div class="hero-actions">
-            <a class="btn primary" href="#projects" data-i18n="heroProjects">Ver projetos</a>
-            <a class="btn ghost" href="#ai" data-i18n="heroAsk">Perguntar para a IA</a>
-            <a class="btn ghost" href="https://www.linkedin.com/in/gustavo-diaciunas/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a class="btn primary magnetic" href="#projects" data-i18n="heroProjects">Ver projetos</a>
+            <a class="btn ghost magnetic" href="#ai" data-i18n="heroAsk">Perguntar para a IA</a>
+            <a class="btn ghost magnetic" href="https://www.linkedin.com/in/gustavo-diaciunas/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
           </div>
           <div class="hero-meta" aria-label="Destaques">
-            <div class="meta-card"><b>400+</b><span data-i18n="metaEnrollments">matrículas por semestre em fluxo automatizado</span></div>
+            <div class="meta-card"><b><span data-count="400">0</span>+</b><span data-i18n="metaEnrollments">matrículas por semestre em fluxo automatizado</span></div>
             <div class="meta-card"><b>C1</b><span data-i18n="metaEnglish">inglês certificado EF SET</span></div>
             <div class="meta-card"><b>SAP IS-U</b><span data-i18n="metaSap">experiência atual em atendimento EDP</span></div>
           </div>
         </div>
-        <figure class="portrait-card reveal">
+        <figure class="portrait-card reveal" id="portraitCard"><span class="orbit one">DATA</span><span class="orbit two">AI / SAP</span><span class="orbit three">OPEN TO WORK</span>
           <img class="portrait" src="assets/gustavo.jpg" width="900" height="1200" alt="Gustavo Diaciunas de terno, visto de cima em uma rua movimentada" data-i18n-alt="photoAlt" fetchpriority="high">
           <figcaption class="portrait-tag">
             <b data-i18n="photoName">Gustavo Diaciunas</b>
@@ -242,6 +340,7 @@
       </div>
     </section>
 
+    <div class="ticker" aria-hidden="true"><div class="ticker-track"><span><b>Software</b> / Data / <em>AI</em> / Automation / SAP / Python / SQL / Power BI /</span><span><b>Software</b> / Data / <em>AI</em> / Automation / SAP / Python / SQL / Power BI /</span><span><b>Software</b> / Data / <em>AI</em> / Automation / SAP / Python / SQL / Power BI /</span><span><b>Software</b> / Data / <em>AI</em> / Automation / SAP / Python / SQL / Power BI /</span></div></div>
     <section id="trajectory" aria-labelledby="trajectory-title">
       <div class="wrap">
         <div class="section-head reveal">
@@ -298,6 +397,7 @@
             <div class="project-top"><span class="project-index">01</span><span class="status" data-i18n="statusLive">No GitHub</span></div>
             <h3>HR Enrollment Analytics</h3>
             <p data-i18n="project1Text">Análise de matrículas de RH com Python, SQL e SQLite, conectando experiência operacional, limpeza de dados e leitura para decisão.</p>
+            <button class="expand-btn magnetic" type="button" aria-expanded="false" data-expand data-i18n="expandProject">Abrir módulo</button><div class="project-detail"><p data-i18n="project1Detail"></p></div>
             <div class="tags"><span class="tag">Python</span><span class="tag">SQL</span><span class="tag">SQLite</span><span class="tag">Data</span></div>
             <a class="project-link" href="https://github.com/gust-diac/HR-Enrollment-Analytics" target="_blank" rel="noopener noreferrer"><span data-i18n="viewRepo">Ver repositório</span><span aria-hidden="true">↗</span></a>
           </article>
@@ -305,6 +405,7 @@
             <div class="project-top"><span class="project-index">02</span><span class="status" data-i18n="statusLive2">No GitHub</span></div>
             <h3 data-i18n="project2Title">Sistema CRUD de Lanchonete</h3>
             <p data-i18n="project2Text">Sistema em Python puro para produtos, colaboradores e pedidos, com regras de acesso e persistência em arquivos.</p>
+            <button class="expand-btn magnetic" type="button" aria-expanded="false" data-expand data-i18n="expandProject">Abrir módulo</button><div class="project-detail"><p data-i18n="project2Detail"></p></div>
             <div class="tags"><span class="tag">Python</span><span class="tag">CRUD</span><span class="tag">Logic</span><span class="tag">Files</span></div>
             <a class="project-link" href="https://github.com/gust-diac/sistema-lanchonete" target="_blank" rel="noopener noreferrer"><span data-i18n="viewRepo2">Ver repositório</span><span aria-hidden="true">↗</span></a>
           </article>
@@ -312,6 +413,7 @@
             <div class="project-top"><span class="project-index">03</span><span class="status dev" data-i18n="statusDev">Em desenvolvimento</span></div>
             <h3>Financial Manager</h3>
             <p data-i18n="project3Text">Aplicação web em Django para entender para onde o dinheiro vai, com histórico por mês e evolução planejada para importação e validação de planilhas.</p>
+            <button class="expand-btn magnetic" type="button" aria-expanded="false" data-expand data-i18n="expandProject">Abrir módulo</button><div class="project-detail"><p data-i18n="project3Detail"></p></div>
             <div class="tags"><span class="tag">Django</span><span class="tag">Python</span><span class="tag">SQLite</span><span class="tag">Pandas</span></div>
             <span class="project-link" aria-label="Status"><span data-i18n="project3Status">Construindo com dados reais</span></span>
           </article>
@@ -332,12 +434,12 @@
           <article class="skill reveal">
             <h3 data-i18n="skillsNow">O que já uso</h3>
             <div class="skill-grid">
-              <div class="skill-item"><b>Python + SQL</b><span data-i18n="skillPython">dados, lógica e automação</span><div class="level"><i style="width:72%"></i></div></div>
-              <div class="skill-item"><b>Power BI + DAX</b><span data-i18n="skillBi">dashboards e indicadores</span><div class="level"><i style="width:78%"></i></div></div>
-              <div class="skill-item"><b>Power Automate</b><span data-i18n="skillAutomate">fluxos de RH e operação</span><div class="level"><i style="width:80%"></i></div></div>
-              <div class="skill-item"><b>SAP IS-U</b><span data-i18n="skillSap">atendimento e processo EDP</span><div class="level"><i style="width:58%"></i></div></div>
-              <div class="skill-item"><b>Django</b><span data-i18n="skillDjango">web app em desenvolvimento</span><div class="level"><i style="width:52%"></i></div></div>
-              <div class="skill-item"><b>Git + GitHub</b><span data-i18n="skillGit">versionamento e portfólio</span><div class="level"><i style="width:62%"></i></div></div>
+              <div class="skill-item magnetic"><b>Python + SQL</b><span data-i18n="skillPython">dados, lógica e automação</span><div class="level"><i style="width:72%"></i></div></div>
+              <div class="skill-item magnetic"><b>Power BI + DAX</b><span data-i18n="skillBi">dashboards e indicadores</span><div class="level"><i style="width:78%"></i></div></div>
+              <div class="skill-item magnetic"><b>Power Automate</b><span data-i18n="skillAutomate">fluxos de RH e operação</span><div class="level"><i style="width:80%"></i></div></div>
+              <div class="skill-item magnetic"><b>SAP IS-U</b><span data-i18n="skillSap">atendimento e processo EDP</span><div class="level"><i style="width:58%"></i></div></div>
+              <div class="skill-item magnetic"><b>Django</b><span data-i18n="skillDjango">web app em desenvolvimento</span><div class="level"><i style="width:52%"></i></div></div>
+              <div class="skill-item magnetic"><b>Git + GitHub</b><span data-i18n="skillGit">versionamento e portfólio</span><div class="level"><i style="width:62%"></i></div></div>
             </div>
           </article>
           <article class="skill reveal">
@@ -380,7 +482,7 @@
             </div>
           </div>
           <div class="chat-panel reveal" aria-label="Chat de IA">
-            <div class="chat-head"><span>GUSTAVO.SYSTEM / AI</span><span data-i18n="chatOnline">Base curada ativa</span></div>
+            <div class="chat-head"><span><span class="terminal-lights" aria-hidden="true"><i></i><i></i><i></i></span>GUSTAVO.SYSTEM / AI</span><span data-i18n="chatOnline">Base curada ativa</span></div>
             <div class="messages" id="messages" aria-live="polite" aria-label="Mensagens"></div>
             <form class="chat-form" id="chatForm">
               <label for="chatInput" data-i18n="chatLabel">Pergunte sobre Gustavo</label>
@@ -399,8 +501,8 @@
           <h2 id="contact-title" data-i18n-html="contactTitle">Vamos construir <em>o próximo sistema?</em></h2>
           <p data-i18n="contactText">Estou buscando estágio em software, dados, IA, automação ou SAP. Se sua equipe precisa de alguém curioso, analítico e com vontade real de construir, vamos conversar.</p>
           <div class="hero-actions">
-            <a class="btn primary" href="https://www.linkedin.com/in/gustavo-diaciunas/" target="_blank" rel="noopener noreferrer" data-i18n="contactLinkedin">Falar no LinkedIn</a>
-            <a class="btn ghost" href="https://github.com/gust-diac" target="_blank" rel="noopener noreferrer" data-i18n="contactGithub">Ver GitHub</a>
+            <a class="btn primary magnetic" href="https://www.linkedin.com/in/gustavo-diaciunas/" target="_blank" rel="noopener noreferrer" data-i18n="contactLinkedin">Falar no LinkedIn</a>
+            <a class="btn ghost magnetic" href="https://github.com/gust-diac" target="_blank" rel="noopener noreferrer" data-i18n="contactGithub">Ver GitHub</a>
           </div>
         </div>
       </div>
@@ -456,7 +558,7 @@
           contactText:"Estou buscando estágio em software, dados, IA, automação ou SAP. Se sua equipe precisa de alguém curioso, analítico e com vontade real de construir, vamos conversar.",
           contactLinkedin:"Falar no LinkedIn", contactGithub:"Ver GitHub",
           footerText:"System in Motion. Feito com estrutura, dados e curiosidade.",
-          chatWelcome:"Olá. Sou a IA do portfólio do Gustavo, não o próprio Gustavo. Posso conversar sobre experiência, projetos, skills, estudos e o estágio que ele procura. O que você quer saber?",
+          bootLine:"Inicializando sistema / dados / automação / IA", expandProject:"Abrir módulo", closeProject:"Fechar módulo", project1Detail:"Módulo de dados: entrada operacional, limpeza, modelagem em SQLite e leitura para decisão. A prova está no repositório e na conexão com a experiência real de RH.", project2Detail:"Módulo de lógica: entidades, regras de acesso, pedidos e persistência. Um exercício de estrutura antes de framework, para entender o sistema por dentro.", project3Detail:"Módulo em construção: Django, SQLite e dados reais. A evolução planejada inclui importação e validação de planilhas com Pandas, sem fingir que já está pronto.", chatWelcome:"Olá. Sou a IA do portfólio do Gustavo, não o próprio Gustavo. Posso conversar sobre experiência, projetos, skills, estudos e o estágio que ele procura. O que você quer saber?",
           chatThinking:"Consultando a base curada...", chatFallbackNote:"Resposta da base local curada.",
           chatError:"Não consegui responder agora. Tente perguntar sobre experiência, projetos, SAP, estudos ou estágio."
         },
@@ -498,7 +600,7 @@
           contactText:"I am seeking an internship in software, data, AI, automation or SAP. If your team needs someone curious, analytical and eager to build, let us talk.",
           contactLinkedin:"Message on LinkedIn", contactGithub:"View GitHub",
           footerText:"System in Motion. Built with structure, data and curiosity.",
-          chatWelcome:"Hello. I am Gustavo's portfolio AI, not Gustavo himself. I can talk about his experience, projects, skills, studies and internship goals. What would you like to know?",
+          bootLine:"Booting system / data / automation / AI", expandProject:"Open module", closeProject:"Close module", project1Detail:"Data module: operational input, cleaning, SQLite modeling and decision-ready reading. The proof is in the repository and its connection to real HR experience.", project2Detail:"Logic module: entities, access rules, orders and persistence. A structure-first exercise before frameworks, built to understand the system from inside.", project3Detail:"Module in progress: Django, SQLite and real data. Planned evolution includes spreadsheet import and validation with Pandas, without pretending it is already finished.", chatWelcome:"Hello. I am Gustavo's portfolio AI, not Gustavo himself. I can talk about his experience, projects, skills, studies and internship goals. What would you like to know?",
           chatThinking:"Checking the curated base...", chatFallbackNote:"Answer from the local curated base.",
           chatError:"I could not answer right now. Try asking about experience, projects, SAP, studies or internship goals."
         },
@@ -540,7 +642,7 @@
           contactText:"Busco prácticas en software, datos, IA, automatización o SAP. Si tu equipo necesita a alguien curioso, analítico y con ganas reales de construir, hablemos.",
           contactLinkedin:"Hablar en LinkedIn", contactGithub:"Ver GitHub",
           footerText:"System in Motion. Hecho con estructura, datos y curiosidad.",
-          chatWelcome:"Hola. Soy la IA del portafolio de Gustavo, no el propio Gustavo. Puedo hablar sobre su experiencia, proyectos, skills, estudios y objetivos de prácticas. ¿Qué quieres saber?",
+          bootLine:"Iniciando sistema / datos / automatización / IA", expandProject:"Abrir módulo", closeProject:"Cerrar módulo", project1Detail:"Módulo de datos: entrada operativa, limpieza, modelado en SQLite y lectura para decidir. La prueba está en el repositorio y en su conexión con experiencia real de RR. HH.", project2Detail:"Módulo de lógica: entidades, reglas de acceso, pedidos y persistencia. Un ejercicio de estructura antes de frameworks, para entender el sistema por dentro.", project3Detail:"Módulo en construcción: Django, SQLite y datos reales. La evolución planificada incluye importación y validación de planillas con Pandas, sin fingir que ya está listo.", chatWelcome:"Hola. Soy la IA del portafolio de Gustavo, no el propio Gustavo. Puedo hablar sobre su experiencia, proyectos, skills, estudios y objetivos de prácticas. ¿Qué quieres saber?",
           chatThinking:"Consultando la base curada...", chatFallbackNote:"Respuesta de la base local curada.",
           chatError:"No pude responder ahora. Prueba preguntar sobre experiencia, proyectos, SAP, estudios o prácticas."
         }
@@ -681,7 +783,24 @@
           note = translations[lang].chatFallbackNote;
         }
         thinking.remove();
-        addMessage(answer, "bot", note);
+        const rendered = addMessage("", "bot");
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          rendered.textContent = answer;
+        } else {
+          rendered.classList.add("typing");
+          const step = Math.max(2, Math.ceil(answer.length / 72));
+          let shown = 0;
+          await new Promise(resolve => {
+            const timer = setInterval(() => {
+              shown = Math.min(answer.length, shown + step);
+              rendered.textContent = answer.slice(0, shown);
+              messages.scrollTop = messages.scrollHeight;
+              if (shown >= answer.length) { clearInterval(timer); resolve(); }
+            }, 16);
+          });
+          rendered.classList.remove("typing");
+        }
+        if (note) { const small = document.createElement("small"); small.textContent = note; rendered.appendChild(small); }
         history.push({role:"assistant", content:answer});
         button.disabled = false;
         input.focus();
@@ -694,22 +813,30 @@
       applyLanguage(lang);
 
       const reveal = new IntersectionObserver(entries => {
-        entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add("visible"); });
-      }, {threshold:.14});
-      document.querySelectorAll(".reveal").forEach(el => reveal.observe(el));
+        entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add("visible"); reveal.unobserve(entry.target); } });
+      }, {threshold:.12, rootMargin:"0px 0px -6% 0px"});
+      document.querySelectorAll(".reveal").forEach((el, index) => { el.style.setProperty("--d", Math.min(index % 4, 3) * 90 + "ms"); reveal.observe(el); });
+      document.querySelectorAll(".section-head h2").forEach((el, index) => { el.dataset.ghost = "NODE 0" + (index + 1); el.classList.add("glitch"); el.dataset.text = el.textContent.trim(); });
+      const sectionObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          entry.target.classList.toggle("in-view", entry.isIntersecting);
+          if (entry.isIntersecting) document.querySelectorAll("[data-rail]").forEach(node => node.classList.toggle("active", node.dataset.rail === entry.target.id));
+        });
+      }, {threshold:.28});
+      document.querySelectorAll("main section[id]").forEach(section => sectionObserver.observe(section));
 
       const canvas = document.getElementById("coreCanvas");
       const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       if (canvas && !reduced) {
         const ctx = canvas.getContext("2d");
-        let width = 0, height = 0, points = [], mouse = {x:-9999,y:-9999}, running = true;
+        let width = 0, height = 0, points = [], trail = [], mouse = {x:-9999,y:-9999}, running = true, frame = 0, quality = 1;
         function resize() {
           const rect = canvas.parentElement.getBoundingClientRect();
           const dpr = Math.min(window.devicePixelRatio || 1, 1.6);
           width = rect.width; height = rect.height;
           canvas.width = Math.floor(width * dpr); canvas.height = Math.floor(height * dpr);
           ctx.setTransform(dpr,0,0,dpr,0,0);
-          const count = Math.max(34, Math.min(86, Math.floor(width / 18)));
+          const count = Math.max(24, Math.min(window.innerWidth < 760 ? 42 : 86, Math.floor(width / 18)));
           points = Array.from({length:count}, (_,i) => ({
             x:Math.random()*width, y:Math.random()*height,
             vx:(Math.random()-.5)*.28, vy:(Math.random()-.5)*.28,
@@ -719,7 +846,9 @@
         function draw() {
           if (!running) return;
           ctx.clearRect(0,0,width,height);
-          const cx = width * .72, cy = height * .46;
+          frame++;
+          const scrollRatio = Math.min(1, window.scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight));
+          const cx = width * (.72 - scrollRatio * .18), cy = height * (.46 + Math.sin(scrollRatio * Math.PI * 2) * .08);
           const pulse = 1 + Math.sin(Date.now() / 900) * .06;
           ctx.beginPath(); ctx.arc(cx,cy,54*pulse,0,Math.PI*2);
           ctx.strokeStyle = "rgba(0,212,200,.28)"; ctx.lineWidth = 1; ctx.stroke();
@@ -745,11 +874,18 @@
             ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
             ctx.fillStyle = p.lime ? "rgba(200,255,61,.9)" : "rgba(95,245,232,.78)"; ctx.fill();
           }
+          trail = trail.filter(t => --t.life > 0);
+          for (const t of trail) {
+            ctx.beginPath(); ctx.arc(t.x,t.y,t.r * t.life / 34,0,Math.PI*2);
+            ctx.fillStyle = "rgba(200,255,61," + (t.life / 90).toFixed(3) + ")"; ctx.fill();
+          }
+          if (frame % 90 === 0 && performance.now() % 1 > .92) quality = Math.max(.55, quality - .1);
           requestAnimationFrame(draw);
         }
         canvas.parentElement.addEventListener("pointermove", event => {
           const rect = canvas.getBoundingClientRect();
           mouse.x = event.clientX - rect.left; mouse.y = event.clientY - rect.top;
+          if (trail.length < (window.innerWidth < 760 ? 18 : 46)) trail.push({x:mouse.x,y:mouse.y,r:Math.random()*3+1.4,life:34});
         });
         canvas.parentElement.addEventListener("pointerleave", () => { mouse.x=-9999; mouse.y=-9999; });
         new IntersectionObserver(entries => {
@@ -760,6 +896,85 @@
         window.addEventListener("resize", resize, {passive:true});
         resize(); draw();
       }
+
+      const finePointer = window.matchMedia("(pointer:fine)").matches;
+      const boot = document.getElementById("boot");
+      if (boot) {
+        const dismissBoot = () => boot.classList.add("done");
+        if (reduced) dismissBoot(); else { setTimeout(dismissBoot, 980); boot.addEventListener("pointerdown", dismissBoot); window.addEventListener("keydown", dismissBoot, {once:true}); }
+      }
+      let scrollTicking = false;
+      function updateScroll() {
+        const max = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+        document.body.style.setProperty("--scroll", String(Math.min(1, Math.max(0, scrollY / max))));
+        scrollTicking = false;
+      }
+      addEventListener("scroll", () => { if (!scrollTicking) { scrollTicking = true; requestAnimationFrame(updateScroll); } }, {passive:true});
+      updateScroll();
+      const counterObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          const el = entry.target, target = Number(el.dataset.count || 0);
+          if (reduced) { el.textContent = String(target); return; }
+          const start = performance.now();
+          const tick = now => { const p = Math.min(1, (now - start) / 1100); el.textContent = String(Math.round(target * (1 - Math.pow(1 - p, 3)))); if (p < 1) requestAnimationFrame(tick); };
+          requestAnimationFrame(tick); counterObserver.unobserve(el);
+        });
+      }, {threshold:.6});
+      document.querySelectorAll("[data-count]").forEach(el => counterObserver.observe(el));
+      document.querySelectorAll("[data-expand]").forEach(button => {
+        button.addEventListener("click", () => {
+          const card = button.closest(".project");
+          const open = card.classList.toggle("expanded");
+          button.setAttribute("aria-expanded", String(open));
+          button.textContent = translations[lang][open ? "closeProject" : "expandProject"];
+        });
+      });
+      const portraitCard = document.getElementById("portraitCard");
+      if (portraitCard && finePointer && !reduced) {
+        portraitCard.addEventListener("pointermove", event => {
+          const r = portraitCard.getBoundingClientRect();
+          const x = (event.clientX - r.left) / r.width - .5, y = (event.clientY - r.top) / r.height - .5;
+          portraitCard.style.setProperty("--px", (x * 12) + "px"); portraitCard.style.setProperty("--py", (y * 10) + "px");
+          portraitCard.style.setProperty("--ix", (x * -14) + "px"); portraitCard.style.setProperty("--iy", (y * -12) + "px");
+        });
+        portraitCard.addEventListener("pointerleave", () => ["--px","--py","--ix","--iy"].forEach(v => portraitCard.style.removeProperty(v)));
+      }
+      if (finePointer && !reduced) {
+        document.body.classList.add("cursor-on");
+        const cursor = document.querySelector(".cursor"), ring = document.querySelector(".cursor-ring");
+        let tx = innerWidth/2, ty = innerHeight/2, rx = tx, ry = ty;
+        addEventListener("pointermove", event => {
+          tx = event.clientX; ty = event.clientY;
+          cursor.style.transform = `translate(${tx - 4}px,${ty - 4}px)`;
+          document.body.classList.toggle("cursor-hot", Boolean(event.target.closest("a,button,input,.project,.skill-item")));
+        }, {passive:true});
+        (function cursorLoop() {
+          rx += (tx - rx) * .16; ry += (ty - ry) * .16;
+          const size = ring.offsetWidth / 2;
+          ring.style.transform = `translate(${rx - size}px,${ry - size}px)`;
+          if (!document.hidden) requestAnimationFrame(cursorLoop); else setTimeout(cursorLoop, 250);
+        })();
+        document.querySelectorAll(".magnetic").forEach(el => {
+          el.addEventListener("pointermove", event => {
+            const r = el.getBoundingClientRect();
+            const x = event.clientX - r.left - r.width/2, y = event.clientY - r.top - r.height/2;
+            el.style.transform = `translate(${x * .08}px,${y * .12}px)`;
+            el.style.setProperty("--hx", ((event.clientX - r.left) / r.width * 100) + "%");
+            el.style.setProperty("--hy", ((event.clientY - r.top) / r.height * 100) + "%");
+          });
+          el.addEventListener("pointerleave", () => { el.style.transform = ""; });
+        });
+        document.querySelectorAll(".project").forEach(card => {
+          card.addEventListener("pointermove", event => {
+            const r = card.getBoundingClientRect();
+            const x = (event.clientX - r.left) / r.width - .5, y = (event.clientY - r.top) / r.height - .5;
+            card.style.setProperty("--ry", (x * 9) + "deg"); card.style.setProperty("--rx", (y * -8) + "deg");
+          });
+          card.addEventListener("pointerleave", () => { card.style.setProperty("--rx","0deg"); card.style.setProperty("--ry","0deg"); });
+        });
+      }
+      document.addEventListener("visibilitychange", () => { document.body.classList.toggle("page-hidden", document.hidden); });
     })();
   </script>
 </body>
