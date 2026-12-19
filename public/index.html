@@ -1,525 +1,436 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Gustavo Diaciunas | Software, Dados, IA e Automação</title>
-  <meta name="description" content="Portfólio de Gustavo Diaciunas, estudante de ADS em Suzano, focado em software, dados, IA, automação e SAP. Aberto a estágio.">
-  <meta name="theme-color" content="#0a0e14">
-  <meta name="color-scheme" content="dark">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Gustavo Diaciunas | System in Motion">
-  <meta property="og:description" content="Software, dados, IA, automação e SAP. Aberto a estágio.">
-  <meta property="og:image" content="assets/gustavo.jpg">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230a0e14'/%3E%3Ccircle cx='32' cy='32' r='7' fill='%2300d4c8'/%3E%3Ccircle cx='14' cy='16' r='4' fill='%23c8ff3d'/%3E%3Ccircle cx='52' cy='18' r='4' fill='%23e8edf2'/%3E%3Ccircle cx='50' cy='50' r='4' fill='%2300d4c8'/%3E%3Cpath d='M17 19 27 28M47 21 37 28M46 46 37 36' stroke='%2300d4c8' stroke-width='3'/%3E%3C/svg%3E">
-  <style>
-    :root{
-      --bg:#0a0e14; --bg2:#0b0f17; --surface:#121820; --surface2:#161d27;
-      --text:#e8edf2; --muted:#a7b4c4; --dim:#8b9bb0; --teal:#00d4c8;
-      --teal2:#5ff5e8; --warm:#ff6b4a; --lime:#c8ff3d; --line:rgba(232,237,242,.13);
-      --line2:rgba(0,212,200,.34); --shadow:0 24px 80px rgba(0,0,0,.42);
-      --radius:22px; --max:1440px;
-      --font:Inter,ui-sans-system,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-      --display:"Arial Black",Inter,ui-sans-system,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-      --mono:"JetBrains Mono","IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-    }
-    *{box-sizing:border-box}
-    html{scroll-behavior:smooth;background:var(--bg)}
-    body{
-      margin:0;background:
-        radial-gradient(900px 520px at 82% -8%,rgba(0,212,200,.16),transparent 62%),
-        radial-gradient(720px 460px at -10% 22%,rgba(255,107,74,.08),transparent 58%),
-        linear-gradient(180deg,var(--bg),var(--bg2) 42%,#080b10);
-      color:var(--text);font-family:var(--font);line-height:1.6;overflow-x:hidden;
-    }
-    body::before{
-      content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.55;
-      background-image:linear-gradient(rgba(232,237,242,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(232,237,242,.035) 1px,transparent 1px);
-      background-size:72px 72px;mask-image:linear-gradient(180deg,black,transparent 86%);
-    }
-    body::after{
-      content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.028;
-      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.8'/%3E%3C/svg%3E");
-    }
-    a{color:inherit;text-decoration:none}
-    button,input{font:inherit}
-    :focus-visible{outline:3px solid var(--lime);outline-offset:4px;border-radius:8px}
-    .skip{position:fixed;left:16px;top:-80px;z-index:100;background:var(--lime);color:#071014;padding:10px 16px;border-radius:999px;font-weight:800;transition:top .2s}
-    .skip:focus{top:16px}
-    .wrap{width:min(var(--max),calc(100% - 40px));margin-inline:auto;position:relative;z-index:1}
-    .topbar{
-      position:fixed;inset:0 0 auto;z-index:50;border-bottom:1px solid rgba(232,237,242,.09);
-      background:rgba(10,14,20,.78);backdrop-filter:blur(18px) saturate(140%);
-    }
-    .topbar-inner{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:18px}
-    .brand{display:flex;align-items:center;gap:12px;font-family:var(--mono);font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
-    .brand-mark{width:36px;height:36px;border:1px solid var(--line2);border-radius:11px;display:grid;place-items:center;color:var(--teal);background:rgba(0,212,200,.07);box-shadow:0 0 28px rgba(0,212,200,.14)}
-    .brand strong{color:var(--text)} .brand span{color:var(--dim)}
-    nav{display:flex;align-items:center;gap:26px;font-size:.92rem;color:var(--muted)}
-    nav a{position:relative;padding:8px 0}
-    nav a::after{content:"";position:absolute;left:0;right:100%;bottom:2px;height:2px;background:var(--teal);transition:right .25s}
-    nav a:hover{color:var(--text)} nav a:hover::after{right:0}
-    .lang{display:flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:999px;background:rgba(18,24,32,.72)}
-    .lang button{border:0;background:transparent;color:var(--muted);min-width:44px;min-height:36px;padding:6px 10px;border-radius:999px;cursor:pointer;font-family:var(--mono);font-size:.78rem;font-weight:800}
-    .lang button[aria-pressed="true"]{background:var(--teal);color:#041114}
-    .statusbar{border-bottom:1px solid rgba(232,237,242,.07);background:rgba(8,11,16,.56);font-family:var(--mono);font-size:.72rem;color:var(--dim);letter-spacing:.04em}
-    .statusbar .wrap{min-height:34px;display:flex;align-items:center;justify-content:space-between;gap:18px;overflow:hidden;white-space:nowrap}
-    .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 16px rgba(200,255,61,.75);margin-right:8px;animation:pulse 2.4s infinite}
-    @keyframes pulse{50%{opacity:.45;transform:scale(.82)}}
-    main{position:relative;z-index:1}
-    section{padding:clamp(84px,10vw,148px) 0;scroll-margin-top:92px}
-    .hero{min-height:100svh;display:flex;align-items:center;padding-top:150px;padding-bottom:72px;position:relative}
-    #coreCanvas{position:absolute;inset:0;width:100%;height:100%;opacity:.72;pointer-events:none}
-    .hero-grid{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(320px,.82fr);gap:clamp(36px,6vw,92px);align-items:center}
-    .eyebrow{font-family:var(--mono);color:var(--teal);text-transform:uppercase;letter-spacing:.16em;font-size:.76rem;font-weight:800;display:flex;align-items:center;gap:12px}
-    .eyebrow::before{content:"";width:42px;height:1px;background:linear-gradient(90deg,var(--teal),transparent)}
-    h1,h2,h3{line-height:.98;margin:0;text-wrap:balance}
-    h1{font-family:var(--display);font-size:clamp(3.4rem,9.2vw,9.4rem);letter-spacing:-.065em;text-transform:uppercase;margin-top:22px}
-    h1 .outline{display:block;color:transparent;-webkit-text-stroke:1.5px rgba(232,237,242,.72)}
-    h1 .signal{color:var(--teal);text-shadow:0 0 34px rgba(0,212,200,.28)}
-    .hero-copy{max-width:760px;margin-top:30px;color:var(--muted);font-size:clamp(1.05rem,1.6vw,1.28rem)}
-    .hero-copy strong{color:var(--text)}
-    .hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:36px}
-    .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:13px 22px;border-radius:999px;border:1px solid var(--line);font-weight:850;transition:transform .2s,border-color .2s,background .2s}
-    .btn:hover{transform:translateY(-2px);border-color:var(--line2)}
-    .btn.primary{background:var(--lime);color:#0a1205;border-color:var(--lime);box-shadow:0 14px 44px rgba(200,255,61,.16)}
-    .btn.ghost{background:rgba(18,24,32,.62);color:var(--text)}
-    .hero-meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:44px;max-width:820px}
-    .meta-card{border:1px solid var(--line);background:rgba(18,24,32,.58);border-radius:18px;padding:18px;backdrop-filter:blur(12px)}
-    .meta-card b{display:block;font-size:clamp(1.35rem,2.4vw,2rem);line-height:1;color:var(--text)}
-    .meta-card span{display:block;margin-top:8px;color:var(--dim);font-size:.86rem;line-height:1.35}
-    .portrait-card{position:relative;border:1px solid var(--line2);border-radius:30px;padding:12px;background:linear-gradient(160deg,rgba(0,212,200,.13),rgba(18,24,32,.72) 38%,rgba(255,107,74,.07));box-shadow:var(--shadow);transform:rotate(1.2deg)}
-    .portrait-card::before,.portrait-card::after{content:"";position:absolute;width:54px;height:54px;border-color:var(--teal);border-style:solid;z-index:2}
-    .portrait-card::before{left:-1px;top:-1px;border-width:2px 0 0 2px;border-radius:30px 0 0 0}
-    .portrait-card::after{right:-1px;bottom:-1px;border-width:0 2px 2px 0;border-radius:0 0 30px 0}
-    .portrait{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:center 42%;border-radius:22px;display:block;filter:saturate(.88) contrast(1.05)}
-    .portrait-tag{position:absolute;left:28px;right:28px;bottom:28px;display:flex;justify-content:space-between;gap:14px;align-items:flex-end;padding:16px;border:1px solid rgba(232,237,242,.16);border-radius:18px;background:rgba(8,11,16,.72);backdrop-filter:blur(14px)}
-    .portrait-tag b{font-family:var(--mono);font-size:.78rem;letter-spacing:.1em;text-transform:uppercase}
-    .portrait-tag span{color:var(--teal);font-family:var(--mono);font-size:.72rem;text-align:right}
-    .section-head{display:grid;grid-template-columns:minmax(0,.9fr) minmax(280px,.55fr);gap:32px;align-items:end;margin-bottom:48px}
-    h2{font-family:var(--display);font-size:clamp(2.5rem,6vw,6.2rem);letter-spacing:-.055em;text-transform:uppercase;margin-top:18px}
-    h2 em{font-style:normal;color:var(--teal)}
-    .section-head p{color:var(--muted);margin:0;font-size:1.05rem}
-    .pipeline{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;position:relative}
-    .pipeline::before{content:"";position:absolute;left:4%;right:4%;top:42px;height:1px;background:linear-gradient(90deg,transparent,var(--teal),var(--warm),transparent);opacity:.55}
-    .step,.project,.skill,.chat-panel,.contact-card{border:1px solid var(--line);background:linear-gradient(160deg,rgba(22,29,39,.88),rgba(13,18,26,.78));border-radius:var(--radius);box-shadow:0 18px 54px rgba(0,0,0,.24)}
-    .step{padding:26px;position:relative;overflow:hidden}
-    .step::after{content:"";position:absolute;inset:auto -30% -55% 30%;height:130px;background:radial-gradient(circle,rgba(0,212,200,.16),transparent 68%)}
-    .node{width:34px;height:34px;border-radius:50%;border:1px solid var(--teal);display:grid;place-items:center;background:#0b1118;color:var(--teal);font-family:var(--mono);font-size:.75rem;font-weight:900;position:relative;z-index:1;box-shadow:0 0 26px rgba(0,212,200,.2)}
-    .kicker{font-family:var(--mono);color:var(--dim);font-size:.72rem;letter-spacing:.13em;text-transform:uppercase;margin-top:24px}
-    .step h3,.project h3{font-size:1.45rem;letter-spacing:-.025em;margin-top:10px;line-height:1.12}
-    .step p,.project p,.skill p{color:var(--muted);margin:14px 0 0}
-    .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
-    .tag{font-family:var(--mono);font-size:.7rem;letter-spacing:.04em;color:#b9fff8;border:1px solid rgba(0,212,200,.24);background:rgba(0,212,200,.07);padding:6px 9px;border-radius:999px}
-    .projects{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-    .project{padding:28px;min-height:430px;display:flex;flex-direction:column;position:relative;overflow:hidden;transition:transform .25s,border-color .25s}
-    .project:hover{transform:translateY(-6px);border-color:var(--line2)}
-    .project::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(0,212,200,.09),transparent 62%);transform:translateX(-110%);transition:transform .7s}
-    .project:hover::before{transform:translateX(110%)}
-    .project-top{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;position:relative}
-    .project-index{font-family:var(--display);font-size:3.4rem;line-height:.9;color:transparent;-webkit-text-stroke:1px rgba(0,212,200,.65)}
-    .status{font-family:var(--mono);font-size:.68rem;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:#071014;background:var(--teal);padding:7px 10px;border-radius:999px;white-space:nowrap}
-    .status.dev{background:var(--warm);color:#170b07}
-    .project h3{font-size:clamp(1.65rem,2.4vw,2.25rem);margin-top:38px;position:relative}
-    .project p{position:relative}
-    .project .tags{margin-top:auto;padding-top:28px;position:relative}
-    .project-link{margin-top:22px;color:var(--lime);font-weight:850;display:inline-flex;gap:8px;position:relative}
-    .skills{display:grid;grid-template-columns:1.1fr .9fr;gap:18px}
-    .skill{padding:30px}
-    .skill h3{font-size:1.7rem;letter-spacing:-.03em}
-    .skill-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:24px}
-    .skill-item{border:1px solid var(--line);border-radius:16px;padding:16px;background:rgba(10,14,20,.42)}
-    .skill-item b{display:block}.skill-item span{color:var(--dim);font-size:.88rem}
-    .level{height:5px;border-radius:99px;background:rgba(232,237,242,.1);margin-top:14px;overflow:hidden}
-    .level i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--teal),var(--lime))}
-    .principles{display:grid;gap:12px;margin-top:24px}
-    .principle{display:flex;gap:14px;align-items:flex-start;border-top:1px solid var(--line);padding-top:16px;color:var(--muted)}
-    .principle b{color:var(--teal);font-family:var(--mono);font-size:.78rem;padding-top:3px}
-    .chat-layout{display:grid;grid-template-columns:.82fr 1.18fr;gap:22px;align-items:stretch}
-    .chat-intro{padding:clamp(28px,4vw,48px);border:1px solid var(--line);border-radius:28px;background:radial-gradient(520px 320px at 20% 0%,rgba(0,212,200,.15),transparent 62%),rgba(18,24,32,.72)}
-    .chat-intro h3{font-family:var(--display);font-size:clamp(2rem,4vw,4rem);text-transform:uppercase;letter-spacing:-.045em;line-height:.98}
-    .chat-intro p{color:var(--muted)}
-    .suggestions{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
-    .suggestions button{border:1px solid var(--line2);background:rgba(0,212,200,.07);color:var(--text);border-radius:999px;padding:10px 14px;cursor:pointer;text-align:left}
-    .suggestions button:hover{background:rgba(0,212,200,.14)}
-    .chat-panel{overflow:hidden;display:flex;flex-direction:column;min-height:620px}
-    .chat-head{display:flex;justify-content:space-between;gap:16px;align-items:center;padding:18px 20px;border-bottom:1px solid var(--line);background:rgba(8,11,16,.52);font-family:var(--mono);font-size:.76rem;letter-spacing:.08em;text-transform:uppercase}
-    .chat-head span:last-child{color:var(--teal)}
-    .messages{flex:1;padding:22px;display:flex;flex-direction:column;gap:14px;overflow:auto;max-height:560px;background-image:repeating-linear-gradient(180deg,transparent 0 31px,rgba(232,237,242,.025) 32px)}
-    .msg{max-width:86%;padding:14px 16px;border-radius:18px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
-    .msg.bot{align-self:flex-start;background:rgba(0,212,200,.09);border:1px solid rgba(0,212,200,.2);border-bottom-left-radius:6px}
-    .msg.user{align-self:flex-end;background:var(--text);color:#0b1016;border-bottom-right-radius:6px;font-weight:650}
-    .msg small{display:block;margin-top:8px;color:var(--dim);font-family:var(--mono);font-size:.68rem}
-    .chat-form{display:flex;gap:10px;padding:16px;border-top:1px solid var(--line);background:rgba(8,11,16,.62)}
-    .chat-form label{position:absolute;left:-9999px}
-    .chat-form input{flex:1;min-width:0;min-height:52px;border:1px solid var(--line);border-radius:999px;background:#0d131c;color:var(--text);padding:0 18px}
-    .chat-form input::placeholder{color:#718196}
-    .chat-form button{border:0;border-radius:999px;background:var(--lime);color:#0a1205;font-weight:900;padding:0 22px;cursor:pointer;min-height:52px}
-    .chat-form button:disabled{opacity:.55;cursor:wait}
-    .contact-card{padding:clamp(30px,6vw,72px);position:relative;overflow:hidden;background:radial-gradient(680px 360px at 85% 0%,rgba(200,255,61,.13),transparent 60%),linear-gradient(145deg,rgba(22,29,39,.94),rgba(10,14,20,.9))}
-    .contact-card h2{max-width:980px}
-    .contact-card p{color:var(--muted);max-width:760px;font-size:1.08rem}
-    footer{padding:34px 0 48px;border-top:1px solid var(--line);color:var(--dim);font-family:var(--mono);font-size:.78rem}
-    .footer-inner{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
-    .reveal{opacity:0;transform:translateY(28px);transition:opacity .75s ease,transform .75s ease}
-    .reveal.visible{opacity:1;transform:none}
-
-    /* V2 experience layer: original lightweight interaction system */
-    body{--scroll:0;--mx:50vw;--my:40vh}
-    .boot{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:radial-gradient(700px 420px at 50% 45%,rgba(0,212,200,.16),transparent 62%),#070a0f;transition:opacity .55s ease,clip-path .7s cubic-bezier(.76,0,.24,1);clip-path:inset(0 0 0 0)}
-    .boot.done{opacity:0;pointer-events:none;clip-path:inset(0 0 100% 0)}
-    .boot-core{width:min(520px,calc(100% - 40px));font-family:var(--mono)}
-    .boot-logo{font-family:var(--display);font-size:clamp(3rem,12vw,7rem);line-height:.85;letter-spacing:-.07em}
-    .boot-logo span{color:transparent;-webkit-text-stroke:1px var(--teal)}
-    .boot-lines{margin-top:26px;color:var(--dim);font-size:.78rem;line-height:2;text-transform:uppercase;letter-spacing:.12em}
-    .boot-lines i{display:block;height:3px;margin-top:18px;background:linear-gradient(90deg,var(--teal),var(--lime));transform-origin:left;animation:bootLoad .85s cubic-bezier(.76,0,.24,1) both}
-    @keyframes bootLoad{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-    .cursor,.cursor-ring{position:fixed;left:0;top:0;z-index:180;pointer-events:none;border-radius:50%;opacity:0;will-change:transform}
-    .cursor{width:8px;height:8px;background:var(--lime);box-shadow:0 0 18px rgba(200,255,61,.8)}
-    .cursor-ring{width:42px;height:42px;border:1px solid rgba(0,212,200,.72);transition:width .22s,height .22s,border-color .22s,background .22s}
-    .cursor-ring::before,.cursor-ring::after{content:"";position:absolute;background:rgba(0,212,200,.65)}
-    .cursor-ring::before{left:50%;top:-7px;width:1px;height:7px}.cursor-ring::after{left:-7px;top:50%;width:7px;height:1px}
-    body.cursor-on .cursor,body.cursor-on .cursor-ring{opacity:1}
-    body.cursor-hot .cursor-ring{width:68px;height:68px;border-color:rgba(200,255,61,.9);background:rgba(200,255,61,.05)}
-    @media(pointer:fine){body.cursor-on,body.cursor-on a,body.cursor-on button,body.cursor-on input{cursor:none}}
-    .progress-rail{position:fixed;right:22px;top:50%;z-index:60;width:34px;height:min(52vh,520px);transform:translateY(-50%);pointer-events:none}
-    .progress-rail svg{width:100%;height:100%;overflow:visible}
-    .progress-rail .rail-bg{fill:none;stroke:rgba(232,237,242,.13);stroke-width:1}
-    .progress-rail .rail-live{fill:none;stroke:url(#railGradient);stroke-width:2;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:calc(100 - var(--scroll) * 100)}
-    .progress-rail circle{fill:#0a0e14;stroke:rgba(232,237,242,.38);transition:fill .25s,stroke .25s,r .25s}
-    .progress-rail circle.active{fill:var(--lime);stroke:var(--lime);r:5}
-    .hero{isolation:isolate;overflow:hidden}
-    .hero::before{content:"SYSTEM";position:absolute;z-index:-1;right:-.08em;bottom:-.16em;font-family:var(--display);font-size:clamp(7rem,24vw,24rem);line-height:.78;letter-spacing:-.08em;color:transparent;-webkit-text-stroke:1px rgba(0,212,200,.12);transform:translateY(calc(var(--scroll) * -70px)) rotate(-3deg)}
-    .hero::after{content:"";position:absolute;inset:auto -10% -18% -10%;height:34%;z-index:-1;background:radial-gradient(55% 100% at 50% 100%,rgba(0,212,200,.22),transparent 70%);filter:blur(18px)}
-    .hero h1 span{display:block;overflow:hidden}
-    .hero h1 .signal{display:inline-block;position:relative}
-    .hero h1 .signal::after{content:"";position:absolute;left:0;right:0;bottom:.04em;height:.08em;background:var(--lime);transform:scaleX(0);transform-origin:left;animation:signalLine 1s .75s cubic-bezier(.76,0,.24,1) both}
-    @keyframes signalLine{to{transform:scaleX(1)}}
-    .portrait-card{transform:rotate(1.2deg) translate3d(var(--px,0),var(--py,0),0);transition:transform .35s ease}
-    .portrait-card .portrait{transform:scale(1.06) translate3d(var(--ix,0),var(--iy,0),0);transition:transform .45s ease,filter .45s ease}
-    .portrait-card:hover .portrait{filter:saturate(1.05) contrast(1.1) hue-rotate(-4deg)}
-    .orbit{position:absolute;z-index:3;font-family:var(--mono);font-size:.68rem;font-weight:900;letter-spacing:.12em;color:#041114;background:var(--teal);padding:8px 11px;border-radius:999px;box-shadow:0 12px 34px rgba(0,212,200,.25);animation:floaty 5s ease-in-out infinite}
-    .orbit.one{left:-28px;top:16%}.orbit.two{right:-22px;top:42%;background:var(--lime);animation-delay:-1.7s}.orbit.three{left:8%;bottom:-18px;background:var(--warm);color:#170b07;animation-delay:-3s}
-    @keyframes floaty{50%{transform:translateY(-12px) rotate(-2deg)}}
-    .ticker{overflow:hidden;border-block:1px solid var(--line);background:rgba(8,11,16,.72);transform:rotate(-1deg) scale(1.02);position:relative;z-index:2}
-    .ticker-track{display:flex;width:max-content;animation:tickerMove 26s linear infinite}
-    .ticker span{padding:15px 26px;font-family:var(--mono);font-size:.78rem;font-weight:900;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap;color:var(--muted)}
-    .ticker b{color:var(--teal)} .ticker em{color:var(--lime);font-style:normal}
-    @keyframes tickerMove{to{transform:translateX(-50%)}}
-    section{position:relative}
-    section:not(.hero)::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(620px 340px at var(--gx,80%) 0%,rgba(0,212,200,.075),transparent 65%);opacity:0;transition:opacity .8s}
-    section.in-view::before{opacity:1}
-    .section-head h2{position:relative}
-    .section-head h2::after{content:attr(data-ghost);position:absolute;left:-.04em;top:-.52em;z-index:-1;font-size:.42em;letter-spacing:.08em;color:transparent;-webkit-text-stroke:1px rgba(0,212,200,.16);white-space:nowrap}
-    .reveal{transition-delay:var(--d,0ms);clip-path:inset(0 0 12% 0 round 18px)}
-    .reveal.visible{clip-path:inset(0 0 0 0 round 18px)}
-    .magnetic{will-change:transform}
-    .btn{position:relative;overflow:hidden}
-    .btn::before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 25%,rgba(255,255,255,.34),transparent 62%);transform:translateX(-120%);transition:transform .55s}
-    .btn:hover::before{transform:translateX(120%)}
-    .step,.skill-item,.project{transform-style:preserve-3d}
-    .step:hover,.skill-item:hover{border-color:rgba(0,212,200,.48)}
-    .skill-item{position:relative;overflow:hidden;background:radial-gradient(240px 160px at var(--hx,50%) var(--hy,50%),rgba(0,212,200,.17),transparent 65%),rgba(10,14,20,.42)}
-    .skill-item::after{content:"";position:absolute;left:0;right:0;top:-40%;height:36%;background:linear-gradient(180deg,transparent,rgba(95,245,232,.13),transparent);transform:translateY(-120%);pointer-events:none}
-    .skill-item:hover::after{animation:scan .8s ease}
-    @keyframes scan{to{transform:translateY(420%)}}
-    .level i{transform-origin:left;transform:scaleX(0);transition:transform 1.1s cubic-bezier(.76,0,.24,1)}
-    .visible .level i{transform:scaleX(1)}
-    .project{--rx:0deg;--ry:0deg;transform:perspective(1000px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(var(--lift,0));transition:transform .28s ease,border-color .28s}
-    .project:hover{--lift:-7px}
-    .project::after{content:"";position:absolute;inset:-40%;background:conic-gradient(from var(--angle,0deg),transparent 0 72%,rgba(95,245,232,.34) 82%,transparent 92%);opacity:0;transition:opacity .3s;pointer-events:none}
-    .project:hover::after{opacity:1;animation:traceSpin 2.4s linear infinite}
-    @keyframes traceSpin{to{--angle:360deg}}
-    @property --angle{syntax:"<angle>";initial-value:0deg;inherits:false}
-    .project-detail{max-height:0;overflow:hidden;opacity:0;transform:translateY(8px);transition:max-height .5s cubic-bezier(.76,0,.24,1),opacity .35s,transform .35s}
-    .project.expanded .project-detail{max-height:220px;opacity:1;transform:none}
-    .project-detail p{border-top:1px dashed rgba(0,212,200,.28);padding-top:16px;font-size:.94rem}
-    .expand-btn{margin-top:18px;align-self:flex-start;border:1px solid rgba(0,212,200,.38);background:rgba(0,212,200,.07);color:var(--teal2);border-radius:999px;padding:9px 13px;font-family:var(--mono);font-size:.72rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;position:relative;z-index:2}
-    .expand-btn:hover{background:rgba(0,212,200,.16)}
-    .glitch{position:relative}
-    .glitch::before,.glitch::after{content:attr(data-text);position:absolute;inset:0;opacity:0;pointer-events:none;overflow:hidden}
-    .glitch:hover::before,.glitch:focus-visible::before{opacity:.75;color:var(--warm);transform:translate(2px,-1px);clip-path:inset(12% 0 58% 0)}
-    .glitch:hover::after,.glitch:focus-visible::after{opacity:.75;color:var(--teal);transform:translate(-2px,1px);clip-path:inset(62% 0 8% 0)}
-    .chat-panel{position:relative;box-shadow:0 30px 90px rgba(0,0,0,.42),0 0 0 1px rgba(0,212,200,.08),0 0 70px rgba(0,212,200,.08)}
-    .chat-panel::before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(180deg,transparent 0 3px,rgba(95,245,232,.018) 4px);z-index:2}
-    .terminal-lights{display:inline-flex;gap:7px;margin-right:12px;vertical-align:middle}
-    .terminal-lights i{width:9px;height:9px;border-radius:50%;background:var(--warm);box-shadow:0 0 12px rgba(255,107,74,.55)}
-    .terminal-lights i:nth-child(2){background:var(--lime)}.terminal-lights i:nth-child(3){background:var(--teal)}
-    .msg.bot{box-shadow:inset 3px 0 0 rgba(0,212,200,.65)}
-    .msg.typing::after{content:"▋";color:var(--lime);animation:blink .75s steps(1) infinite;margin-left:3px}
-    @keyframes blink{50%{opacity:0}}
-    .suggestions button{transition:transform .2s,background .2s,border-color .2s}
-    .suggestions button:hover{transform:translateY(-3px) rotate(-1deg);border-color:var(--lime)}
-    .portrait-card.reveal,.portrait-card.reveal.visible{clip-path:none;overflow:visible}
-    .contact-card::after{content:"READY";position:absolute;right:-.08em;bottom:-.28em;font-family:var(--display);font-size:clamp(5rem,15vw,13rem);line-height:1;color:transparent;-webkit-text-stroke:1px rgba(200,255,61,.14);pointer-events:none}
-    @media(max-width:760px){
-      .progress-rail{right:8px;width:22px;height:38vh;opacity:.72}.orbit.one{left:8px}.orbit.two{right:8px}.orbit.three{left:18px}
-      .ticker{transform:none}.project:hover{--lift:0}.cursor,.cursor-ring{display:none}
-      .hero::before{font-size:9rem;right:-.35em}.section-head h2::after{display:none}
-    }
-    @media(pointer:coarse){.cursor,.cursor-ring{display:none}.btn:active,.project:active,.skill-item:active{transform:scale(.985)}}
-    @media (max-width:1080px){
-      nav a{display:none}.hero-grid,.chat-layout,.skills{grid-template-columns:1fr}
-      .portrait-card{max-width:560px}.pipeline{grid-template-columns:repeat(2,1fr)}.pipeline::before{display:none}
-      .projects{grid-template-columns:1fr}.project{min-height:auto}.section-head{grid-template-columns:1fr}
-    }
-    @media (max-width:640px){
-      .wrap{width:min(100% - 28px,var(--max))}.brand span{display:none}.topbar-inner{min-height:62px}
-      .statusbar .wrap{justify-content:flex-start}.statusbar .hide-mobile{display:none}
-      .hero{padding-top:126px;min-height:auto}h1{font-size:clamp(3rem,17vw,5.2rem)}
-      .hero-meta{grid-template-columns:1fr}.pipeline,.skill-grid{grid-template-columns:1fr}
-      .portrait-tag{left:18px;right:18px;bottom:18px}.chat-panel{min-height:560px}.msg{max-width:94%}
-      .chat-form{padding:12px}.chat-form button{padding:0 16px}.btn{width:100%}
-      section{padding:76px 0}.lang button{min-width:40px;padding-inline:8px}
-    }
-    @media (prefers-reduced-motion:reduce){
-      html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
-      .reveal{opacity:1;transform:none;clip-path:none}#coreCanvas,.cursor,.cursor-ring,.progress-rail,.boot{display:none!important}.portrait-card,.project,.ticker{transform:none}.ticker-track{animation:none}.orbit{animation:none}
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gustavo Diaciunas | Software, Dados, IA e Automação</title>
+<meta name="description" content="Portfólio de Gustavo Diaciunas, estudante de ADS em Suzano, focado em software, dados, IA, automação e SAP. Aberto a estágio.">
+<meta name="theme-color" content="#05070b"><meta name="color-scheme" content="dark">
+<meta property="og:type" content="website"><meta property="og:title" content="Gustavo Diaciunas | System in Motion">
+<meta property="og:description" content="Software, dados, IA, automação e SAP. Aberto a estágio.">
+<meta property="og:image" content="assets/gustavo.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2305070b'/%3E%3Ccircle cx='32' cy='32' r='15' fill='none' stroke='%2300d4c8' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%23c8ff3d'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#05070b;--ink:#f2f5f7;--muted:#bcc6cf;--dim:#8d9aa7;--accent:#00d4c8;--accent2:#c8ff3d;--line:rgba(242,245,247,.16);
+--font:Inter,ui-sans-system,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+--display:"Arial Black",Inter,ui-sans-system,system-ui,sans-serif;
+--mono:"JetBrains Mono","IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--progress:0}
+*{box-sizing:border-box}html{scroll-behavior:smooth;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.55;overflow-x:clip;transition:background .9s}
+body[data-chapter="1"]{--accent:#f5c451;--accent2:#00d4c8;background:#0a0803}
+body[data-chapter="2"]{--accent:#9b7bff;--accent2:#ff7ad9;background:#080512}
+body[data-chapter="3"]{--accent:#ff7ad9;--accent2:#f5c451;background:#0d0510}
+body[data-chapter="4"]{--accent:#55e68a;--accent2:#00d4c8;background:#03100a}
+body[data-chapter="5"]{--accent:#ff8a5c;--accent2:#c8ff3d;background:#100604}
+a{color:inherit;text-decoration:none}button,input{font:inherit}
+:focus-visible{outline:3px solid var(--accent2);outline-offset:4px;border-radius:10px}
+::selection{background:var(--accent2);color:#071014}
+.skip{position:fixed;left:14px;top:-90px;z-index:300;background:var(--accent2);color:#071014;padding:12px 18px;border-radius:999px;font-weight:900;transition:top .2s}
+.skip:focus{top:14px}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#scene{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.aura{position:fixed;inset:-20%;z-index:0;pointer-events:none;background:
+radial-gradient(42% 34% at calc(50% + var(--aura-x,0px)) 42%,color-mix(in srgb,var(--accent) 26%,transparent),transparent 70%),
+radial-gradient(30% 26% at 82% 78%,color-mix(in srgb,var(--accent2) 14%,transparent),transparent 72%),
+radial-gradient(26% 22% at 12% 18%,rgba(255,255,255,.05),transparent 70%);transition:background .9s}
+.grain{position:fixed;inset:0;z-index:3;pointer-events:none;opacity:.05;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.75'/%3E%3C/svg%3E")}
+.spine{position:fixed;left:50%;top:0;bottom:0;width:2px;z-index:1;pointer-events:none;transform:translateX(-50%);background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--accent) 55%,transparent) 18%,color-mix(in srgb,var(--accent2) 45%,transparent) 55%,transparent)}
+.spine::after{content:"";position:absolute;left:50%;top:0;width:9px;height:calc(var(--progress)*100%);transform:translateX(-50%);border-radius:99px;background:linear-gradient(180deg,transparent,var(--accent),var(--accent2));filter:blur(5px);opacity:.8}
+.core-wrap{position:fixed;left:50%;top:50%;z-index:2;width:min(64vmin,580px);aspect-ratio:1;pointer-events:none;will-change:transform;
+transform:translate(calc(-50% + var(--core-x,0px)),calc(-50% + var(--core-y,0px))) scale(var(--core-s,1)) rotate(var(--core-r,0deg))}
+.core{width:100%;height:100%;pointer-events:auto;touch-action:pan-y;cursor:grab;border-radius:50%}.core:active{cursor:grabbing}
+.core svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 36px color-mix(in srgb,var(--accent) 45%,transparent))}
+.core .ring{fill:none;stroke:url(#chrome);stroke-width:11;stroke-linecap:round}
+.core .ring2{fill:none;stroke:color-mix(in srgb,var(--accent) 75%,white);stroke-width:2;stroke-dasharray:4 14;opacity:.9}
+.core .ring3{fill:none;stroke:rgba(255,255,255,.35);stroke-width:1.4;stroke-dasharray:90 46}
+.core .orb{fill:url(#orbGrad)}.core .node{fill:var(--accent2)}
+.core .orbit{transform-origin:200px 200px;animation:spin 26s linear infinite}
+.core .orbit.rev{animation-direction:reverse;animation-duration:38s}
+@keyframes spin{to{transform:rotate(360deg)}}
+.core-label{position:absolute;left:50%;top:calc(100% + 6px);transform:translateX(-50%);font-family:var(--mono);font-size:.64rem;letter-spacing:.24em;color:var(--dim);white-space:nowrap;text-transform:uppercase}
+.loader{position:fixed;inset:0;z-index:250;display:grid;place-items:center;background:#030507;transition:opacity .6s,clip-path .8s cubic-bezier(.76,0,.24,1);clip-path:inset(0)}
+.loader.done{opacity:0;pointer-events:none;clip-path:inset(0 0 100% 0)}
+.loader-inner{text-align:center;font-family:var(--mono)}
+.loader-count{font-size:clamp(3.4rem,14vw,8rem);font-weight:900;letter-spacing:-.06em;line-height:1}
+.loader-count span{color:var(--accent)}
+.loader p{color:var(--dim);letter-spacing:.22em;text-transform:uppercase;font-size:.72rem;margin:18px 0 0}
+.loader-bar{width:min(320px,70vw);height:2px;background:rgba(255,255,255,.14);margin:26px auto 0;overflow:hidden}
+.loader-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+.pill-nav{position:fixed;top:max(14px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:120;display:flex;align-items:center;gap:4px;padding:6px;border:1px solid var(--line);border-radius:999px;background:rgba(8,12,18,.58);backdrop-filter:blur(20px) saturate(150%);box-shadow:0 18px 60px rgba(0,0,0,.4)}
+.pill-nav a,.pill-nav button{border:0;background:transparent;color:var(--muted);min-height:44px;padding:10px 17px;border-radius:999px;font-family:var(--mono);font-size:.73rem;font-weight:900;letter-spacing:.15em;text-transform:uppercase;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.pill-nav .brand{color:#071014;background:linear-gradient(120deg,var(--accent),var(--accent2))}
+.pill-nav a:hover,.pill-nav button:hover{color:var(--ink);background:rgba(255,255,255,.08)}
+.pill-nav .brand:hover{color:#071014}
+.sound-toggle .eq{display:inline-flex;align-items:flex-end;gap:2px;height:14px}
+.sound-toggle .eq i{width:3px;height:4px;background:currentColor;border-radius:2px;transition:height .25s}
+.sound-toggle[aria-pressed="true"]{color:var(--accent2)}
+.sound-toggle[aria-pressed="true"] .eq i{animation:eq .7s ease-in-out infinite alternate}
+.sound-toggle[aria-pressed="true"] .eq i:nth-child(2){animation-delay:-.25s}.sound-toggle[aria-pressed="true"] .eq i:nth-child(3){animation-delay:-.45s}
+@keyframes eq{from{height:4px}to{height:14px}}
+.lang{position:fixed;top:max(14px,env(safe-area-inset-top));right:14px;z-index:120;display:flex;gap:2px;padding:4px;border:1px solid var(--line);border-radius:999px;background:rgba(8,12,18,.58);backdrop-filter:blur(18px)}
+.lang button{border:0;background:transparent;color:var(--dim);min-width:42px;min-height:38px;border-radius:999px;cursor:pointer;font-family:var(--mono);font-size:.72rem;font-weight:900}
+.lang button[aria-pressed="true"]{background:var(--ink);color:#071014}
+.chapter-meter{position:fixed;left:16px;top:50%;z-index:110;transform:translateY(-50%);font-family:var(--mono);font-size:.68rem;letter-spacing:.2em;color:var(--dim);writing-mode:vertical-rl;text-transform:uppercase}
+.chapter-meter b{color:var(--accent)}
+.ask-pill{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:120;display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 10px 8px 22px;border:1px solid var(--line);border-radius:999px;background:rgba(8,12,18,.66);backdrop-filter:blur(22px) saturate(160%);color:var(--ink);cursor:pointer;box-shadow:0 22px 70px rgba(0,0,0,.48);font-family:var(--mono);font-size:.76rem;font-weight:900;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
+.ask-pill i{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(130deg,var(--accent),var(--accent2));color:#071014;font-style:normal}
+.ask-pill:hover{border-color:var(--accent)}
+.cursor,.cursor-ring{position:fixed;left:0;top:0;z-index:220;pointer-events:none;border-radius:50%;opacity:0;will-change:transform}
+.cursor{width:7px;height:7px;background:var(--accent2)}
+.cursor-ring{width:44px;height:44px;border:1px solid color-mix(in srgb,var(--accent) 80%,white);transition:width .2s,height .2s,background .2s}
+body.cursor-on .cursor,body.cursor-on .cursor-ring{opacity:1}
+body.cursor-hot .cursor-ring{width:72px;height:72px;background:color-mix(in srgb,var(--accent) 10%,transparent)}
+@media(pointer:fine){body.cursor-on,body.cursor-on a,body.cursor-on button,body.cursor-on input{cursor:none}}
+main{position:relative;z-index:4}
+.chapter{position:relative;min-height:100svh;display:flex;align-items:center;padding:128px 20px 132px;overflow:clip}
+.chapter-inner{width:min(1440px,100%);margin-inline:auto;position:relative}
+.eyebrow{font-family:var(--mono);color:var(--accent);font-size:.72rem;font-weight:900;letter-spacing:.24em;text-transform:uppercase;display:flex;align-items:center;gap:12px}
+.eyebrow::before{content:"";width:44px;height:1px;background:var(--accent)}
+.ghost-num{position:absolute;right:-.04em;top:-.3em;z-index:-1;font-family:var(--display);font-size:clamp(9rem,30vw,28rem);line-height:.8;color:transparent;-webkit-text-stroke:1px color-mix(in srgb,var(--accent) 26%,transparent);pointer-events:none}
+h1,h2,h3{margin:0;line-height:.92;text-wrap:balance}
+.statement{font-family:var(--display);text-transform:uppercase;letter-spacing:-.055em;font-size:clamp(2.9rem,9vw,8.6rem);margin-top:22px}
+.statement em{font-style:normal;color:transparent;-webkit-text-stroke:1.6px var(--accent)}
+.lead{color:var(--muted);font-size:clamp(1.02rem,1.7vw,1.28rem);max-width:680px;margin-top:28px}.lead strong{color:var(--ink)}
+.reveal{transition:opacity .9s cubic-bezier(.22,1,.36,1),transform .9s cubic-bezier(.22,1,.36,1),clip-path .9s cubic-bezier(.22,1,.36,1)}
+.js .reveal{opacity:0;transform:translateY(54px) scale(.985);clip-path:inset(0 0 14% 0 round 28px)}
+.js .reveal.visible{opacity:1;transform:none;clip-path:inset(0 0 0 0 round 28px)}
+.hero{padding-top:108px}
+.hero-poster{position:relative;min-height:calc(100svh - 240px);display:flex;flex-direction:column;justify-content:center}
+.hero-kicker{display:flex;justify-content:space-between;gap:16px;font-family:var(--mono);font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;color:var(--dim);position:relative;z-index:5}
+.hero-kicker b{color:var(--accent2)}
+.hero-name{position:relative;z-index:4;font-family:var(--display);text-transform:uppercase;line-height:.8;letter-spacing:-.065em;margin-top:4vh;pointer-events:none}
+.hero-name .first{display:block;font-size:clamp(4.1rem,17.5vw,17rem)}
+.hero-name .last{display:block;font-size:clamp(3.3rem,14.6vw,14.2rem);color:transparent;-webkit-text-stroke:2px rgba(242,245,247,.88);transform:translateX(4vw)}
+.hero-name .signal{display:block;font-size:clamp(1.65rem,5.4vw,5rem);letter-spacing:-.04em;color:var(--accent);margin-top:2.4vh;text-shadow:0 0 42px color-mix(in srgb,var(--accent) 45%,transparent)}
+.portrait-stage{position:absolute;z-index:3;right:2vw;top:50%;width:min(37vw,510px);aspect-ratio:3/4;transform:translateY(-48%) rotate(2deg)}
+.portrait-mask{width:100%;height:100%;overflow:hidden;border-radius:48% 48% 42% 42%/34% 34% 30% 30%;box-shadow:0 40px 120px rgba(0,0,0,.55)}
+.portrait-mask img{width:100%;height:112%;object-fit:cover;object-position:center 38%;display:block;transform:translateY(var(--photo-y,0px)) scale(1.04);filter:saturate(.92) contrast(1.08)}
+.portrait-stage::before{content:"";position:absolute;inset:-18px;border:1px solid color-mix(in srgb,var(--accent) 55%,transparent);border-radius:48% 48% 42% 42%/34% 34% 30% 30%;transform:rotate(-3deg)}
+.portrait-tag{position:absolute;left:50%;bottom:-18px;transform:translateX(-50%) rotate(-2deg);background:var(--accent2);color:#071014;font-family:var(--mono);font-size:.68rem;font-weight:900;letter-spacing:.14em;padding:10px 14px;border-radius:999px;white-space:nowrap}
+.hero-bottom{position:relative;z-index:5;display:grid;grid-template-columns:minmax(0,640px) auto;gap:28px;align-items:end;margin-top:5vh}
+.telemetry{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:30px;max-width:780px}
+.telemetry div{border-top:1px solid var(--line);padding-top:12px}
+.telemetry b{display:block;font-family:var(--display);font-size:clamp(1.2rem,2.6vw,2.2rem);line-height:1}
+.telemetry b span{color:var(--accent)}
+.telemetry small{display:block;color:var(--dim);font-family:var(--mono);font-size:.63rem;letter-spacing:.1em;text-transform:uppercase;margin-top:7px;line-height:1.45}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:14px 24px;border-radius:999px;border:1px solid var(--line);background:rgba(10,15,22,.58);backdrop-filter:blur(16px);font-weight:900;transition:transform .25s,border-color .25s}
+.btn:hover{transform:translateY(-3px);border-color:var(--accent)}
+.btn.primary{background:var(--accent2);color:#071014;border-color:var(--accent2)}
+.scroll-hint{position:absolute;left:50%;bottom:-54px;transform:translateX(-50%);font-family:var(--mono);font-size:.66rem;letter-spacing:.26em;color:var(--dim);text-transform:uppercase;white-space:nowrap}
+.scroll-hint::after{content:"";display:block;width:1px;height:34px;margin:10px auto 0;background:linear-gradient(var(--accent),transparent);animation:drip 1.8s ease-in-out infinite}
+@keyframes drip{50%{transform:scaleY(.45);opacity:.4}}
+.skill-strip{position:relative;z-index:5;margin-top:7vh;border-block:1px solid var(--line);overflow:hidden;transform:rotate(-1.2deg) scale(1.03);background:rgba(5,8,12,.5);backdrop-filter:blur(10px)}
+.skill-strip-track{display:flex;width:max-content;animation:strip 28s linear infinite}
+.skill-strip span{padding:16px 30px;font-family:var(--display);font-size:clamp(1rem,2.4vw,1.8rem);text-transform:uppercase;white-space:nowrap;color:transparent;-webkit-text-stroke:1px rgba(242,245,247,.62)}
+.skill-strip b{color:var(--accent);-webkit-text-stroke:0}
+@keyframes strip{to{transform:translateX(-50%)}}
+.pathway{margin-top:9vh;display:grid;gap:12vh;position:relative}
+.node-card{width:min(560px,88vw);padding:30px;border:1px solid var(--line);border-radius:32px;background:linear-gradient(145deg,rgba(255,255,255,.09),rgba(10,15,22,.52) 45%,color-mix(in srgb,var(--accent) 10%,transparent));backdrop-filter:blur(22px) saturate(150%);box-shadow:0 34px 100px rgba(0,0,0,.42);position:relative;transform:rotate(var(--tilt,-1.4deg))}
+.node-card:nth-child(even){margin-left:auto;--tilt:1.6deg}
+.node-card::before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(115deg,transparent 28%,rgba(255,255,255,.16),transparent 58%);transform:translateX(-115%);transition:transform .8s;pointer-events:none}
+.node-card:hover::before,.node-card:focus-within::before{transform:translateX(115%)}
+.node-index{font-family:var(--display);font-size:4.6rem;line-height:.85;color:transparent;-webkit-text-stroke:1.4px var(--accent)}
+.node-card .kicker{font-family:var(--mono);color:var(--accent);font-size:.7rem;font-weight:900;letter-spacing:.2em;text-transform:uppercase;margin-top:22px}
+.node-card h3{font-size:clamp(1.7rem,3.4vw,2.7rem);letter-spacing:-.035em;margin-top:10px}
+.node-card p{color:var(--muted);margin:16px 0 0}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.tag{font-family:var(--mono);font-size:.68rem;letter-spacing:.05em;color:var(--ink);border:1px solid color-mix(in srgb,var(--accent) 42%,transparent);background:color-mix(in srgb,var(--accent) 10%,transparent);padding:7px 10px;border-radius:999px}
+.projects{margin-top:9vh;display:grid;gap:14vh}
+.project{width:min(760px,92vw);min-height:62svh;padding:clamp(28px,5vw,54px);border:1px solid var(--line);border-radius:42px;position:relative;overflow:hidden;display:flex;flex-direction:column;
+background:linear-gradient(150deg,rgba(255,255,255,.11),rgba(9,13,20,.55) 42%,color-mix(in srgb,var(--accent) 16%,transparent));backdrop-filter:blur(26px) saturate(160%);box-shadow:0 44px 130px rgba(0,0,0,.5);transform:rotate(var(--tilt,-1.8deg)) translateX(var(--shift,-3vw))}
+.project:nth-child(even){margin-left:auto;--tilt:1.8deg;--shift:3vw}
+.project::before{content:attr(data-index);position:absolute;right:-.08em;top:-.22em;font-family:var(--display);font-size:clamp(9rem,26vw,22rem);line-height:.8;color:transparent;-webkit-text-stroke:1px color-mix(in srgb,var(--accent) 34%,transparent);pointer-events:none}
+.project::after{content:"";position:absolute;inset:auto -20% -42% 18%;height:62%;background:radial-gradient(circle,color-mix(in srgb,var(--accent) 30%,transparent),transparent 68%);filter:blur(24px);pointer-events:none}
+.project-top{display:flex;justify-content:space-between;gap:16px;align-items:center;position:relative;z-index:1}
+.status{font-family:var(--mono);font-size:.68rem;font-weight:900;letter-spacing:.13em;text-transform:uppercase;color:#071014;background:var(--accent);padding:8px 12px;border-radius:999px}
+.status.dev{background:var(--accent2)}
+.project h3{font-family:var(--display);text-transform:uppercase;letter-spacing:-.045em;font-size:clamp(2.4rem,6.4vw,5.6rem);margin-top:auto;position:relative;z-index:1}
+.project p{color:var(--muted);font-size:1.06rem;max-width:620px;position:relative;z-index:1}
+.project-detail{max-height:0;overflow:hidden;opacity:0;transition:max-height .65s cubic-bezier(.22,1,.36,1),opacity .45s;position:relative;z-index:1}
+.project.open .project-detail{max-height:260px;opacity:1}
+.project-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px;position:relative;z-index:1}
+.expand-btn{border:1px solid var(--line);background:rgba(255,255,255,.07);color:var(--ink);border-radius:999px;min-height:50px;padding:12px 20px;font-family:var(--mono);font-size:.72rem;font-weight:900;letter-spacing:.13em;text-transform:uppercase;cursor:pointer}
+.expand-btn:hover{border-color:var(--accent)}
+.project-link{display:inline-flex;align-items:center;min-height:50px;color:var(--accent2);font-weight:900}
+.drag-note{font-family:var(--mono);color:var(--dim);font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;margin-top:34px}
+.skills-orbit{margin-top:8vh;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.skill{padding:28px;border:1px solid var(--line);border-radius:30px;background:linear-gradient(150deg,rgba(255,255,255,.08),rgba(9,13,20,.5));backdrop-filter:blur(20px);transform:rotate(var(--tilt,0deg));transition:transform .35s,border-color .35s}
+.skill:nth-child(2n){--tilt:1.4deg}.skill:nth-child(3n){--tilt:-1.4deg}
+.skill:hover{transform:translateY(-8px) rotate(0);border-color:var(--accent)}
+.skill b{font-family:var(--display);font-size:clamp(1.25rem,2.4vw,2rem);text-transform:uppercase;letter-spacing:-.03em;display:block}
+.skill span{color:var(--muted);display:block;margin-top:10px}
+.level{height:5px;border-radius:99px;background:rgba(255,255,255,.12);margin-top:20px;overflow:hidden}
+.level i{display:block;height:100%;width:var(--w);border-radius:inherit;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+.principles{margin-top:8vh;display:grid;gap:0}
+.principle{display:grid;grid-template-columns:74px 1fr;gap:18px;align-items:center;padding:24px 0;border-top:1px solid var(--line);font-size:clamp(1.15rem,2.6vw,2rem);font-weight:800;letter-spacing:-.025em}
+.principle b{font-family:var(--mono);color:var(--accent);font-size:.78rem;letter-spacing:.18em}
+.ai-scene{text-align:center}
+.ai-scene .eyebrow{justify-content:center}.ai-scene .eyebrow::after{content:"";width:44px;height:1px;background:var(--accent)}
+.ai-scene .lead{margin-inline:auto}
+.ai-orb-button{margin:6vh auto 0;width:min(46vmin,340px);aspect-ratio:1;border-radius:50%;border:1px solid color-mix(in srgb,var(--accent) 55%,transparent);cursor:pointer;color:var(--ink);
+background:radial-gradient(circle at 34% 28%,rgba(255,255,255,.5),color-mix(in srgb,var(--accent) 42%,transparent) 26%,rgba(8,12,18,.72) 66%);backdrop-filter:blur(18px);
+font-family:var(--mono);font-size:.78rem;font-weight:900;letter-spacing:.2em;text-transform:uppercase;box-shadow:0 40px 120px color-mix(in srgb,var(--accent) 28%,transparent);transition:transform .35s}
+.ai-orb-button:hover{transform:scale(1.045)}
+.finale{text-align:center}
+.finale .eyebrow{justify-content:center}.finale .eyebrow::after{content:"";width:44px;height:1px;background:var(--accent)}
+.finale .lead{margin-inline:auto}
+.finale-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:14px;margin-top:44px}
+footer{position:relative;z-index:4;padding:34px 20px 118px;border-top:1px solid var(--line);color:var(--dim);font-family:var(--mono);font-size:.74rem}
+.footer-inner{width:min(1440px,100%);margin:auto;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.overlay{position:fixed;inset:0;z-index:180;display:grid;place-items:center;padding:18px;background:rgba(3,5,8,.62);backdrop-filter:blur(22px) saturate(140%);opacity:0;pointer-events:none;transition:opacity .45s}
+.overlay.open{opacity:1;pointer-events:auto}
+.overlay-card{width:min(920px,100%);max-height:min(88svh,900px);overflow:auto;border:1px solid var(--line);border-radius:38px;background:linear-gradient(155deg,rgba(255,255,255,.1),rgba(8,12,18,.88) 48%,color-mix(in srgb,var(--accent) 13%,transparent));box-shadow:0 50px 160px rgba(0,0,0,.62);transform:translateY(44px) scale(.97);transition:transform .55s cubic-bezier(.22,1,.36,1)}
+.overlay.open .overlay-card{transform:none}
+.overlay-head{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 24px;border-bottom:1px solid var(--line);background:rgba(7,10,15,.78);backdrop-filter:blur(18px);font-family:var(--mono);font-size:.74rem;font-weight:900;letter-spacing:.16em;text-transform:uppercase}
+.close-btn{border:1px solid var(--line);background:rgba(255,255,255,.07);color:var(--ink);min-width:48px;min-height:48px;border-radius:999px;cursor:pointer;font-size:1.1rem}
+.contact-body{padding:clamp(30px,6vw,68px)}
+.contact-body h2{font-family:var(--display);text-transform:uppercase;letter-spacing:-.05em;font-size:clamp(2.6rem,8vw,6.8rem)}
+.contact-body p{color:var(--muted);font-size:1.08rem;max-width:680px}
+.contact-links{display:grid;gap:14px;margin-top:38px}
+.contact-links a{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:24px;border:1px solid var(--line);border-radius:26px;background:rgba(255,255,255,.05);font-family:var(--display);text-transform:uppercase;font-size:clamp(1.4rem,4vw,2.6rem);letter-spacing:-.035em}
+.contact-links a:hover{border-color:var(--accent)}
+.contact-links span{font-family:var(--mono);font-size:.72rem;letter-spacing:.16em;color:var(--accent)}
+.chat-body{padding:24px}
+.chat-intro{color:var(--muted);margin:0 0 18px}
+.suggestions{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px}
+.suggestions button{border:1px solid color-mix(in srgb,var(--accent) 45%,transparent);background:color-mix(in srgb,var(--accent) 9%,transparent);color:var(--ink);border-radius:999px;padding:11px 15px;cursor:pointer;text-align:left}
+.messages{display:flex;flex-direction:column;gap:14px;min-height:280px;max-height:46svh;overflow:auto;padding:6px 2px 18px}
+.msg{max-width:88%;padding:15px 17px;border-radius:22px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
+.msg.bot{align-self:flex-start;background:color-mix(in srgb,var(--accent) 11%,rgba(10,15,22,.8));border:1px solid color-mix(in srgb,var(--accent) 28%,transparent);border-bottom-left-radius:7px}
+.msg.user{align-self:flex-end;background:var(--ink);color:#0b1016;border-bottom-right-radius:7px;font-weight:650}
+.msg small{display:block;margin-top:8px;color:var(--dim);font-family:var(--mono);font-size:.68rem}
+.chat-form{display:flex;gap:10px;padding-top:16px;border-top:1px solid var(--line)}
+.chat-form input{flex:1;min-width:0;min-height:56px;border:1px solid var(--line);border-radius:999px;background:rgba(5,8,12,.72);color:var(--ink);padding:0 20px}
+.chat-form input::placeholder{color:#7d8b99}
+.chat-form button{border:0;border-radius:999px;background:var(--accent2);color:#071014;font-weight:900;padding:0 24px;cursor:pointer;min-height:56px}
+.chat-form button:disabled{opacity:.55;cursor:wait}
+.glitch{position:relative}
+@media(hover:hover) and (pointer:fine){
+ .glitch:hover{animation:glitch .28s steps(2) both;text-shadow:3px 0 color-mix(in srgb,var(--accent) 75%,transparent),-3px 0 color-mix(in srgb,var(--accent2) 75%,transparent)}
+ @keyframes glitch{25%{transform:translate(2px,-1px) skewX(-2deg)}50%{transform:translate(-3px,1px)}75%{transform:translate(1px,2px) skewX(2deg)}}
+}
+@media(max-width:900px){
+ .chapter{padding:118px 16px 126px}.chapter-meter{display:none}
+ .pill-nav{left:12px;transform:none}.pill-nav a,.pill-nav button{padding-inline:13px}
+ .pill-nav .hide-mobile{display:none}.lang{right:12px;top:76px}.lang button{min-width:38px}
+ .hero-poster{min-height:calc(100svh - 244px)}
+ .portrait-stage{right:-9vw;top:42%;width:min(66vw,420px);opacity:.94}
+ .hero-name .first{font-size:18.5vw}.hero-name .last{font-size:15.4vw;transform:translateX(2vw)}
+ .hero-name .signal{font-size:8.2vw;max-width:78vw}
+ .hero-bottom{grid-template-columns:1fr;margin-top:8vh}
+ .telemetry{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .hero-actions .btn{flex:1}
+ .node-card,.project{width:92vw}.project{min-height:68svh;transform:rotate(var(--tilt,-1.2deg))}
+ .project:nth-child(even){--tilt:1.2deg}
+ .skills-orbit{grid-template-columns:1fr}
+ .principle{grid-template-columns:52px 1fr}
+ .ask-pill{width:calc(100% - 28px);justify-content:space-between}
+ .overlay{padding:10px}.overlay-card{border-radius:30px;max-height:92svh}
+ .chat-form button{padding-inline:17px}.msg{max-width:94%}
+ .core-wrap{width:min(86vmin,520px)}
+}
+@media(max-width:430px){
+ .pill-nav a,.pill-nav button{font-size:.66rem;padding-inline:10px;letter-spacing:.1em}
+ .lang button{min-width:34px;font-size:.66rem}
+ .hero-kicker span:last-child{display:none}
+ .telemetry b{font-size:1.35rem}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
+ .loader,.cursor,.cursor-ring,#scene,.grain{display:none!important}
+ .core .orbit{animation:none}.skill-strip-track{animation:none}
+ .js .reveal{opacity:1;transform:none;clip-path:none}
+ .core-wrap{transform:translate(-50%,-50%) scale(.72);opacity:.55}
+}
+</style>
+<noscript><style>.loader{display:none}.reveal{opacity:1!important;transform:none!important}</style></noscript>
 </head>
-<body>
-  <div class="boot" id="boot" aria-hidden="true"><div class="boot-core"><div class="boot-logo">GD<span>.SYS</span></div><div class="boot-lines"><span data-i18n="bootLine">Inicializando sistema / dados / automação / IA</span><i></i></div></div></div>
-  <div class="cursor" aria-hidden="true"></div><div class="cursor-ring" aria-hidden="true"></div>
-  <div class="progress-rail" aria-hidden="true"><svg viewBox="0 0 34 520" preserveAspectRatio="none"><defs><linearGradient id="railGradient" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#00d4c8"/><stop offset=".72" stop-color="#c8ff3d"/><stop offset="1" stop-color="#ff6b4a"/></linearGradient></defs><path class="rail-bg" d="M17 8 C4 120 30 210 17 320 C8 405 24 465 17 512" pathLength="100"/><path class="rail-live" d="M17 8 C4 120 30 210 17 320 C8 405 24 465 17 512" pathLength="100"/><circle data-rail="top" cx="17" cy="14" r="4"/><circle data-rail="trajectory" cx="13" cy="132" r="4"/><circle data-rail="projects" cx="22" cy="244" r="4"/><circle data-rail="skills" cx="15" cy="350" r="4"/><circle data-rail="ai" cx="20" cy="438" r="4"/><circle data-rail="contact" cx="17" cy="506" r="4"/></svg></div>
-  <a class="skip" href="#main" data-i18n="skip">Pular para o conteúdo</a>
-  <header class="topbar">
-    <div class="wrap topbar-inner">
-      <a class="brand" href="#top" aria-label="Gustavo Diaciunas">
-        <span class="brand-mark" aria-hidden="true">GD</span>
-        <span><strong>Gustavo</strong> <span>Diaciunas</span></span>
-      </a>
-      <nav aria-label="Principal">
-        <a href="#trajectory" data-i18n="navTrajectory">Trajetória</a>
-        <a href="#projects" data-i18n="navProjects">Projetos</a>
-        <a href="#skills" data-i18n="navSkills">Skills</a>
-        <a href="#ai" data-i18n="navAi">IA</a>
-        <a href="#contact" data-i18n="navContact">Contato</a>
-        <div class="lang" role="group" aria-label="Language">
-          <button type="button" data-lang="pt" aria-pressed="true">PT</button>
-          <button type="button" data-lang="en" aria-pressed="false">EN</button>
-          <button type="button" data-lang="es" aria-pressed="false">ES</button>
-        </div>
-      </nav>
-    </div>
-    <div class="statusbar" aria-label="Status">
-      <div class="wrap">
-        <span><span class="dot" aria-hidden="true"></span><span data-i18n="statusOpen">Aberto a estágio</span></span>
-        <span class="hide-mobile">SUZANO, SP / ADS UMC</span>
-        <span>SOFTWARE / DATA / AI / SAP</span>
-      </div>
-    </div>
-  </header>
+<body data-chapter="0">
+<div class="loader" id="loader" aria-hidden="true"><div class="loader-inner">
+<div class="loader-count"><span>//</span><span id="loaderCount">0</span></div>
+<p data-i18n="bootLine">Inicializando sistema / dados / automação / IA</p>
+<div class="loader-bar"><i id="loaderBar"></i></div></div></div>
+<a class="skip" href="#main" data-i18n="skip">Pular para o conteúdo</a>
+<canvas id="scene" aria-hidden="true"></canvas><div class="aura" aria-hidden="true"></div><div class="spine" aria-hidden="true"></div>
+<div class="core-wrap" aria-hidden="true"><div class="core" id="core" title="System core">
+<svg viewBox="0 0 400 400" role="img" aria-label="">
+<defs>
+<linearGradient id="chrome" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#ffffff"/><stop offset=".28" stop-color="var(--accent)"/><stop offset=".55" stop-color="#101722"/><stop offset=".78" stop-color="var(--accent2)"/><stop offset="1" stop-color="#ffffff"/>
+</linearGradient>
+<radialGradient id="orbGrad" cx=".35" cy=".3" r=".85">
+<stop offset="0" stop-color="#ffffff"/><stop offset=".32" stop-color="var(--accent)"/><stop offset=".72" stop-color="#0a1018"/><stop offset="1" stop-color="#05070b"/>
+</radialGradient>
+<filter id="softDistort"><feTurbulence type="fractalNoise" baseFrequency=".012 .03" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="7"/></filter>
+</defs>
+<g filter="url(#softDistort)">
+<circle class="ring" cx="200" cy="200" r="132" stroke-dasharray="620 210" transform="rotate(-38 200 200)"/>
+<circle class="ring3" cx="200" cy="200" r="162"/>
+<g class="orbit"><circle class="ring2" cx="200" cy="200" r="148"/><circle class="node" cx="348" cy="200" r="8"/><circle class="node" cx="86" cy="104" r="5"/></g>
+<g class="orbit rev"><circle class="ring2" cx="200" cy="200" r="108"/><circle class="node" cx="200" cy="92" r="6"/><circle class="node" cx="292" cy="274" r="5"/></g>
+<circle class="orb" cx="200" cy="200" r="58"/>
+<circle cx="178" cy="176" r="16" fill="rgba(255,255,255,.55)"/>
+</g></svg><span class="core-label">GD.SYS / CORE</span></div></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="cursor" aria-hidden="true"></div><div class="cursor-ring" aria-hidden="true"></div>
 
-  <main id="main">
-    <section class="hero" id="top" aria-labelledby="hero-title">
-      <canvas id="coreCanvas" aria-hidden="true"></canvas>
-      <div class="wrap hero-grid">
-        <div>
-          <p class="eyebrow" data-i18n="heroEyebrow">System in Motion</p>
-          <h1 id="hero-title">Gustavo <span class="outline">Diaciunas</span> <span class="signal" data-i18n="heroSignal">conecta sistemas.</span></h1>
-          <p class="hero-copy" data-i18n-html="heroCopy">Estudante de <strong>Análise e Desenvolvimento de Sistemas na UMC</strong>, em Suzano. Transformo processos reais em automação, dados claros e software útil, com foco em <strong>desenvolvimento, dados, IA e SAP</strong>.</p>
-          <div class="hero-actions">
-            <a class="btn primary magnetic" href="#projects" data-i18n="heroProjects">Ver projetos</a>
-            <a class="btn ghost magnetic" href="#ai" data-i18n="heroAsk">Perguntar para a IA</a>
-            <a class="btn ghost magnetic" href="https://www.linkedin.com/in/gustavo-diaciunas/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-          </div>
-          <div class="hero-meta" aria-label="Destaques">
-            <div class="meta-card"><b><span data-count="400">0</span>+</b><span data-i18n="metaEnrollments">matrículas por semestre em fluxo automatizado</span></div>
-            <div class="meta-card"><b>C1</b><span data-i18n="metaEnglish">inglês certificado EF SET</span></div>
-            <div class="meta-card"><b>SAP IS-U</b><span data-i18n="metaSap">experiência atual em atendimento EDP</span></div>
-          </div>
-        </div>
-        <figure class="portrait-card reveal" id="portraitCard"><span class="orbit one">DATA</span><span class="orbit two">AI / SAP</span><span class="orbit three">OPEN TO WORK</span>
-          <img class="portrait" src="assets/gustavo.jpg" width="900" height="1200" alt="Gustavo Diaciunas de terno, visto de cima em uma rua movimentada" data-i18n-alt="photoAlt" fetchpriority="high">
-          <figcaption class="portrait-tag">
-            <b data-i18n="photoName">Gustavo Diaciunas</b>
-            <span data-i18n="photoRole">ADS / UMC<br>SUZANO, SP</span>
-          </figcaption>
-        </figure>
-      </div>
-    </section>
+<header>
+<nav class="pill-nav" aria-label="Principal">
+<a class="brand magnetic" href="#top" aria-label="Gustavo Diaciunas">GD</a>
+<a class="hide-mobile magnetic" href="#projects" data-i18n="navProjects">Projetos</a>
+<button class="magnetic" type="button" data-open-contact data-i18n="navContact">Contato</button>
+<button class="sound-toggle magnetic" id="soundToggle" type="button" aria-pressed="false" aria-label="Sound">
+<span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span data-i18n="sound">Som</span></button>
+</nav>
+<div class="lang" role="group" aria-label="Language">
+<button type="button" data-lang="pt" aria-pressed="true">PT</button>
+<button type="button" data-lang="en" aria-pressed="false">EN</button>
+<button type="button" data-lang="es" aria-pressed="false">ES</button>
+</div>
+<div class="chapter-meter" aria-hidden="true"><b id="chapterNow">00</b> / 05&nbsp;&nbsp;<span id="chapterName">SYSTEM</span></div>
+</header>
 
-    <div class="ticker" aria-hidden="true"><div class="ticker-track"><span><b>Software</b> / Data / <em>AI</em> / Automation / SAP / Python / SQL / Power BI /</span><span><b>Software</b> / Data / <em>AI</em> / Automation / SAP / Python / SQL / Power BI /</span><span><b>Software</b> / Data / <em>AI</em> / Automation / SAP / Python / SQL / Power BI /</span><span><b>Software</b> / Data / <em>AI</em> / Automation / SAP / Python / SQL / Power BI /</span></div></div>
-    <section id="trajectory" aria-labelledby="trajectory-title">
-      <div class="wrap">
-        <div class="section-head reveal">
-          <div>
-            <p class="eyebrow" data-i18n="trajectoryEyebrow">Input / Process / Output</p>
-            <h2 id="trajectory-title" data-i18n-html="trajectoryTitle">Da fila de chamados <em>ao sistema.</em></h2>
-          </div>
-          <p data-i18n="trajectoryIntro">Minha trajetória passa por suporte, pessoas, dados e atendimento em operação real. Esse caminho me ensinou a enxergar o processo antes de automatizar a tela.</p>
-        </div>
-        <div class="pipeline">
-          <article class="step reveal">
-            <div class="node">01</div>
-            <p class="kicker">EuroChem / TI</p>
-            <h3 data-i18n="step1Title">Suporte que escuta o problema</h3>
-            <p data-i18n="step1Text">Experiência em suporte de TI, entendendo usuários, falhas e o custo de um processo mal desenhado.</p>
-            <div class="tags"><span class="tag">IT Support</span><span class="tag">Users</span><span class="tag">Process</span></div>
-          </article>
-          <article class="step reveal">
-            <div class="node">02</div>
-            <p class="kicker">EuroChem / RH</p>
-            <h3 data-i18n="step2Title">Automação com impacto real</h3>
-            <p data-i18n="step2Text">Automatizei um fluxo de RH com mais de 400 matrículas por semestre usando Power Automate.</p>
-            <div class="tags"><span class="tag">Power Automate</span><span class="tag">400+</span><span class="tag">HR Ops</span></div>
-          </article>
-          <article class="step reveal">
-            <div class="node">03</div>
-            <p class="kicker">Power BI / Data</p>
-            <h3 data-i18n="step3Title">Dados que chegam à decisão</h3>
-            <p data-i18n="step3Text">Criei um hub de dashboards em Power BI e apresentei o trabalho à VP de Pessoas e Cultura.</p>
-            <div class="tags"><span class="tag">Power BI</span><span class="tag">DAX</span><span class="tag">Analytics</span></div>
-          </article>
-          <article class="step reveal">
-            <div class="node">04</div>
-            <p class="kicker">EDP / NeoHype</p>
-            <h3 data-i18n="step4Title">Operação, cliente e SAP</h3>
-            <p data-i18n="step4Text">Hoje atuo no atendimento da EDP via NeoHype, usando SAP IS-U e aprendendo a estrutura por trás da operação.</p>
-            <div class="tags"><span class="tag">SAP IS-U</span><span class="tag">Customer</span><span class="tag">Operations</span></div>
-          </article>
-        </div>
-      </div>
-    </section>
+<main id="main">
+<section class="chapter hero" id="top" data-chapter="0" data-name="SYSTEM" aria-labelledby="hero-title">
+<div class="chapter-inner hero-poster">
+<div class="hero-kicker"><span><b>●</b> <span data-i18n="statusOpen">Aberto a estágio</span></span><span>SUZANO / SP / BRAZIL</span><span>ADS / UMC</span></div>
+<div class="portrait-stage" aria-hidden="false"><div class="portrait-mask">
+<img src="assets/gustavo.jpg" width="900" height="1200" fetchpriority="high" alt="Gustavo Diaciunas de terno, visto de cima em uma rua movimentada" data-i18n-alt="photoAlt">
+</div><span class="portrait-tag" data-i18n="photoRole">ADS / UMC · SUZANO, SP</span></div>
+<h1 class="hero-name" id="hero-title"><span class="first">Gustavo</span><span class="last">Diaciunas</span><span class="signal" data-i18n="heroSignal">conecta sistemas.</span></h1>
+<div class="hero-bottom">
+<div>
+<p class="lead" data-i18n-html="heroCopy">Estudante de <strong>Análise e Desenvolvimento de Sistemas na UMC</strong>, em Suzano. Transformo processos reais em automação, dados claros e software útil, com foco em <strong>desenvolvimento, dados, IA e SAP</strong>.</p>
+<div class="telemetry" aria-label="Proof">
+<div><b><span data-count="400">0</span>+</b><small data-i18n="metaEnrollments">matrículas por semestre em fluxo automatizado</small></div>
+<div><b>C1</b><small data-i18n="metaEnglish">inglês certificado EF SET</small></div>
+<div><b>ADS</b><small>UMC / Suzano</small></div>
+<div><b>SAP</b><small data-i18n="metaSap">experiência atual em atendimento EDP</small></div>
+</div></div>
+<div class="hero-actions">
+<a class="btn primary magnetic" href="#projects" data-i18n="heroProjects">Ver projetos</a>
+<button class="btn magnetic" type="button" data-open-ai data-i18n="heroAsk">Perguntar para a IA</button>
+</div></div>
+<div class="skill-strip" aria-hidden="true"><div class="skill-strip-track">
+<span>Python <b>✦</b> SQL <b>✦</b> Power BI <b>✦</b> DAX <b>✦</b> Power Automate <b>✦</b> SAP IS-U <b>✦</b> Django <b>✦</b> AI <b>✦</b></span>
+<span>Python <b>✦</b> SQL <b>✦</b> Power BI <b>✦</b> DAX <b>✦</b> Power Automate <b>✦</b> SAP IS-U <b>✦</b> Django <b>✦</b> AI <b>✦</b></span>
+</div></div>
+<div class="scroll-hint" data-i18n="scrollHint">Role para atravessar o sistema</div>
+</div></section>
 
-    <section id="projects" aria-labelledby="projects-title">
-      <div class="wrap">
-        <div class="section-head reveal">
-          <div>
-            <p class="eyebrow" data-i18n="projectsEyebrow">Project Lab</p>
-            <h2 id="projects-title" data-i18n-html="projectsTitle">Projetos como <em>módulos.</em></h2>
-          </div>
-          <p data-i18n="projectsIntro">Cada projeto testa uma parte do sistema: dados, lógica de negócio, interface e evolução contínua. Sem maquiagem de status.</p>
-        </div>
-        <div class="projects">
-          <article class="project reveal">
-            <div class="project-top"><span class="project-index">01</span><span class="status" data-i18n="statusLive">No GitHub</span></div>
-            <h3>HR Enrollment Analytics</h3>
-            <p data-i18n="project1Text">Análise de matrículas de RH com Python, SQL e SQLite, conectando experiência operacional, limpeza de dados e leitura para decisão.</p>
-            <button class="expand-btn magnetic" type="button" aria-expanded="false" data-expand data-i18n="expandProject">Abrir módulo</button><div class="project-detail"><p data-i18n="project1Detail"></p></div>
-            <div class="tags"><span class="tag">Python</span><span class="tag">SQL</span><span class="tag">SQLite</span><span class="tag">Data</span></div>
-            <a class="project-link" href="https://github.com/gust-diac/HR-Enrollment-Analytics" target="_blank" rel="noopener noreferrer"><span data-i18n="viewRepo">Ver repositório</span><span aria-hidden="true">↗</span></a>
-          </article>
-          <article class="project reveal">
-            <div class="project-top"><span class="project-index">02</span><span class="status" data-i18n="statusLive2">No GitHub</span></div>
-            <h3 data-i18n="project2Title">Sistema CRUD de Lanchonete</h3>
-            <p data-i18n="project2Text">Sistema em Python puro para produtos, colaboradores e pedidos, com regras de acesso e persistência em arquivos.</p>
-            <button class="expand-btn magnetic" type="button" aria-expanded="false" data-expand data-i18n="expandProject">Abrir módulo</button><div class="project-detail"><p data-i18n="project2Detail"></p></div>
-            <div class="tags"><span class="tag">Python</span><span class="tag">CRUD</span><span class="tag">Logic</span><span class="tag">Files</span></div>
-            <a class="project-link" href="https://github.com/gust-diac/sistema-lanchonete" target="_blank" rel="noopener noreferrer"><span data-i18n="viewRepo2">Ver repositório</span><span aria-hidden="true">↗</span></a>
-          </article>
-          <article class="project reveal">
-            <div class="project-top"><span class="project-index">03</span><span class="status dev" data-i18n="statusDev">Em desenvolvimento</span></div>
-            <h3>Financial Manager</h3>
-            <p data-i18n="project3Text">Aplicação web em Django para entender para onde o dinheiro vai, com histórico por mês e evolução planejada para importação e validação de planilhas.</p>
-            <button class="expand-btn magnetic" type="button" aria-expanded="false" data-expand data-i18n="expandProject">Abrir módulo</button><div class="project-detail"><p data-i18n="project3Detail"></p></div>
-            <div class="tags"><span class="tag">Django</span><span class="tag">Python</span><span class="tag">SQLite</span><span class="tag">Pandas</span></div>
-            <span class="project-link" aria-label="Status"><span data-i18n="project3Status">Construindo com dados reais</span></span>
-          </article>
-        </div>
-      </div>
-    </section>
+<section class="chapter" id="trajectory" data-chapter="1" data-name="TRAJECTORY" aria-labelledby="trajectory-title">
+<div class="chapter-inner"><span class="ghost-num" aria-hidden="true">01</span>
+<p class="eyebrow reveal" data-i18n="trajectoryEyebrow">Input / Process / Output</p>
+<h2 class="statement reveal glitch" id="trajectory-title" data-i18n-html="trajectoryTitle">Da fila de chamados <em>ao sistema.</em></h2>
+<p class="lead reveal" data-i18n="trajectoryIntro">Minha trajetória passa por suporte, pessoas, dados e atendimento em operação real. Esse caminho me ensinou a enxergar o processo antes de automatizar a tela.</p>
+<div class="pathway">
+<article class="node-card reveal"><div class="node-index">01</div><p class="kicker">EuroChem / TI</p><h3 data-i18n="step1Title">Suporte que escuta o problema</h3><p data-i18n="step1Text">Experiência em suporte de TI, entendendo usuários, falhas e o custo de um processo mal desenhado.</p><div class="tags"><span class="tag">IT Support</span><span class="tag">Users</span><span class="tag">Process</span></div></article>
+<article class="node-card reveal"><div class="node-index">02</div><p class="kicker">EuroChem / RH</p><h3 data-i18n="step2Title">Automação com impacto real</h3><p data-i18n="step2Text">Automatizei um fluxo de RH com mais de 400 matrículas por semestre usando Power Automate.</p><div class="tags"><span class="tag">Power Automate</span><span class="tag">400+</span><span class="tag">HR Ops</span></div></article>
+<article class="node-card reveal"><div class="node-index">03</div><p class="kicker">Power BI / Data</p><h3 data-i18n="step3Title">Dados que chegam à decisão</h3><p data-i18n="step3Text">Criei um hub de dashboards em Power BI e apresentei o trabalho à VP de Pessoas e Cultura.</p><div class="tags"><span class="tag">Power BI</span><span class="tag">DAX</span><span class="tag">Analytics</span></div></article>
+<article class="node-card reveal"><div class="node-index">04</div><p class="kicker">EDP / NeoHype</p><h3 data-i18n="step4Title">Operação, cliente e SAP</h3><p data-i18n="step4Text">Hoje atuo no atendimento da EDP via NeoHype, usando SAP IS-U e aprendendo a estrutura por trás da operação.</p><div class="tags"><span class="tag">SAP IS-U</span><span class="tag">Customer</span><span class="tag">Operations</span></div></article>
+</div></div></section>
 
-    <section id="skills" aria-labelledby="skills-title">
-      <div class="wrap">
-        <div class="section-head reveal">
-          <div>
-            <p class="eyebrow" data-i18n="skillsEyebrow">Capability Map</p>
-            <h2 id="skills-title" data-i18n-html="skillsTitle">Ferramenta muda. <em>Estrutura fica.</em></h2>
-          </div>
-          <p data-i18n="skillsIntro">Uso tecnologia para reduzir trabalho repetitivo, organizar dados e melhorar a experiência de quem está do outro lado do sistema.</p>
-        </div>
-        <div class="skills">
-          <article class="skill reveal">
-            <h3 data-i18n="skillsNow">O que já uso</h3>
-            <div class="skill-grid">
-              <div class="skill-item magnetic"><b>Python + SQL</b><span data-i18n="skillPython">dados, lógica e automação</span><div class="level"><i style="width:72%"></i></div></div>
-              <div class="skill-item magnetic"><b>Power BI + DAX</b><span data-i18n="skillBi">dashboards e indicadores</span><div class="level"><i style="width:78%"></i></div></div>
-              <div class="skill-item magnetic"><b>Power Automate</b><span data-i18n="skillAutomate">fluxos de RH e operação</span><div class="level"><i style="width:80%"></i></div></div>
-              <div class="skill-item magnetic"><b>SAP IS-U</b><span data-i18n="skillSap">atendimento e processo EDP</span><div class="level"><i style="width:58%"></i></div></div>
-              <div class="skill-item magnetic"><b>Django</b><span data-i18n="skillDjango">web app em desenvolvimento</span><div class="level"><i style="width:52%"></i></div></div>
-              <div class="skill-item magnetic"><b>Git + GitHub</b><span data-i18n="skillGit">versionamento e portfólio</span><div class="level"><i style="width:62%"></i></div></div>
-            </div>
-          </article>
-          <article class="skill reveal">
-            <h3 data-i18n="principlesTitle">Como eu trabalho</h3>
-            <div class="principles">
-              <div class="principle"><b>01</b><span data-i18n="principle1">Entender a estrutura antes de derrubar a cerca.</span></div>
-              <div class="principle"><b>02</b><span data-i18n="principle2">Automatizar o repetitivo para liberar tempo humano.</span></div>
-              <div class="principle"><b>03</b><span data-i18n="principle3">Mostrar dado com contexto, não só gráfico bonito.</span></div>
-              <div class="principle"><b>04</b><span data-i18n="principle4">Aprender teoria, reconhecer padrões e construir.</span></div>
-            </div>
-            <div class="tags">
-              <span class="tag" data-i18n="tagEnglish">Inglês C1</span>
-              <span class="tag">ADS / UMC</span>
-              <span class="tag">Suzano, SP</span>
-              <span class="tag" data-i18n="tagInternship">Buscando estágio</span>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
+<section class="chapter" id="projects" data-chapter="2" data-name="PROJECTS" aria-labelledby="projects-title">
+<div class="chapter-inner"><span class="ghost-num" aria-hidden="true">02</span>
+<p class="eyebrow reveal" data-i18n="projectsEyebrow">Project Lab</p>
+<h2 class="statement reveal glitch" id="projects-title" data-i18n-html="projectsTitle">Projetos como <em>módulos.</em></h2>
+<p class="lead reveal" data-i18n="projectsIntro">Cada projeto testa uma parte do sistema: dados, lógica de negócio, interface e evolução contínua. Sem maquiagem de status.</p>
+<p class="drag-note reveal" data-i18n="dragHint">Arraste o núcleo. Toque nos módulos. Atravesse a cena.</p>
+<div class="projects">
+<article class="project reveal" data-index="01"><div class="project-top"><span class="status" data-i18n="statusLive">No GitHub</span><span class="tag">Python / SQL</span></div>
+<h3>HR Enrollment Analytics</h3><p data-i18n="project1Text">Análise de matrículas de RH com Python, SQL e SQLite, conectando experiência operacional, limpeza de dados e leitura para decisão.</p>
+<div class="project-detail"><p data-i18n="project1Detail"></p></div>
+<div class="tags"><span class="tag">Python</span><span class="tag">SQL</span><span class="tag">SQLite</span><span class="tag">Data</span></div>
+<div class="project-actions"><button class="expand-btn magnetic" type="button" aria-expanded="false" data-expand data-i18n="expandProject">Abrir módulo</button>
+<a class="project-link" href="https://github.com/gust-diac/HR-Enrollment-Analytics" target="_blank" rel="noopener noreferrer"><span data-i18n="viewRepo">Ver repositório</span>&nbsp;↗</a></div></article>
 
-    <section id="ai" aria-labelledby="ai-title">
-      <div class="wrap">
-        <div class="section-head reveal">
-          <div>
-            <p class="eyebrow" data-i18n="aiEyebrow">Conversational Layer</p>
-            <h2 id="ai-title" data-i18n-html="aiTitle">Pergunte sobre <em>o Gustavo.</em></h2>
-          </div>
-          <p data-i18n="aiIntro">Uma IA de portfólio, com conhecimento curado sobre experiência, projetos, skills e objetivos. Ela não é o Gustavo e não inventa o que não sabe.</p>
-        </div>
-        <div class="chat-layout">
-          <div class="chat-intro reveal">
-            <h3 data-i18n="chatIntroTitle">Converse com o sistema.</h3>
-            <p data-i18n="chatIntroText">Pergunte como ele automatizou um processo, quais projetos já construiu, onde estuda, o que procura em um estágio ou como SAP entra na trajetória.</p>
-            <div class="suggestions" aria-label="Sugestões">
-              <button type="button" data-question="automation" data-i18n="suggestAutomation">Como ele automatizou o RH?</button>
-              <button type="button" data-question="projects" data-i18n="suggestProjects">Quais projetos ele já fez?</button>
-              <button type="button" data-question="internship" data-i18n="suggestInternship">Que estágio ele procura?</button>
-              <button type="button" data-question="sap" data-i18n="suggestSap">Qual é a experiência com SAP?</button>
-            </div>
-          </div>
-          <div class="chat-panel reveal" aria-label="Chat de IA">
-            <div class="chat-head"><span><span class="terminal-lights" aria-hidden="true"><i></i><i></i><i></i></span>GUSTAVO.SYSTEM / AI</span><span data-i18n="chatOnline">Base curada ativa</span></div>
-            <div class="messages" id="messages" aria-live="polite" aria-label="Mensagens"></div>
-            <form class="chat-form" id="chatForm">
-              <label for="chatInput" data-i18n="chatLabel">Pergunte sobre Gustavo</label>
-              <input id="chatInput" name="message" type="text" maxlength="600" autocomplete="off" placeholder="Pergunte sobre experiência, projetos ou estágio" data-i18n-placeholder="chatPlaceholder">
-              <button id="chatButton" type="submit" data-i18n="chatSend">Enviar</button>
-            </form>
-          </div>
-        </div>
-      </div>
-    </section>
+<article class="project reveal" data-index="02"><div class="project-top"><span class="status" data-i18n="statusLive2">No GitHub</span><span class="tag">Python / CRUD</span></div>
+<h3 data-i18n="project2Title">Sistema CRUD de Lanchonete</h3><p data-i18n="project2Text">Sistema em Python puro para produtos, colaboradores e pedidos, com regras de acesso e persistência em arquivos.</p>
+<div class="project-detail"><p data-i18n="project2Detail"></p></div>
+<div class="tags"><span class="tag">Python</span><span class="tag">CRUD</span><span class="tag">Logic</span><span class="tag">Files</span></div>
+<div class="project-actions"><button class="expand-btn magnetic" type="button" aria-expanded="false" data-expand data-i18n="expandProject">Abrir módulo</button>
+<a class="project-link" href="https://github.com/gust-diac/sistema-lanchonete" target="_blank" rel="noopener noreferrer"><span data-i18n="viewRepo2">Ver repositório</span>&nbsp;↗</a></div></article>
 
-    <section id="contact" aria-labelledby="contact-title">
-      <div class="wrap">
-        <div class="contact-card reveal">
-          <p class="eyebrow" data-i18n="contactEyebrow">Next Node</p>
-          <h2 id="contact-title" data-i18n-html="contactTitle">Vamos construir <em>o próximo sistema?</em></h2>
-          <p data-i18n="contactText">Estou buscando estágio em software, dados, IA, automação ou SAP. Se sua equipe precisa de alguém curioso, analítico e com vontade real de construir, vamos conversar.</p>
-          <div class="hero-actions">
-            <a class="btn primary magnetic" href="https://www.linkedin.com/in/gustavo-diaciunas/" target="_blank" rel="noopener noreferrer" data-i18n="contactLinkedin">Falar no LinkedIn</a>
-            <a class="btn ghost magnetic" href="https://github.com/gust-diac" target="_blank" rel="noopener noreferrer" data-i18n="contactGithub">Ver GitHub</a>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
+<article class="project reveal" data-index="03"><div class="project-top"><span class="status dev" data-i18n="statusDev">Em desenvolvimento</span><span class="tag">Django / Data</span></div>
+<h3>Financial Manager</h3><p data-i18n="project3Text">Aplicação web em Django para entender para onde o dinheiro vai, com histórico por mês e evolução planejada para importação e validação de planilhas.</p>
+<div class="project-detail"><p data-i18n="project3Detail"></p></div>
+<div class="tags"><span class="tag">Django</span><span class="tag">Python</span><span class="tag">SQLite</span><span class="tag">Pandas</span></div>
+<div class="project-actions"><button class="expand-btn magnetic" type="button" aria-expanded="false" data-expand data-i18n="expandProject">Abrir módulo</button>
+<span class="project-link" data-i18n="project3Status">Construindo com dados reais</span></div></article>
+</div></div></section>
 
-  <footer>
-    <div class="wrap footer-inner">
-      <span>© <span id="year"></span> Gustavo Diaciunas</span>
-      <span data-i18n="footerText">System in Motion. Feito com estrutura, dados e curiosidade.</span>
-      <span>SUZANO / SP</span>
-    </div>
-  </footer>
-  <script>
-    (() => {
-      "use strict";
-      const translations = {
+<section class="chapter" id="skills" data-chapter="3" data-name="CAPABILITY" aria-labelledby="skills-title">
+<div class="chapter-inner"><span class="ghost-num" aria-hidden="true">03</span>
+<p class="eyebrow reveal" data-i18n="skillsEyebrow">Capability Map</p>
+<h2 class="statement reveal glitch" id="skills-title" data-i18n-html="skillsTitle">Ferramenta muda. <em>Estrutura fica.</em></h2>
+<p class="lead reveal" data-i18n="skillsIntro">Uso tecnologia para reduzir trabalho repetitivo, organizar dados e melhorar a experiência de quem está do outro lado do sistema.</p>
+<div class="skills-orbit">
+<div class="skill reveal"><b>Python + SQL</b><span data-i18n="skillPython">dados, lógica e automação</span><div class="level"><i style="--w:72%"></i></div></div>
+<div class="skill reveal"><b>Power BI + DAX</b><span data-i18n="skillBi">dashboards e indicadores</span><div class="level"><i style="--w:78%"></i></div></div>
+<div class="skill reveal"><b>Power Automate</b><span data-i18n="skillAutomate">fluxos de RH e operação</span><div class="level"><i style="--w:80%"></i></div></div>
+<div class="skill reveal"><b>SAP IS-U</b><span data-i18n="skillSap">atendimento e processo EDP</span><div class="level"><i style="--w:58%"></i></div></div>
+<div class="skill reveal"><b>Django</b><span data-i18n="skillDjango">web app em desenvolvimento</span><div class="level"><i style="--w:52%"></i></div></div>
+<div class="skill reveal"><b>Git + GitHub</b><span data-i18n="skillGit">versionamento e portfólio</span><div class="level"><i style="--w:62%"></i></div></div>
+</div>
+<div class="principles reveal">
+<div class="principle"><b>01</b><span data-i18n="principle1">Entender a estrutura antes de derrubar a cerca.</span></div>
+<div class="principle"><b>02</b><span data-i18n="principle2">Automatizar o repetitivo para liberar tempo humano.</span></div>
+<div class="principle"><b>03</b><span data-i18n="principle3">Mostrar dado com contexto, não só gráfico bonito.</span></div>
+<div class="principle"><b>04</b><span data-i18n="principle4">Aprender teoria, reconhecer padrões e construir.</span></div>
+</div></div></section>
+
+<section class="chapter ai-scene" id="ai" data-chapter="4" data-name="AI LAYER" aria-labelledby="ai-title">
+<div class="chapter-inner"><span class="ghost-num" aria-hidden="true">04</span>
+<p class="eyebrow reveal" data-i18n="aiEyebrow">Conversational Layer</p>
+<h2 class="statement reveal glitch" id="ai-title" data-i18n-html="aiTitle">Pergunte sobre <em>o Gustavo.</em></h2>
+<p class="lead reveal" data-i18n="aiIntro">Uma IA de portfólio, com conhecimento curado sobre experiência, projetos, skills e objetivos. Ela não é o Gustavo e não inventa o que não sabe.</p>
+<button class="ai-orb-button magnetic reveal" type="button" data-open-ai><span data-i18n="askPill">Pergunte qualquer coisa</span></button>
+</div></section>
+
+<section class="chapter finale" id="contact" data-chapter="5" data-name="NEXT NODE" aria-labelledby="contact-title">
+<div class="chapter-inner"><span class="ghost-num" aria-hidden="true">05</span>
+<p class="eyebrow reveal" data-i18n="contactEyebrow">Next Node</p>
+<h2 class="statement reveal glitch" id="contact-title" data-i18n-html="contactTitle">Vamos construir <em>o próximo sistema?</em></h2>
+<p class="lead reveal" data-i18n="contactText">Estou buscando estágio em software, dados, IA, automação ou SAP. Se sua equipe precisa de alguém curioso, analítico e com vontade real de construir, vamos conversar.</p>
+<div class="finale-actions reveal">
+<button class="btn primary magnetic" type="button" data-open-contact data-i18n="navContact">Contato</button>
+<a class="btn magnetic" href="https://github.com/gust-diac" target="_blank" rel="noopener noreferrer" data-i18n="contactGithub">Ver GitHub</a>
+</div></div></section>
+</main>
+<footer><div class="footer-inner"><span>© <span id="year"></span> Gustavo Diaciunas</span><span data-i18n="footerText">System in Motion. Feito com estrutura, dados e curiosidade.</span><span>GD.SYS / READY</span></div></footer>
+
+<button class="ask-pill magnetic" type="button" data-open-ai><span data-i18n="askPill">Pergunte qualquer coisa</span><i aria-hidden="true">↗</i></button>
+
+<div class="overlay" id="contactOverlay" role="dialog" aria-modal="true" aria-labelledby="contactOverlayTitle" aria-hidden="true" inert>
+<div class="overlay-card"><div class="overlay-head"><span>GD.SYS / CONTACT</span><button class="close-btn" type="button" data-close aria-label="Close">×</button></div>
+<div class="contact-body"><p class="eyebrow" data-i18n="contactEyebrow">Next Node</p>
+<h2 id="contactOverlayTitle" data-i18n-html="contactTitle">Vamos construir <em>o próximo sistema?</em></h2>
+<p data-i18n="contactText">Estou buscando estágio em software, dados, IA, automação ou SAP.</p>
+<div class="contact-links">
+<a href="https://www.linkedin.com/in/gustavo-diaciunas/" target="_blank" rel="noopener noreferrer">LinkedIn <span data-i18n="contactLinkedin">Falar no LinkedIn</span></a>
+<a href="https://github.com/gust-diac" target="_blank" rel="noopener noreferrer">GitHub <span data-i18n="contactGithub">Ver GitHub</span></a>
+</div></div></div></div>
+
+<div class="overlay" id="aiOverlay" role="dialog" aria-modal="true" aria-labelledby="aiOverlayTitle" aria-hidden="true" inert>
+<div class="overlay-card"><div class="overlay-head"><span id="aiOverlayTitle">GUSTAVO.SYSTEM / AI</span><span data-i18n="chatOnline">Base curada ativa</span><button class="close-btn" type="button" data-close aria-label="Close">×</button></div>
+<div class="chat-body"><p class="chat-intro" data-i18n="chatIntroText">Pergunte como ele automatizou um processo, quais projetos já construiu, onde estuda, o que procura em um estágio ou como SAP entra na trajetória.</p>
+<div class="suggestions">
+<button type="button" data-question data-i18n="suggestAutomation">Como ele automatizou o RH?</button>
+<button type="button" data-question data-i18n="suggestProjects">Quais projetos ele já fez?</button>
+<button type="button" data-question data-i18n="suggestInternship">Que estágio ele procura?</button>
+<button type="button" data-question data-i18n="suggestSap">Qual é a experiência com SAP?</button>
+</div>
+<div class="messages" id="messages" aria-live="polite"></div>
+<form class="chat-form" id="chatForm"><label class="sr-only" for="chatInput" data-i18n="chatLabel">Pergunte sobre Gustavo</label>
+<input id="chatInput" name="message" type="text" maxlength="600" autocomplete="off" placeholder="Pergunte sobre experiência, projetos ou estágio" data-i18n-placeholder="chatPlaceholder">
+<button id="chatButton" type="submit" data-i18n="chatSend">Enviar</button></form>
+</div></div></div>
+<script>
+(() => {
+"use strict";
+document.documentElement.classList.add("js");
+const translations = {
         pt: {
           skip:"Pular para o conteúdo", navTrajectory:"Trajetória", navProjects:"Projetos", navSkills:"Skills", navAi:"IA", navContact:"Contato",
           statusOpen:"Aberto a estágio", heroEyebrow:"System in Motion", heroSignal:"conecta sistemas.",
@@ -647,8 +558,13 @@
           chatError:"No pude responder ahora. Prueba preguntar sobre experiencia, proyectos, SAP, estudios o prácticas."
         }
       };
-
-      const knowledge = {
+const extraTranslations={
+ pt:{sound:"Som",askPill:"Pergunte qualquer coisa",scrollHint:"Role para atravessar o sistema",dragHint:"Arraste o núcleo. Toque nos módulos. Atravesse a cena."},
+ en:{sound:"Sound",askPill:"Ask me anything",scrollHint:"Scroll through the system",dragHint:"Drag the core. Touch the modules. Cross the scene."},
+ es:{sound:"Sonido",askPill:"Pregunta lo que quieras",scrollHint:"Desplázate por el sistema",dragHint:"Arrastra el núcleo. Toca los módulos. Cruza la escena."}
+};
+for(const k of Object.keys(translations)) Object.assign(translations[k],extraTranslations[k]);
+const knowledge = {
         pt: [
           {keys:["automat","power automate","rh","matricula","400"], answer:"Na EuroChem, Gustavo automatizou um fluxo de RH com mais de 400 matrículas por semestre usando Power Automate. O ponto forte dele foi enxergar o processo repetitivo, estruturar o fluxo e liberar tempo da equipe para trabalho menos operacional."},
           {keys:["power bi","dashboard","vp","dado","bi"], answer:"Ele criou um hub de dashboards em Power BI na EuroChem e apresentou o trabalho à VP de Pessoas e Cultura. A experiência conecta Power BI, DAX, organização de indicadores e comunicação de dados para decisão."},
@@ -686,296 +602,300 @@
           {keys:["contacto","linkedin","hablar"], answer:"El mejor camino es escribir a Gustavo en LinkedIn o ver su GitHub. Ambos enlaces están en la sección de contacto."}
         ]
       };
-
-      const fallback = {
+const fallback = {
         pt:"Não tenho essa informação na base curada, então não vou inventar. Posso falar sobre experiência na EuroChem, Power BI, SAP IS-U, projetos, estudos, skills e o estágio que Gustavo procura.",
         en:"I do not have that information in the curated base, so I will not invent it. I can talk about EuroChem experience, Power BI, SAP IS-U, projects, studies, skills and Gustavo's internship goals.",
         es:"No tengo esa información en la base curada, así que no la voy a inventar. Puedo hablar sobre EuroChem, Power BI, SAP IS-U, proyectos, estudios, skills y las prácticas que busca Gustavo."
       };
+const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const fine=matchMedia("(pointer:fine)").matches;
+let lang=localStorage.getItem("gustavo-lang")||(navigator.language||"pt").slice(0,2);
+if(!translations[lang]) lang="pt";
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const messages=$("#messages"),form=$("#chatForm"),input=$("#chatInput"),chatButton=$("#chatButton"),history=[];
 
-      let lang = localStorage.getItem("gustavo-lang") || (navigator.language || "pt").slice(0,2);
-      if (!translations[lang]) lang = "pt";
-      const messages = document.getElementById("messages");
-      const form = document.getElementById("chatForm");
-      const input = document.getElementById("chatInput");
-      const button = document.getElementById("chatButton");
-      const history = [];
+/* Original synthesized sound architecture. Off until explicit user gesture. */
+const Sound=(()=>{
+ let ctx=null,master=null,ambient=null,ambientGain=null,filter=null,enabled=false,chapter=0,lastTick=0,lastScrollTick=0;
+ const roots=[55,49,58.27,65.41,43.65,73.42];
+ const scales=[[0,3,7,10],[0,4,7,11],[0,3,7,10],[0,4,7,9],[0,3,7,10],[0,4,7,12]];
+ function ensure(){
+  if(ctx) return true;
+  const AC=window.AudioContext||window.webkitAudioContext; if(!AC) return false;
+  ctx=new AC(); master=ctx.createGain(); master.gain.value=0;
+  const comp=ctx.createDynamicsCompressor(); master.connect(comp); comp.connect(ctx.destination);
+  filter=ctx.createBiquadFilter(); filter.type="lowpass"; filter.frequency.value=900; filter.Q.value=.7; filter.connect(master);
+  return true;
+ }
+ function startAmbient(){
+  if(!ctx||ambient) return;
+  ambientGain=ctx.createGain(); ambientGain.gain.value=0; ambientGain.connect(filter);
+  const o1=ctx.createOscillator(),o2=ctx.createOscillator(),o3=ctx.createOscillator(),g2=ctx.createGain(),g3=ctx.createGain(),lfo=ctx.createOscillator(),lfoG=ctx.createGain();
+  o1.type="sine";o2.type="triangle";o3.type="sine";g2.gain.value=.34;g3.gain.value=.12;
+  o1.connect(ambientGain);o2.connect(g2);g2.connect(ambientGain);o3.connect(g3);g3.connect(ambientGain);
+  lfo.frequency.value=.07;lfoG.gain.value=180;lfo.connect(lfoG);lfoG.connect(filter.frequency);
+  ambient={o1,o2,o3,lfo}; [o1,o2,o3,lfo].forEach(o=>o.start()); tune(true);
+  ambientGain.gain.linearRampToValueAtTime(.035,ctx.currentTime+1.4);
+ }
+ function tune(immediate){
+  if(!ctx||!ambient) return; const t=ctx.currentTime,root=roots[chapter]||55;
+  const set=(osc,f)=>{osc.frequency.cancelScheduledValues(t);osc.frequency.setTargetAtTime(f,t,immediate?.03:1.1)};
+  set(ambient.o1,root);set(ambient.o2,root*1.5);set(ambient.o3,root*2.02);
+  filter.frequency.setTargetAtTime(620+chapter*150,t,1.2);
+ }
+ function tone(freq,dur=.12,type="sine",vol=.05,slide=0,delay=0){
+  if(!enabled||!ctx) return; const t=ctx.currentTime+delay,o=ctx.createOscillator(),g=ctx.createGain();
+  o.type=type;o.frequency.setValueAtTime(freq,t); if(slide) o.frequency.exponentialRampToValueAtTime(Math.max(30,freq+slide),t+dur);
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+  o.connect(g);g.connect(master);o.start(t);o.stop(t+dur+.03);
+ }
+ function noise(dur=.35,vol=.035,from=300,to=2400,delay=0){
+  if(!enabled||!ctx) return; const t=ctx.currentTime+delay,len=Math.max(1,ctx.sampleRate*dur),buf=ctx.createBuffer(1,len,ctx.sampleRate),d=buf.getChannelData(0);
+  for(let i=0;i<len;i++) d[i]=(Math.random()*2-1)*(1-i/len);
+  const src=ctx.createBufferSource(),f=ctx.createBiquadFilter(),g=ctx.createGain();src.buffer=buf;f.type="bandpass";f.Q.value=1.1;
+  f.frequency.setValueAtTime(from,t);f.frequency.exponentialRampToValueAtTime(to,t+dur);
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.04);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+  src.connect(f);f.connect(g);g.connect(master);src.start(t);
+ }
+ const note=i=>{const root=(roots[chapter]||55)*4,s=scales[chapter]||scales[0];return root*Math.pow(2,s[i%s.length]/12)};
+ return {
+  async toggle(){
+   if(!enabled){
+    if(!ensure()) return false; await ctx.resume(); enabled=true; localStorage.setItem("gustavo-sound","on");
+    master.gain.cancelScheduledValues(ctx.currentTime);master.gain.linearRampToValueAtTime(.9,ctx.currentTime+.35);
+    startAmbient(); tone(note(0),.28,"sine",.045,120);tone(note(2),.34,"sine",.035,80,.07); return true;
+   }
+   enabled=false;localStorage.setItem("gustavo-sound","off");
+   if(ctx&&master){master.gain.cancelScheduledValues(ctx.currentTime);master.gain.linearRampToValueAtTime(0,ctx.currentTime+.25);setTimeout(()=>{if(!enabled&&ctx)ctx.suspend()},320)}
+   return false;
+  },
+  get enabled(){return enabled},
+  setChapter(c){if(c===chapter)return;chapter=c;if(enabled){tune(false);noise(.75,.028,240+c*90,1800+c*260);tone(note(1),.5,"sine",.026,60,.08)}},
+  hover(){const n=performance.now();if(n-lastTick<70)return;lastTick=n;tone(note(3)*2,.055,"triangle",.012,30)},
+  click(){tone(note(0),.11,"triangle",.045,90);tone(note(2),.16,"sine",.032,50,.045)},
+  snap(){tone(note(2)*1.5,.09,"square",.014,-80);noise(.12,.012,1800,700)},
+  whoosh(){noise(.55,.045,260,2800);tone(note(0),.42,"sine",.028,180)},
+  scroll(){const n=performance.now();if(n-lastScrollTick<180)return;lastScrollTick=n;tone(note(3)*2,.035,"sine",.006,12)},
+  type(){tone(720+Math.random()*520,.035,"sine",.008,40)},
+  chime(){[0,1,2,3].forEach((i,j)=>tone(note(i),.42,"sine",.032,30,j*.075))},
+  drag(v){tone(160+Math.min(520,Math.abs(v)*3),.08,"sine",.016,v*1.4)},
+  visibility(hidden){if(!ctx||!enabled)return;if(hidden)ctx.suspend();else ctx.resume()}
+ };
+})();
+const soundToggle=$("#soundToggle");
+soundToggle.addEventListener("click",async()=>{
+ const on=await Sound.toggle(); soundToggle.setAttribute("aria-pressed",String(on));
+ if(on) burst(innerWidth/2,70,26);
+});
+document.addEventListener("visibilitychange",()=>Sound.visibility(document.hidden));
 
-      function applyLanguage(next) {
-        lang = translations[next] ? next : "pt";
-        localStorage.setItem("gustavo-lang", lang);
-        document.documentElement.lang = lang === "pt" ? "pt-BR" : lang;
-        document.title = lang === "en" ? "Gustavo Diaciunas | Software, Data, AI and Automation" : lang === "es" ? "Gustavo Diaciunas | Software, Datos, IA y Automatización" : "Gustavo Diaciunas | Software, Dados, IA e Automação";
-        document.querySelectorAll("[data-i18n]").forEach(el => {
-          const value = translations[lang][el.dataset.i18n];
-          if (value) el.textContent = value;
-        });
-        document.querySelectorAll("[data-i18n-html]").forEach(el => {
-          const value = translations[lang][el.dataset.i18nHtml];
-          if (value) el.innerHTML = value;
-        });
-        document.querySelectorAll("[data-i18n-alt]").forEach(el => {
-          const value = translations[lang][el.dataset.i18nAlt];
-          if (value) el.alt = value;
-        });
-        document.querySelectorAll("[data-i18n-placeholder]").forEach(el => {
-          const value = translations[lang][el.dataset.i18nPlaceholder];
-          if (value) el.placeholder = value;
-        });
-        document.querySelectorAll("[data-lang]").forEach(el => el.setAttribute("aria-pressed", String(el.dataset.lang === lang)));
-        if (!history.length) {
-          messages.innerHTML = "";
-          addMessage(translations[lang].chatWelcome, "bot");
-        }
-      }
+function applyLanguage(next){
+ lang=translations[next]?next:"pt"; localStorage.setItem("gustavo-lang",lang);
+ document.documentElement.lang=lang==="pt"?"pt-BR":lang;
+ document.title=lang==="en"?"Gustavo Diaciunas | Software, Data, AI and Automation":lang==="es"?"Gustavo Diaciunas | Software, Datos, IA y Automatización":"Gustavo Diaciunas | Software, Dados, IA e Automação";
+ $$("[data-i18n]").forEach(el=>{const v=translations[lang][el.dataset.i18n];if(v)el.textContent=v});
+ $$("[data-i18n-html]").forEach(el=>{const v=translations[lang][el.dataset.i18nHtml];if(v)el.innerHTML=v});
+ $$("[data-i18n-alt]").forEach(el=>{const v=translations[lang][el.dataset.i18nAlt];if(v)el.alt=v});
+ $$("[data-i18n-placeholder]").forEach(el=>{const v=translations[lang][el.dataset.i18nPlaceholder];if(v)el.placeholder=v});
+ $$("[data-lang]").forEach(el=>el.setAttribute("aria-pressed",String(el.dataset.lang===lang)));
+ $$("[data-expand]").forEach(btn=>{btn.textContent=translations[lang][btn.closest(".project")?.classList.contains("open")?"closeProject":"expandProject"]});
+ if(!history.length){messages.innerHTML="";addMessage(translations[lang].chatWelcome,"bot")}
+}
+function addMessage(text,type,note){
+ const div=document.createElement("div");div.className="msg "+type;div.textContent=text;
+ if(note){const s=document.createElement("small");s.textContent=note;div.appendChild(s)}
+ messages.appendChild(div);messages.scrollTop=messages.scrollHeight;return div;
+}
+const normalize=t=>t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+function localAnswer(q){
+ const n=normalize(q);let best=null,scoreBest=0;
+ for(const item of knowledge[lang]){let s=0;for(const k of item.keys)if(n.includes(normalize(k)))s+=k.length>4?2:1;if(s>scoreBest){best=item;scoreBest=s}}
+ return scoreBest?best.answer:fallback[lang];
+}
+async function ask(question){
+ const clean=question.trim().slice(0,600);if(!clean)return;
+ addMessage(clean,"user");history.push({role:"user",content:clean});input.value="";chatButton.disabled=true;
+ const thinking=addMessage(translations[lang].chatThinking,"bot");let answer="",note="";
+ try{
+  const r=await fetch("/.netlify/functions/chat",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({message:clean,locale:lang,history:history.slice(-6)})});
+  const data=await r.json().catch(()=>({}));if(!r.ok||!data.answer)throw new Error("fallback");answer=String(data.answer).slice(0,3000);
+ }catch(e){answer=localAnswer(clean);note=translations[lang].chatFallbackNote}
+ thinking.remove();const rendered=addMessage("","bot");
+ if(reduced){rendered.textContent=answer}else{
+  const step=Math.max(2,Math.ceil(answer.length/76));let shown=0,blips=0;
+  await new Promise(resolve=>{const timer=setInterval(()=>{shown=Math.min(answer.length,shown+step);rendered.textContent=answer.slice(0,shown);messages.scrollTop=messages.scrollHeight;
+   if(Sound.enabled&&blips++%3===0)Sound.type();
+   if(shown>=answer.length){clearInterval(timer);resolve()}},16)});
+ }
+ if(note){const s=document.createElement("small");s.textContent=note;rendered.appendChild(s)}
+ history.push({role:"assistant",content:answer});chatButton.disabled=false;Sound.chime();input.focus();
+}
+$$("[data-lang]").forEach(el=>el.addEventListener("click",()=>{applyLanguage(el.dataset.lang);Sound.click()}));
+$$("[data-question]").forEach(el=>el.addEventListener("click",()=>{Sound.click();ask(el.textContent)}));
+form.addEventListener("submit",e=>{e.preventDefault();Sound.click();ask(input.value)});
+$("#year").textContent=new Date().getFullYear();applyLanguage(lang);
 
-      function addMessage(text, type, note) {
-        const div = document.createElement("div");
-        div.className = "msg " + type;
-        div.textContent = text;
-        if (note) {
-          const small = document.createElement("small");
-          small.textContent = note;
-          div.appendChild(small);
-        }
-        messages.appendChild(div);
-        messages.scrollTop = messages.scrollHeight;
-        return div;
-      }
+/* Loader counter, short and skippable */
+const loader=$("#loader");
+if(reduced){loader.remove()}else{
+ let n=0;const count=$("#loaderCount"),bar=$("#loaderBar"),start=performance.now();
+ const finish=()=>{loader.classList.add("done");setTimeout(()=>loader.remove(),850)};
+ const step=t=>{const p=Math.min(1,(t-start)/900);n=Math.round(p*100);count.textContent=n;bar.style.width=n+"%";if(p<1)requestAnimationFrame(step);else finish()};
+ requestAnimationFrame(step);loader.addEventListener("click",finish);addEventListener("keydown",finish,{once:true});
+}
 
-      function normalize(text) {
-        return text.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-      }
+/* Overlays with focus return and Escape */
+let lastFocus=null;
+function openOverlay(id){
+ lastFocus=document.activeElement;const o=$(id);o.classList.add("open");o.setAttribute("aria-hidden","false");o.removeAttribute("inert");document.body.style.overflow="hidden";Sound.whoosh();
+ setTimeout(()=>o.querySelector(".close-btn")?.focus(),60);
+}
+function closeOverlays(){
+ $$(".overlay.open").forEach(o=>{o.classList.remove("open");o.setAttribute("aria-hidden","true");o.setAttribute("inert","")});
+ document.body.style.overflow="";Sound.click();lastFocus?.focus?.();
+}
+$$("[data-open-ai]").forEach(b=>b.addEventListener("click",()=>openOverlay("#aiOverlay")));
+$$("[data-open-contact]").forEach(b=>b.addEventListener("click",()=>openOverlay("#contactOverlay")));
+$$("[data-close]").forEach(b=>b.addEventListener("click",closeOverlays));
+$$(".overlay").forEach(o=>o.addEventListener("click",e=>{if(e.target===o)closeOverlays()}));
+addEventListener("keydown",e=>{
+ if(e.key==="Escape"&&$(".overlay.open"))closeOverlays();
+ if(e.key==="Tab"&&$(".overlay.open")){
+  const items=$$(".overlay.open button,.overlay.open a,.overlay.open input").filter(el=>!el.disabled&&el.offsetParent!==null);
+  if(!items.length)return;const first=items[0],last=items[items.length-1];
+  if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}
+  else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}
+ }
+});
+$$("[data-expand]").forEach(btn=>btn.addEventListener("click",()=>{
+ const card=btn.closest(".project"),open=card.classList.toggle("open");
+ btn.setAttribute("aria-expanded",String(open));btn.textContent=translations[lang][open?"closeProject":"expandProject"];
+ Sound.whoosh();burst(innerWidth/2,innerHeight*.62,34);
+}));
 
-      function localAnswer(question) {
-        const q = normalize(question);
-        let best = null;
-        let bestScore = 0;
-        for (const item of knowledge[lang]) {
-          let score = 0;
-          for (const key of item.keys) if (q.includes(normalize(key))) score += key.length > 4 ? 2 : 1;
-          if (score > bestScore) { best = item; bestScore = score; }
-        }
-        return bestScore ? best.answer : fallback[lang];
-      }
+/* Reveal and counters */
+const revealIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("visible");revealIO.unobserve(e.target)}}),{threshold:.1,rootMargin:"0px 0px -5% 0px"});
+$$(".reveal").forEach((el,i)=>{el.style.transitionDelay=(i%3)*90+"ms";revealIO.observe(el)});
+const counterIO=new IntersectionObserver(es=>es.forEach(e=>{
+ if(!e.isIntersecting)return;counterIO.unobserve(e.target);const target=+e.target.dataset.count,t0=performance.now();
+ const tick=t=>{const p=reduced?1:Math.min(1,(t-t0)/1300);e.target.textContent=Math.round(target*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(tick)};
+ requestAnimationFrame(tick);
+}),{threshold:.5});
+$$("[data-count]").forEach(el=>counterIO.observe(el));
 
-      async function ask(question) {
-        const clean = question.trim().slice(0, 600);
-        if (!clean) return;
-        addMessage(clean, "user");
-        history.push({role:"user", content:clean});
-        input.value = "";
-        button.disabled = true;
-        const thinking = addMessage(translations[lang].chatThinking, "bot");
-        let answer = "";
-        let note = "";
-        try {
-          const response = await fetch("/.netlify/functions/chat", {
-            method:"POST",
-            headers:{"content-type":"application/json"},
-            body:JSON.stringify({message:clean, locale:lang, history:history.slice(-6)})
-          });
-          const data = await response.json().catch(() => ({}));
-          if (!response.ok || !data.answer) throw new Error(data.error || "fallback");
-          answer = String(data.answer).slice(0, 3000);
-        } catch (error) {
-          answer = localAnswer(clean);
-          note = translations[lang].chatFallbackNote;
-        }
-        thinking.remove();
-        const rendered = addMessage("", "bot");
-        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-          rendered.textContent = answer;
-        } else {
-          rendered.classList.add("typing");
-          const step = Math.max(2, Math.ceil(answer.length / 72));
-          let shown = 0;
-          await new Promise(resolve => {
-            const timer = setInterval(() => {
-              shown = Math.min(answer.length, shown + step);
-              rendered.textContent = answer.slice(0, shown);
-              messages.scrollTop = messages.scrollHeight;
-              if (shown >= answer.length) { clearInterval(timer); resolve(); }
-            }, 16);
-          });
-          rendered.classList.remove("typing");
-        }
-        if (note) { const small = document.createElement("small"); small.textContent = note; rendered.appendChild(small); }
-        history.push({role:"assistant", content:answer});
-        button.disabled = false;
-        input.focus();
-      }
+/* Chapter palette, core camera and scroll progress */
+const chapters=$$(".chapter");let currentChapter=0,pointerX=0,pointerY=0,dragX=0,dragY=0,dragVX=0;
+const coreStates=[
+ {x:0,y:0,s:1,r:0},{x:-.34,y:-.08,s:.58,r:55},{x:.36,y:.02,s:.72,r:130},
+ {x:-.38,y:.1,s:.5,r:205},{x:0,y:-.04,s:.86,r:285},{x:0,y:.12,s:.62,r:360}
+];
+function updateScene(){
+ const max=document.documentElement.scrollHeight-innerHeight;
+ const progress=max>0?scrollY/max:0;
+ document.documentElement.style.setProperty("--progress",progress.toFixed(4));
+ let active=0,best=1e9;
+ chapters.forEach((ch,i)=>{const r=ch.getBoundingClientRect(),d=Math.abs(r.top+r.height/2-innerHeight/2);if(d<best){best=d;active=i}});
+ if(active!==currentChapter){
+  currentChapter=active;document.body.dataset.chapter=String(active);Sound.setChapter(active);burst(innerWidth/2,innerHeight/2,30);
+  $("#chapterNow").textContent=String(active).padStart(2,"0");$("#chapterName").textContent=chapters[active].dataset.name||"SYSTEM";
+ }
+ const ch=chapters[active],r=ch.getBoundingClientRect();
+ const local=Math.min(1,Math.max(0,(innerHeight*.5-r.top)/Math.max(1,r.height)));
+ const a=coreStates[active],b=coreStates[Math.min(coreStates.length-1,active+1)],mix=reduced?0:local;
+ const lerp=(u,v)=>u+(v-u)*mix;
+ const cx=(lerp(a.x,b.x)*innerWidth)+pointerX*18+dragX;
+ const cy=(lerp(a.y,b.y)*innerHeight)+pointerY*14+dragY;
+ document.documentElement.style.setProperty("--core-x",cx+"px");
+ document.documentElement.style.setProperty("--core-y",cy+"px");
+ document.documentElement.style.setProperty("--core-s",lerp(a.s,b.s).toFixed(3));
+ document.documentElement.style.setProperty("--core-r",(lerp(a.r,b.r)+progress*80).toFixed(1)+"deg");
+ document.documentElement.style.setProperty("--aura-x",(pointerX*90)+"px");
+ document.documentElement.style.setProperty("--photo-y",(-progress*46)+"px");
+}
+let scrollQueued=false,lastScrollY=scrollY;
+addEventListener("scroll",()=>{
+ if(Math.abs(scrollY-lastScrollY)>90){Sound.scroll();lastScrollY=scrollY}
+ if(!scrollQueued){scrollQueued=true;requestAnimationFrame(()=>{updateScene();scrollQueued=false})}
+},{passive:true});
+addEventListener("resize",updateScene);
 
-      document.querySelectorAll("[data-lang]").forEach(el => el.addEventListener("click", () => applyLanguage(el.dataset.lang)));
-      document.querySelectorAll("[data-question]").forEach(el => el.addEventListener("click", () => ask(el.textContent)));
-      form.addEventListener("submit", event => { event.preventDefault(); ask(input.value); });
-      document.getElementById("year").textContent = new Date().getFullYear();
-      applyLanguage(lang);
+/* Canvas particles: lightweight, chapter colored, touch reactive */
+const canvas=$("#scene"),ctx2=canvas.getContext("2d");
+let W=0,H=0,particles=[],bursts=[],running=!reduced,lastFrame=0;
+const palette=[["#00d4c8","#c8ff3d","#ffffff"],["#f5c451","#00d4c8","#ffffff"],["#9b7bff","#ff7ad9","#ffffff"],["#ff7ad9","#f5c451","#ffffff"],["#55e68a","#00d4c8","#ffffff"],["#ff8a5c","#c8ff3d","#ffffff"]];
+function resizeCanvas(){
+ const dpr=Math.min(devicePixelRatio||1,innerWidth<700?1.25:1.6);
+ W=innerWidth;H=innerHeight;canvas.width=W*dpr;canvas.height=H*dpr;ctx2.setTransform(dpr,0,0,dpr,0,0);
+ const count=reduced?0:innerWidth<700?58:110;
+ particles=Array.from({length:count},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2.1+.4,vx:(Math.random()-.5)*.22,vy:(Math.random()-.5)*.22,a:Math.random()*.65+.18,c:Math.floor(Math.random()*3)}));
+}
+function burst(x,y,n=24){
+ if(reduced)return;const colors=palette[currentChapter]||palette[0];
+ for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,s=Math.random()*3.4+.6;
+ bursts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:1,r:Math.random()*2.6+.7,c:colors[i%colors.length]})}
+}
+function draw(t){
+ if(!running)return;
+ if(t-lastFrame>16){
+  lastFrame=t;ctx2.clearRect(0,0,W,H);const colors=palette[currentChapter]||palette[0];
+  const cx=W/2+(parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--core-x"))||0);
+  const cy=H/2+(parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--core-y"))||0);
+  for(const p of particles){
+   const dx=cx-p.x,dy=cy-p.y,d=Math.hypot(dx,dy)||1;
+   p.vx+=dx/d*.0035;p.vy+=dy/d*.0035;p.vx*=.985;p.vy*=.985;p.x+=p.vx;p.y+=p.vy;
+   if(p.x<-20)p.x=W+20;if(p.x>W+20)p.x=-20;if(p.y<-20)p.y=H+20;if(p.y>H+20)p.y=-20;
+   ctx2.globalAlpha=p.a;ctx2.fillStyle=colors[p.c];ctx2.beginPath();ctx2.arc(p.x,p.y,p.r,0,Math.PI*2);ctx2.fill();
+   if(d<230){ctx2.globalAlpha=(1-d/230)*.16;ctx2.strokeStyle=colors[p.c];ctx2.beginPath();ctx2.moveTo(p.x,p.y);ctx2.lineTo(cx,cy);ctx2.stroke()}
+  }
+  bursts=bursts.filter(b=>b.life>0);
+  for(const b of bursts){b.x+=b.vx;b.y+=b.vy;b.vx*=.94;b.vy*=.94;b.life-=.018;ctx2.globalAlpha=Math.max(0,b.life);ctx2.fillStyle=b.c;ctx2.beginPath();ctx2.arc(b.x,b.y,b.r,0,Math.PI*2);ctx2.fill()}
+  ctx2.globalAlpha=1;
+ }
+ requestAnimationFrame(draw);
+}
+resizeCanvas();addEventListener("resize",resizeCanvas);
+if(running)requestAnimationFrame(draw);
+document.addEventListener("visibilitychange",()=>{running=!reduced&&!document.hidden;if(running)requestAnimationFrame(draw)});
 
-      const reveal = new IntersectionObserver(entries => {
-        entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add("visible"); reveal.unobserve(entry.target); } });
-      }, {threshold:.12, rootMargin:"0px 0px -6% 0px"});
-      document.querySelectorAll(".reveal").forEach((el, index) => { el.style.setProperty("--d", Math.min(index % 4, 3) * 90 + "ms"); reveal.observe(el); });
-      document.querySelectorAll(".section-head h2").forEach((el, index) => { el.dataset.ghost = "NODE 0" + (index + 1); el.classList.add("glitch"); el.dataset.text = el.textContent.trim(); });
-      const sectionObserver = new IntersectionObserver(entries => {
-        entries.forEach(entry => {
-          entry.target.classList.toggle("in-view", entry.isIntersecting);
-          if (entry.isIntersecting) document.querySelectorAll("[data-rail]").forEach(node => node.classList.toggle("active", node.dataset.rail === entry.target.id));
-        });
-      }, {threshold:.28});
-      document.querySelectorAll("main section[id]").forEach(section => sectionObserver.observe(section));
-
-      const canvas = document.getElementById("coreCanvas");
-      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      if (canvas && !reduced) {
-        const ctx = canvas.getContext("2d");
-        let width = 0, height = 0, points = [], trail = [], mouse = {x:-9999,y:-9999}, running = true, frame = 0, quality = 1;
-        function resize() {
-          const rect = canvas.parentElement.getBoundingClientRect();
-          const dpr = Math.min(window.devicePixelRatio || 1, 1.6);
-          width = rect.width; height = rect.height;
-          canvas.width = Math.floor(width * dpr); canvas.height = Math.floor(height * dpr);
-          ctx.setTransform(dpr,0,0,dpr,0,0);
-          const count = Math.max(24, Math.min(window.innerWidth < 760 ? 42 : 86, Math.floor(width / 18)));
-          points = Array.from({length:count}, (_,i) => ({
-            x:Math.random()*width, y:Math.random()*height,
-            vx:(Math.random()-.5)*.28, vy:(Math.random()-.5)*.28,
-            r:i % 11 === 0 ? 2.6 : 1.35, lime:i % 17 === 0
-          }));
-        }
-        function draw() {
-          if (!running) return;
-          ctx.clearRect(0,0,width,height);
-          frame++;
-          const scrollRatio = Math.min(1, window.scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight));
-          const cx = width * (.72 - scrollRatio * .18), cy = height * (.46 + Math.sin(scrollRatio * Math.PI * 2) * .08);
-          const pulse = 1 + Math.sin(Date.now() / 900) * .06;
-          ctx.beginPath(); ctx.arc(cx,cy,54*pulse,0,Math.PI*2);
-          ctx.strokeStyle = "rgba(0,212,200,.28)"; ctx.lineWidth = 1; ctx.stroke();
-          ctx.beginPath(); ctx.arc(cx,cy,7,0,Math.PI*2); ctx.fillStyle = "#00d4c8"; ctx.fill();
-          for (const p of points) {
-            p.x += p.vx; p.y += p.vy;
-            if (p.x < 0 || p.x > width) p.vx *= -1;
-            if (p.y < 0 || p.y > height) p.vy *= -1;
-            const dx = p.x - mouse.x, dy = p.y - mouse.y, dist = Math.hypot(dx,dy);
-            if (dist < 150) { p.x += dx / dist * .45; p.y += dy / dist * .45; }
-          }
-          for (let i=0;i<points.length;i++) {
-            for (let j=i+1;j<points.length;j++) {
-              const a=points[i], b=points[j], d=Math.hypot(a.x-b.x,a.y-b.y);
-              if (d < 132) {
-                ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y);
-                ctx.strokeStyle = "rgba(0,212,200," + (0.16 * (1-d/132)).toFixed(3) + ")";
-                ctx.lineWidth = 1; ctx.stroke();
-              }
-            }
-          }
-          for (const p of points) {
-            ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
-            ctx.fillStyle = p.lime ? "rgba(200,255,61,.9)" : "rgba(95,245,232,.78)"; ctx.fill();
-          }
-          trail = trail.filter(t => --t.life > 0);
-          for (const t of trail) {
-            ctx.beginPath(); ctx.arc(t.x,t.y,t.r * t.life / 34,0,Math.PI*2);
-            ctx.fillStyle = "rgba(200,255,61," + (t.life / 90).toFixed(3) + ")"; ctx.fill();
-          }
-          if (frame % 90 === 0 && performance.now() % 1 > .92) quality = Math.max(.55, quality - .1);
-          requestAnimationFrame(draw);
-        }
-        canvas.parentElement.addEventListener("pointermove", event => {
-          const rect = canvas.getBoundingClientRect();
-          mouse.x = event.clientX - rect.left; mouse.y = event.clientY - rect.top;
-          if (trail.length < (window.innerWidth < 760 ? 18 : 46)) trail.push({x:mouse.x,y:mouse.y,r:Math.random()*3+1.4,life:34});
-        });
-        canvas.parentElement.addEventListener("pointerleave", () => { mouse.x=-9999; mouse.y=-9999; });
-        new IntersectionObserver(entries => {
-          const visible = entries[0].isIntersecting;
-          if (visible && !running) { running = true; draw(); }
-          if (!visible) running = false;
-        }).observe(canvas);
-        window.addEventListener("resize", resize, {passive:true});
-        resize(); draw();
-      }
-
-      const finePointer = window.matchMedia("(pointer:fine)").matches;
-      const boot = document.getElementById("boot");
-      if (boot) {
-        const dismissBoot = () => boot.classList.add("done");
-        if (reduced) dismissBoot(); else { setTimeout(dismissBoot, 980); boot.addEventListener("pointerdown", dismissBoot); window.addEventListener("keydown", dismissBoot, {once:true}); }
-      }
-      let scrollTicking = false;
-      function updateScroll() {
-        const max = Math.max(1, document.documentElement.scrollHeight - innerHeight);
-        document.body.style.setProperty("--scroll", String(Math.min(1, Math.max(0, scrollY / max))));
-        scrollTicking = false;
-      }
-      addEventListener("scroll", () => { if (!scrollTicking) { scrollTicking = true; requestAnimationFrame(updateScroll); } }, {passive:true});
-      updateScroll();
-      const counterObserver = new IntersectionObserver(entries => {
-        entries.forEach(entry => {
-          if (!entry.isIntersecting) return;
-          const el = entry.target, target = Number(el.dataset.count || 0);
-          if (reduced) { el.textContent = String(target); return; }
-          const start = performance.now();
-          const tick = now => { const p = Math.min(1, (now - start) / 1100); el.textContent = String(Math.round(target * (1 - Math.pow(1 - p, 3)))); if (p < 1) requestAnimationFrame(tick); };
-          requestAnimationFrame(tick); counterObserver.unobserve(el);
-        });
-      }, {threshold:.6});
-      document.querySelectorAll("[data-count]").forEach(el => counterObserver.observe(el));
-      document.querySelectorAll("[data-expand]").forEach(button => {
-        button.addEventListener("click", () => {
-          const card = button.closest(".project");
-          const open = card.classList.toggle("expanded");
-          button.setAttribute("aria-expanded", String(open));
-          button.textContent = translations[lang][open ? "closeProject" : "expandProject"];
-        });
-      });
-      const portraitCard = document.getElementById("portraitCard");
-      if (portraitCard && finePointer && !reduced) {
-        portraitCard.addEventListener("pointermove", event => {
-          const r = portraitCard.getBoundingClientRect();
-          const x = (event.clientX - r.left) / r.width - .5, y = (event.clientY - r.top) / r.height - .5;
-          portraitCard.style.setProperty("--px", (x * 12) + "px"); portraitCard.style.setProperty("--py", (y * 10) + "px");
-          portraitCard.style.setProperty("--ix", (x * -14) + "px"); portraitCard.style.setProperty("--iy", (y * -12) + "px");
-        });
-        portraitCard.addEventListener("pointerleave", () => ["--px","--py","--ix","--iy"].forEach(v => portraitCard.style.removeProperty(v)));
-      }
-      if (finePointer && !reduced) {
-        document.body.classList.add("cursor-on");
-        const cursor = document.querySelector(".cursor"), ring = document.querySelector(".cursor-ring");
-        let tx = innerWidth/2, ty = innerHeight/2, rx = tx, ry = ty;
-        addEventListener("pointermove", event => {
-          tx = event.clientX; ty = event.clientY;
-          cursor.style.transform = `translate(${tx - 4}px,${ty - 4}px)`;
-          document.body.classList.toggle("cursor-hot", Boolean(event.target.closest("a,button,input,.project,.skill-item")));
-        }, {passive:true});
-        (function cursorLoop() {
-          rx += (tx - rx) * .16; ry += (ty - ry) * .16;
-          const size = ring.offsetWidth / 2;
-          ring.style.transform = `translate(${rx - size}px,${ry - size}px)`;
-          if (!document.hidden) requestAnimationFrame(cursorLoop); else setTimeout(cursorLoop, 250);
-        })();
-        document.querySelectorAll(".magnetic").forEach(el => {
-          el.addEventListener("pointermove", event => {
-            const r = el.getBoundingClientRect();
-            const x = event.clientX - r.left - r.width/2, y = event.clientY - r.top - r.height/2;
-            el.style.transform = `translate(${x * .08}px,${y * .12}px)`;
-            el.style.setProperty("--hx", ((event.clientX - r.left) / r.width * 100) + "%");
-            el.style.setProperty("--hy", ((event.clientY - r.top) / r.height * 100) + "%");
-          });
-          el.addEventListener("pointerleave", () => { el.style.transform = ""; });
-        });
-        document.querySelectorAll(".project").forEach(card => {
-          card.addEventListener("pointermove", event => {
-            const r = card.getBoundingClientRect();
-            const x = (event.clientX - r.left) / r.width - .5, y = (event.clientY - r.top) / r.height - .5;
-            card.style.setProperty("--ry", (x * 9) + "deg"); card.style.setProperty("--rx", (y * -8) + "deg");
-          });
-          card.addEventListener("pointerleave", () => { card.style.setProperty("--rx","0deg"); card.style.setProperty("--ry","0deg"); });
-        });
-      }
-      document.addEventListener("visibilitychange", () => { document.body.classList.toggle("page-hidden", document.hidden); });
-    })();
-  </script>
+/* Pointer, touch drag core, magnetic and cursor */
+const core=$("#core");let dragging=false,startX=0,startY=0,baseDragX=0,baseDragY=0;
+core.addEventListener("pointerdown",e=>{dragging=true;startX=e.clientX;startY=e.clientY;baseDragX=dragX;baseDragY=dragY;core.setPointerCapture?.(e.pointerId);burst(e.clientX,e.clientY,18);Sound.snap()});
+core.addEventListener("pointermove",e=>{
+ if(!dragging)return;const nx=baseDragX+(e.clientX-startX),ny=baseDragY+(e.clientY-startY);
+ dragVX=nx-dragX;dragX=Math.max(-innerWidth*.38,Math.min(innerWidth*.38,nx));dragY=Math.max(-innerHeight*.3,Math.min(innerHeight*.3,ny));
+ if(Math.abs(dragVX)>7)Sound.drag(dragVX);updateScene();
+});
+const endDrag=()=>{if(!dragging)return;dragging=false;Sound.snap();burst(innerWidth/2+dragX,innerHeight/2+dragY,28);
+ const spring=()=>{dragX*=.86;dragY*=.86;updateScene();if(Math.abs(dragX)>1||Math.abs(dragY)>1)requestAnimationFrame(spring);else{dragX=0;dragY=0;updateScene()}};spring()};
+core.addEventListener("pointerup",endDrag);core.addEventListener("pointercancel",endDrag);
+addEventListener("pointermove",e=>{
+ pointerX=(e.clientX/innerWidth-.5)*2;pointerY=(e.clientY/innerHeight-.5)*2;
+ if(!scrollQueued){scrollQueued=true;requestAnimationFrame(()=>{updateScene();scrollQueued=false})}
+ if(e.pointerType==="touch"&&Math.random()<.24)burst(e.clientX,e.clientY,2);
+},{passive:true});
+addEventListener("pointerdown",e=>burst(e.clientX,e.clientY,12),{passive:true});
+$$("a,button,.project,.node-card,.skill").forEach(el=>{
+ el.addEventListener("pointerenter",()=>{document.body.classList.add("cursor-hot");Sound.hover()});
+ el.addEventListener("pointerleave",()=>document.body.classList.remove("cursor-hot"));
+});
+$$("a,button").forEach(el=>el.addEventListener("click",()=>{if(el.id!=="soundToggle")Sound.click()}));
+if(fine&&!reduced){
+ document.body.classList.add("cursor-on");
+ const dot=$(".cursor"),ring=$(".cursor-ring");let mx=innerWidth/2,my=innerHeight/2,rx=mx,ry=my;
+ addEventListener("pointermove",e=>{mx=e.clientX;my=e.clientY;dot.style.transform=`translate(${mx-3.5}px,${my-3.5}px)`},{passive:true});
+ (function cursorLoop(){rx+=(mx-rx)*.16;ry+=(my-ry)*.16;const s=ring.offsetWidth/2;ring.style.transform=`translate(${rx-s}px,${ry-s}px)`;requestAnimationFrame(cursorLoop)})();
+ $$(".magnetic").forEach(el=>{
+  el.addEventListener("pointermove",e=>{const r=el.getBoundingClientRect(),x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2;el.style.transform=`translate(${x*.18}px,${y*.24}px)`});
+  el.addEventListener("pointerleave",()=>{el.style.transform="";Sound.snap()});
+ });
+ $$(".project,.node-card").forEach(card=>{
+  card.addEventListener("pointermove",e=>{const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+   card.style.transform=`perspective(1100px) rotateY(${x*7}deg) rotateX(${-y*6}deg) translateY(-4px)`});
+  card.addEventListener("pointerleave",()=>card.style.transform="");
+ });
+}
+updateScene();
+})();
+</script>
 </body>
 </html>
