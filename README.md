@@ -1,128 +1,71 @@
-# diacdev_portfolio
-# DIACDEV — Personal Portfolio
+# Gustavo Diaciunas Portfolio
 
-**A personal portfolio built to showcase software development, data engineering, automation and applied AI.**
+Portfolio estatico em portugues, ingles e espanhol, com direcao visual System in Motion, chat de IA com base curada e fallback local.
 
-🌐 **Live Website:** https://diacdev.netlify.app/  
-💻 **GitHub:** https://github.com/gust-diac  
-👤 **Developer:** Gustavo Vieira Diaciunas
-📈 **Linkedin:** https://www.linkedin.com/in/gustavo-diaciunas
+## Estrutura
 
----
+```text
+public/
+  index.html
+  assets/gustavo.jpg
+netlify/functions/chat.mjs
+netlify.toml
+README.md
+```
 
-## Overview
+## Deploy na Netlify
 
-DIACDEV is a bilingual, interactive portfolio developed with vanilla HTML, CSS and JavaScript.
+Opcao 1, arrastar e soltar:
 
-More than a traditional résumé website, it presents my professional journey, technical capabilities, work experience and development projects through an interactive interface.
+1. Descompacte o ZIP.
+2. Na Netlify, arraste a pasta descompactada para deploy manual.
+3. Confirme que `netlify.toml` ficou na raiz do pacote.
 
-The project was designed around three principles:
+Opcao 2, GitHub:
 
-- **Functionality:** meaningful interactions and practical demonstrations.
-- **Performance:** lightweight implementation without unnecessary frameworks.
-- **Accessibility:** semantic HTML, keyboard navigation and responsive layouts.
+1. Envie estes arquivos para a raiz do repositorio.
+2. Conecte o repositorio na Netlify.
+3. Use publish directory `public` e functions directory `netlify/functions`, ja definidos no `netlify.toml`.
 
-## Features
+## IA conversacional
 
-- Bilingual interface (English / Portuguese).
-- Interactive navigation and dynamic visual elements.
-- Responsive layout for desktop and mobile.
-- Professional experience timeline.
-- Technical skills map with contextual descriptions.
-- Interactive HR analytics dashboard.
-- SQL query visualization.
-- Integrated portfolio assistant.
-- Résumé access and contact information.
-- Accessibility-focused implementation.
+Sem chave de API, o chat usa a base local curada no navegador e continua funcionando.
 
-## Tech Stack
+Para ativar IA generativa no servidor, configure variaveis de ambiente na Netlify:
 
-| Technology | Application |
-|---|---|
-| HTML5 | Semantic structure |
-| CSS3 | Styling, animations and responsive design |
-| JavaScript | Interface logic and interactions |
-| Python | Data processing and development projects |
-| SQL | Data analysis and queries |
-| SQLite | Database for analytics projects |
-| Netlify | Hosting and deployment |
+```text
+AI_API_KEY= sua chave secreta
+AI_BASE_URL=https://api.openai.com/v1
+AI_MODEL=gpt-4o-mini
+```
 
-## Featured Projects
+Tambem aceita `OPENAI_API_KEY` no lugar de `AI_API_KEY`.
 
-### HR Enrollment Analytics
+Nunca coloque chave no HTML, no GitHub ou em arquivo publico. A chave fica somente nas variaveis de ambiente da Netlify.
 
-An end-to-end data pipeline built with Python, SQL and SQLite.
+## Seguranca
 
-- 620 raw records processed.
-- 547 clean records after data validation.
-- Data cleaning rules and processing logs.
-- SQL-based analytical queries.
-- Interactive dashboard with filters and visualizations.
+- Site estatico primeiro, sem tracking e sem scripts de terceiros.
+- Headers de seguranca e CSP no `netlify.toml`.
+- Links externos com `rel="noopener noreferrer"`.
+- Funcao de chat com limite de tamanho, historico limitado, timeout e rate limit basico por IP.
+- Prompt do servidor instrui a IA a usar apenas fatos curados, recusar vazamento de prompt ou segredo e admitir quando nao sabe.
+- A IA se identifica como IA do portfolio, nao como o proprio Gustavo.
 
-Repository: https://github.com/gust-diac/HR-Enrollment-Analytics
+Observacao: o rate limit em memoria e basico. Para trafego alto ou abuso serio, use protecao adicional da Netlify, WAF ou um servico de rate limit persistente.
 
-### Snack Bar Management System
+## Como atualizar conhecimento
 
-A Python terminal-based management system developed as an academic project.
+Atualize os dois lugares:
 
-- Product management.
-- Employee management.
-- Order management.
-- ADM and COLABORADOR access profiles.
-- TXT-based data persistence.
+1. `public/index.html`, objeto `knowledge`, para o fallback local em PT, EN e ES.
+2. `netlify/functions/chat.mjs`, constante `FACTS`, para a IA generativa.
 
-Repository: https://github.com/gust-diac/sistema-lanchonete
+Mantenha apenas fatos verdadeiros e publicos. Nao adicione telefone, endereco, documentos, senhas ou dados sensiveis.
 
-## Performance & Quality
+## Acessibilidade e performance
 
-Latest recorded desktop assessments:
-
-| Assessment | Score |
-|---|---:|
-| Performance | 90 |
-| Accessibility | 94 |
-| Best Practices | 92 |
-| SEO | 100 |
-| Security Headers | A+ |
-| HTTP Observatory | A+ |
-
-Security scores refer to HTTP configuration assessments, not a complete application security audit.
-
-## Deployment
-
-The portfolio is hosted on Netlify.
-
-The website uses a lightweight frontend architecture based on native browser technologies, without requiring a frontend framework.
-
-## About the Developer
-
-I'm Gustavo Diaciunas, a Systems Analysis and Development student interested in software engineering, backend development, data engineering, DevOps and applied AI.
-
-My professional experience includes IT support, business process automation, HR analytics and AI-assisted workflows.
-
-I believe technology should solve real problems, improve processes and create measurable business value.
-
-## Contact
-
-- **Portfolio:** https://diacdev.netlify.app/
-- **GitHub:** https://github.com/gust-diac
-- **LinkedIn:** https://www.linkedin.com/in/gustavo-diaciunas-801430305
-- **Email:** gust4career@gmail.com
-
----
-
-*Designed, developed and maintained by Gustavo Diaciunas.*
-
-
---------------------------------------TESTE NO SECURITYHEADERS--------------------------------------
-<img width="700" height="500" alt="image" src="https://github.com/user-attachments/assets/561c68bc-1453-49c3-8f34-bfda12c707e0" />
-
-
-
-----------------------------------TESTE HTTP OBSERVATORY REPORT------------------------------------
-<img width="700" height="500" alt="{2E9A2DAC-2DD0-4C03-BD6A-5A22D4FD5E21}" src="https://github.com/user-attachments/assets/922ede89-17dd-428f-bc3d-33b73314f78c" />
-
-
-
-------------------------------------TESTE PAGESPEED INSIGHTS--------------------------------------
-<img width="700" height="500" alt="{6AE65436-8275-40C0-AC7E-790AD3AE2CA9}" src="https://github.com/user-attachments/assets/6222f32a-ec6a-47f8-97d3-29bb74a2f310" />
+- HTML semantico, foco visivel, contraste alto e alvos de toque confortaveis.
+- Suporte a `prefers-reduced-motion`.
+- Canvas leve com pausa fora da tela e limite de densidade de pixels.
+- Sem fontes externas, sem bibliotecas e sem rastreadores.
