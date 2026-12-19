@@ -74,3 +74,10 @@ Mantenha apenas fatos verdadeiros e publicos. Nao adicione telefone, endereco, d
 ## V2 experience
 
 Original lightweight interaction layer: short boot sequence, HUD cursor on fine pointers, magnetic controls, particle trail, scroll pipeline rail, kinetic headings, ticker, tilt project modules with expandable details, skill scan effects, animated counters, parallax portrait, liquid reveal transitions and streaming-style AI terminal typing. Mobile uses fewer particles and no custom cursor. Reduced motion disables the boot, cursor, canvas and heavy movement while keeping all content and chat available.
+
+
+## V3 continuous scene
+
+Structural redesign, not an effects layer over V2. One continuous dark scene with a living core protagonist that travels, scales and rotates by chapter, scroll as camera, central spine, chapter color shifts, minimal pill navigation, contact overlay, Ask AI pill and immersive terminal overlay, floating glass project modules, athlete-poster hero with huge Gustavo Diaciunas type, integrated portrait mask, telemetry proof stats and sponsor-like skill strip. Original implementation with Canvas 2D particles, CSS gradients, SVG chrome rings and displacement filter. Mobile first with touch reactive core, drag and spring return, full screen chapters and readable floating cards. Desktop adds HUD cursor, magnetic controls, hover glitch and card tilt.
+
+Sound is original synthesized WebAudio with no external files. It stays off until the user enables the sound toggle in the pill navigation. Ambient pad and hum, hover ticks, click confirm, magnetic snap, project and overlay whoosh, chapter transition sweep, subtle scroll ticks, AI typing blips and completion chime shift by chapter. Mute preference is stored, visibility pauses audio, and reduced motion keeps the experience calm.
