@@ -5,896 +5,312 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Gustavo Diaciunas | Software, Dados, IA e Automação</title>
 <meta name="description" content="Portfólio de Gustavo Diaciunas, estudante de ADS em Suzano, focado em software, dados, IA, automação e SAP. Aberto a estágio.">
-<meta name="theme-color" content="#05070b"><meta name="color-scheme" content="dark">
-<meta property="og:type" content="website"><meta property="og:title" content="Gustavo Diaciunas | System in Motion">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#05070b">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Gustavo Diaciunas | System in Motion">
 <meta property="og:description" content="Software, dados, IA, automação e SAP. Aberto a estágio.">
-<meta property="og:image" content="assets/gustavo.jpg">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2305070b'/%3E%3Ccircle cx='32' cy='32' r='15' fill='none' stroke='%2300d4c8' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%23c8ff3d'/%3E%3C/svg%3E">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <style>
-:root{--bg:#05070b;--ink:#f2f5f7;--muted:#bcc6cf;--dim:#8d9aa7;--accent:#00d4c8;--accent2:#c8ff3d;--line:rgba(242,245,247,.16);
---font:Inter,ui-sans-system,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
---display:"Arial Black",Inter,ui-sans-system,system-ui,sans-serif;
---mono:"JetBrains Mono","IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--progress:0}
-*{box-sizing:border-box}html{scroll-behavior:smooth;background:var(--bg)}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.55;overflow-x:clip;transition:background .9s}
-body[data-chapter="1"]{--accent:#f5c451;--accent2:#00d4c8;background:#0a0803}
-body[data-chapter="2"]{--accent:#9b7bff;--accent2:#ff7ad9;background:#080512}
-body[data-chapter="3"]{--accent:#ff7ad9;--accent2:#f5c451;background:#0d0510}
-body[data-chapter="4"]{--accent:#55e68a;--accent2:#00d4c8;background:#03100a}
-body[data-chapter="5"]{--accent:#ff8a5c;--accent2:#c8ff3d;background:#100604}
-a{color:inherit;text-decoration:none}button,input{font:inherit}
-:focus-visible{outline:3px solid var(--accent2);outline-offset:4px;border-radius:10px}
-::selection{background:var(--accent2);color:#071014}
-.skip{position:fixed;left:14px;top:-90px;z-index:300;background:var(--accent2);color:#071014;padding:12px 18px;border-radius:999px;font-weight:900;transition:top .2s}
-.skip:focus{top:14px}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-#scene{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
-.aura{position:fixed;inset:-20%;z-index:0;pointer-events:none;background:
-radial-gradient(42% 34% at calc(50% + var(--aura-x,0px)) 42%,color-mix(in srgb,var(--accent) 26%,transparent),transparent 70%),
-radial-gradient(30% 26% at 82% 78%,color-mix(in srgb,var(--accent2) 14%,transparent),transparent 72%),
-radial-gradient(26% 22% at 12% 18%,rgba(255,255,255,.05),transparent 70%);transition:background .9s}
-.grain{position:fixed;inset:0;z-index:3;pointer-events:none;opacity:.05;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.75'/%3E%3C/svg%3E")}
-.spine{position:fixed;left:50%;top:0;bottom:0;width:2px;z-index:1;pointer-events:none;transform:translateX(-50%);background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--accent) 55%,transparent) 18%,color-mix(in srgb,var(--accent2) 45%,transparent) 55%,transparent)}
-.spine::after{content:"";position:absolute;left:50%;top:0;width:9px;height:calc(var(--progress)*100%);transform:translateX(-50%);border-radius:99px;background:linear-gradient(180deg,transparent,var(--accent),var(--accent2));filter:blur(5px);opacity:.8}
-.core-wrap{position:fixed;left:50%;top:50%;z-index:2;width:min(64vmin,580px);aspect-ratio:1;pointer-events:none;will-change:transform;
-transform:translate(calc(-50% + var(--core-x,0px)),calc(-50% + var(--core-y,0px))) scale(var(--core-s,1)) rotate(var(--core-r,0deg))}
-.core{width:100%;height:100%;pointer-events:auto;touch-action:pan-y;cursor:grab;border-radius:50%}.core:active{cursor:grabbing}
-.core svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 36px color-mix(in srgb,var(--accent) 45%,transparent))}
-.core .ring{fill:none;stroke:url(#chrome);stroke-width:11;stroke-linecap:round}
-.core .ring2{fill:none;stroke:color-mix(in srgb,var(--accent) 75%,white);stroke-width:2;stroke-dasharray:4 14;opacity:.9}
-.core .ring3{fill:none;stroke:rgba(255,255,255,.35);stroke-width:1.4;stroke-dasharray:90 46}
-.core .orb{fill:url(#orbGrad)}.core .node{fill:var(--accent2)}
-.core .orbit{transform-origin:200px 200px;animation:spin 26s linear infinite}
-.core .orbit.rev{animation-direction:reverse;animation-duration:38s}
+:root{--bg:#05070b;--c:#22d3ee;--l:#a3e635;--a:#22d3ee;--tx:#e8f1f5;--mu:#8da0ab;--ln:rgba(255,255,255,.09);--gl:rgba(255,255,255,.04);--nav:56px;--fb:calc(env(safe-area-inset-bottom,0px) + 56px);--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+*{box-sizing:border-box;margin:0}
+html{overflow-x:clip;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--tx);font:16px/1.6 var(--sans);overflow-x:clip;min-height:100dvh;padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--l);outline-offset:3px;border-radius:6px}
+.skip{position:fixed;left:8px;top:-60px;z-index:100;background:var(--l);color:#000;padding:8px 12px;border-radius:8px}.skip:focus{top:8px}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.glow{position:fixed;left:0;top:0;width:360px;height:360px;margin:-180px 0 0 -180px;z-index:0;pointer-events:none;background:radial-gradient(closest-side,color-mix(in srgb,var(--a) 22%,transparent),transparent);opacity:0;transform:translate(var(--mx,50vw),var(--my,30vh));transition:opacity .4s}
+.glow.on{opacity:.8}
+#prog{position:fixed;left:0;top:0;height:2px;width:100%;z-index:60;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--c),var(--a),var(--l))}
+nav{position:fixed;left:0;right:0;top:0;height:var(--nav);z-index:50;display:flex;align-items:center;gap:10px;padding:0 max(14px,env(safe-area-inset-right)) 0 max(14px,env(safe-area-inset-left));background:linear-gradient(#05070bf0,#05070b99);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--ln)}
+.brand{font:700 13px var(--mono);letter-spacing:.08em;text-decoration:none;margin-right:auto;white-space:nowrap}.brand b{color:var(--l)}
+.links{display:none;gap:18px;font:12px var(--mono);letter-spacing:.06em}
+.links a{text-decoration:none;color:var(--mu);padding:6px 2px}.links a:hover{color:var(--tx)}
+.lang{display:flex;border:1px solid var(--ln);border-radius:999px;overflow:hidden}
+.lang button{background:none;border:0;padding:6px 9px;font:11px var(--mono);color:var(--mu)}.lang button[aria-pressed=true]{background:var(--c);color:#001015}
+.snd{display:flex;align-items:center;gap:6px;background:var(--gl);border:1px solid var(--ln);border-radius:999px;padding:6px 10px;font:11px var(--mono);letter-spacing:.05em;min-height:32px}
+.snd svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.snd[aria-pressed=true]{border-color:var(--l);color:var(--l)}
+.snd .w{opacity:0}.snd[aria-pressed=true] .w{opacity:1}
+main{position:relative;z-index:1}
+section{position:relative;padding:calc(var(--nav) + 36px) max(18px,env(safe-area-inset-left)) 48px;max-width:1160px;margin:0 auto;scroll-margin-top:0}
+.k{font:12px var(--mono);letter-spacing:.14em;color:var(--a);text-transform:uppercase;margin-bottom:12px;transition:color .6s}
+h1{font-size:clamp(2.5rem,12.5vw,6rem);line-height:.98;letter-spacing:-.035em;font-weight:800}
+h1 em,h2 em{font-style:normal;background:linear-gradient(90deg,var(--c),var(--l));-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:clamp(1.8rem,8vw,3.4rem);line-height:1.05;letter-spacing:-.03em;margin-bottom:14px;font-weight:800}
+.lead{color:var(--mu);max-width:56ch;font-size:clamp(1rem,3.6vw,1.15rem)}.lead b{color:var(--tx)}
+.hero{min-height:100svh;display:grid;gap:28px;align-content:center;padding-top:calc(var(--nav) + 20px)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.chip{font:11px var(--mono);letter-spacing:.06em;border:1px solid var(--ln);background:var(--gl);border-radius:999px;padding:5px 10px;color:var(--mu)}
+.chip.ok{color:var(--l);border-color:color-mix(in srgb,var(--l) 40%,transparent)}.chip.ok:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--l);margin-right:7px;box-shadow:0 0 8px var(--l)}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;border:1px solid var(--ln);background:var(--gl);text-decoration:none;font-weight:600;position:relative;overflow:hidden;transition:border-color .2s,background .2s;will-change:transform}
+.btn.p{background:linear-gradient(90deg,var(--c),var(--l));color:#021015;border:0}
+.btn:hover{border-color:var(--c)}
+.rip{position:absolute;border-radius:50%;background:color-mix(in srgb,var(--c) 45%,transparent);width:12px;height:12px;margin:-6px;transform:scale(0);animation:rip .6s ease-out forwards;pointer-events:none}
+@keyframes rip{to{transform:scale(14);opacity:0}}
+.proof{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:520px}
+.proof div{border:1px solid var(--ln);background:var(--gl);border-radius:14px;padding:12px;min-width:0}
+.proof b{display:block;font:800 clamp(1.4rem,6vw,2rem);color:var(--c);line-height:1.1}
+.proof span{font-size:12px;color:var(--mu);line-height:1.3;display:block;margin-top:4px}
+.vis{display:grid;gap:16px;min-width:0}
+.core{position:relative;width:min(62vw,300px);aspect-ratio:1;margin:0 auto;perspective:700px}
+.core svg{width:100%;height:100%;overflow:visible;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .15s}
+.r1{transform-origin:150px 150px;animation:spin 18s linear infinite}.r2{transform-origin:150px 150px;animation:spin 28s linear infinite reverse}.r3{transform-origin:150px 150px;animation:spin 40s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
-.core-label{position:absolute;left:50%;top:calc(100% + 6px);transform:translateX(-50%);font-family:var(--mono);font-size:.64rem;letter-spacing:.24em;color:var(--dim);white-space:nowrap;text-transform:uppercase}
-.loader{position:fixed;inset:0;z-index:250;display:grid;place-items:center;background:#030507;transition:opacity .6s,clip-path .8s cubic-bezier(.76,0,.24,1);clip-path:inset(0)}
-.loader.done{opacity:0;pointer-events:none;clip-path:inset(0 0 100% 0)}
-.loader-inner{text-align:center;font-family:var(--mono)}
-.loader-count{font-size:clamp(3.4rem,14vw,8rem);font-weight:900;letter-spacing:-.06em;line-height:1}
-.loader-count span{color:var(--accent)}
-.loader p{color:var(--dim);letter-spacing:.22em;text-transform:uppercase;font-size:.72rem;margin:18px 0 0}
-.loader-bar{width:min(320px,70vw);height:2px;background:rgba(255,255,255,.14);margin:26px auto 0;overflow:hidden}
-.loader-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2))}
-.pill-nav{position:fixed;top:max(14px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:120;display:flex;align-items:center;gap:4px;padding:6px;border:1px solid var(--line);border-radius:999px;background:rgba(8,12,18,.58);backdrop-filter:blur(20px) saturate(150%);box-shadow:0 18px 60px rgba(0,0,0,.4)}
-.pill-nav a,.pill-nav button{border:0;background:transparent;color:var(--muted);min-height:44px;padding:10px 17px;border-radius:999px;font-family:var(--mono);font-size:.73rem;font-weight:900;letter-spacing:.15em;text-transform:uppercase;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
-.pill-nav .brand{color:#071014;background:linear-gradient(120deg,var(--accent),var(--accent2))}
-.pill-nav a:hover,.pill-nav button:hover{color:var(--ink);background:rgba(255,255,255,.08)}
-.pill-nav .brand:hover{color:#071014}
-.sound-toggle .eq{display:inline-flex;align-items:flex-end;gap:2px;height:14px}
-.sound-toggle .eq i{width:3px;height:4px;background:currentColor;border-radius:2px;transition:height .25s}
-.sound-toggle[aria-pressed="true"]{color:var(--accent2)}
-.sound-toggle[aria-pressed="true"] .eq i{animation:eq .7s ease-in-out infinite alternate}
-.sound-toggle[aria-pressed="true"] .eq i:nth-child(2){animation-delay:-.25s}.sound-toggle[aria-pressed="true"] .eq i:nth-child(3){animation-delay:-.45s}
-@keyframes eq{from{height:4px}to{height:14px}}
-.lang{position:fixed;top:max(14px,env(safe-area-inset-top));right:14px;z-index:120;display:flex;gap:2px;padding:4px;border:1px solid var(--line);border-radius:999px;background:rgba(8,12,18,.58);backdrop-filter:blur(18px)}
-.lang button{border:0;background:transparent;color:var(--dim);min-width:42px;min-height:38px;border-radius:999px;cursor:pointer;font-family:var(--mono);font-size:.72rem;font-weight:900}
-.lang button[aria-pressed="true"]{background:var(--ink);color:#071014}
-.chapter-meter{position:fixed;left:16px;top:50%;z-index:110;transform:translateY(-50%);font-family:var(--mono);font-size:.68rem;letter-spacing:.2em;color:var(--dim);writing-mode:vertical-rl;text-transform:uppercase}
-.chapter-meter b{color:var(--accent)}
-.ask-pill{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:120;display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 10px 8px 22px;border:1px solid var(--line);border-radius:999px;background:rgba(8,12,18,.66);backdrop-filter:blur(22px) saturate(160%);color:var(--ink);cursor:pointer;box-shadow:0 22px 70px rgba(0,0,0,.48);font-family:var(--mono);font-size:.76rem;font-weight:900;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
-.ask-pill i{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(130deg,var(--accent),var(--accent2));color:#071014;font-style:normal}
-.ask-pill:hover{border-color:var(--accent)}
-.cursor,.cursor-ring{position:fixed;left:0;top:0;z-index:220;pointer-events:none;border-radius:50%;opacity:0;will-change:transform}
-.cursor{width:7px;height:7px;background:var(--accent2)}
-.cursor-ring{width:44px;height:44px;border:1px solid color-mix(in srgb,var(--accent) 80%,white);transition:width .2s,height .2s,background .2s}
-body.cursor-on .cursor,body.cursor-on .cursor-ring{opacity:1}
-body.cursor-hot .cursor-ring{width:72px;height:72px;background:color-mix(in srgb,var(--accent) 10%,transparent)}
-@media(pointer:fine){body.cursor-on,body.cursor-on a,body.cursor-on button,body.cursor-on input{cursor:none}}
-main{position:relative;z-index:4}
-.chapter{position:relative;min-height:100svh;display:flex;align-items:center;padding:128px 20px 132px;overflow:clip}
-.chapter-inner{width:min(1440px,100%);margin-inline:auto;position:relative}
-.eyebrow{font-family:var(--mono);color:var(--accent);font-size:.72rem;font-weight:900;letter-spacing:.24em;text-transform:uppercase;display:flex;align-items:center;gap:12px}
-.eyebrow::before{content:"";width:44px;height:1px;background:var(--accent)}
-.ghost-num{position:absolute;right:-.04em;top:-.3em;z-index:-1;font-family:var(--display);font-size:clamp(9rem,30vw,28rem);line-height:.8;color:transparent;-webkit-text-stroke:1px color-mix(in srgb,var(--accent) 26%,transparent);pointer-events:none}
-h1,h2,h3{margin:0;line-height:.92;text-wrap:balance}
-.statement{font-family:var(--display);text-transform:uppercase;letter-spacing:-.055em;font-size:clamp(2.9rem,9vw,8.6rem);margin-top:22px}
-.statement em{font-style:normal;color:transparent;-webkit-text-stroke:1.6px var(--accent)}
-.lead{color:var(--muted);font-size:clamp(1.02rem,1.7vw,1.28rem);max-width:680px;margin-top:28px}.lead strong{color:var(--ink)}
-.reveal{transition:opacity .9s cubic-bezier(.22,1,.36,1),transform .9s cubic-bezier(.22,1,.36,1),clip-path .9s cubic-bezier(.22,1,.36,1)}
-.js .reveal{opacity:0;transform:translateY(54px) scale(.985);clip-path:inset(0 0 14% 0 round 28px)}
-.js .reveal.visible{opacity:1;transform:none;clip-path:inset(0 0 0 0 round 28px)}
-.hero{padding-top:108px}
-.hero-poster{position:relative;min-height:calc(100svh - 240px);display:flex;flex-direction:column;justify-content:center}
-.hero-kicker{display:flex;justify-content:space-between;gap:16px;font-family:var(--mono);font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;color:var(--dim);position:relative;z-index:5}
-.hero-kicker b{color:var(--accent2)}
-.hero-name{position:relative;z-index:4;font-family:var(--display);text-transform:uppercase;line-height:.8;letter-spacing:-.065em;margin-top:4vh;pointer-events:none}
-.hero-name .first{display:block;font-size:clamp(4.1rem,17.5vw,17rem)}
-.hero-name .last{display:block;font-size:clamp(3.3rem,14.6vw,14.2rem);color:transparent;-webkit-text-stroke:2px rgba(242,245,247,.88);transform:translateX(4vw)}
-.hero-name .signal{display:block;font-size:clamp(1.65rem,5.4vw,5rem);letter-spacing:-.04em;color:var(--accent);margin-top:2.4vh;text-shadow:0 0 42px color-mix(in srgb,var(--accent) 45%,transparent)}
-.portrait-stage{position:absolute;z-index:3;right:2vw;top:50%;width:min(37vw,510px);aspect-ratio:3/4;transform:translateY(-48%) rotate(2deg)}
-.portrait-mask{width:100%;height:100%;overflow:hidden;border-radius:48% 48% 42% 42%/34% 34% 30% 30%;box-shadow:0 40px 120px rgba(0,0,0,.55)}
-.portrait-mask img{width:100%;height:112%;object-fit:cover;object-position:center 38%;display:block;transform:translateY(var(--photo-y,0px)) scale(1.04);filter:saturate(.92) contrast(1.08)}
-.portrait-stage::before{content:"";position:absolute;inset:-18px;border:1px solid color-mix(in srgb,var(--accent) 55%,transparent);border-radius:48% 48% 42% 42%/34% 34% 30% 30%;transform:rotate(-3deg)}
-.portrait-tag{position:absolute;left:50%;bottom:-18px;transform:translateX(-50%) rotate(-2deg);background:var(--accent2);color:#071014;font-family:var(--mono);font-size:.68rem;font-weight:900;letter-spacing:.14em;padding:10px 14px;border-radius:999px;white-space:nowrap}
-.hero-bottom{position:relative;z-index:5;display:grid;grid-template-columns:minmax(0,640px) auto;gap:28px;align-items:end;margin-top:5vh}
-.telemetry{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:30px;max-width:780px}
-.telemetry div{border-top:1px solid var(--line);padding-top:12px}
-.telemetry b{display:block;font-family:var(--display);font-size:clamp(1.2rem,2.6vw,2.2rem);line-height:1}
-.telemetry b span{color:var(--accent)}
-.telemetry small{display:block;color:var(--dim);font-family:var(--mono);font-size:.63rem;letter-spacing:.1em;text-transform:uppercase;margin-top:7px;line-height:1.45}
-.hero-actions{display:flex;flex-wrap:wrap;gap:12px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:14px 24px;border-radius:999px;border:1px solid var(--line);background:rgba(10,15,22,.58);backdrop-filter:blur(16px);font-weight:900;transition:transform .25s,border-color .25s}
-.btn:hover{transform:translateY(-3px);border-color:var(--accent)}
-.btn.primary{background:var(--accent2);color:#071014;border-color:var(--accent2)}
-.scroll-hint{position:absolute;left:50%;bottom:-54px;transform:translateX(-50%);font-family:var(--mono);font-size:.66rem;letter-spacing:.26em;color:var(--dim);text-transform:uppercase;white-space:nowrap}
-.scroll-hint::after{content:"";display:block;width:1px;height:34px;margin:10px auto 0;background:linear-gradient(var(--accent),transparent);animation:drip 1.8s ease-in-out infinite}
-@keyframes drip{50%{transform:scaleY(.45);opacity:.4}}
-.skill-strip{position:relative;z-index:5;margin-top:7vh;border-block:1px solid var(--line);overflow:hidden;transform:rotate(-1.2deg) scale(1.03);background:rgba(5,8,12,.5);backdrop-filter:blur(10px)}
-.skill-strip-track{display:flex;width:max-content;animation:strip 28s linear infinite}
-.skill-strip span{padding:16px 30px;font-family:var(--display);font-size:clamp(1rem,2.4vw,1.8rem);text-transform:uppercase;white-space:nowrap;color:transparent;-webkit-text-stroke:1px rgba(242,245,247,.62)}
-.skill-strip b{color:var(--accent);-webkit-text-stroke:0}
-@keyframes strip{to{transform:translateX(-50%)}}
-.pathway{margin-top:9vh;display:grid;gap:12vh;position:relative}
-.node-card{width:min(560px,88vw);padding:30px;border:1px solid var(--line);border-radius:32px;background:linear-gradient(145deg,rgba(255,255,255,.09),rgba(10,15,22,.52) 45%,color-mix(in srgb,var(--accent) 10%,transparent));backdrop-filter:blur(22px) saturate(150%);box-shadow:0 34px 100px rgba(0,0,0,.42);position:relative;transform:rotate(var(--tilt,-1.4deg))}
-.node-card:nth-child(even){margin-left:auto;--tilt:1.6deg}
-.node-card::before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(115deg,transparent 28%,rgba(255,255,255,.16),transparent 58%);transform:translateX(-115%);transition:transform .8s;pointer-events:none}
-.node-card:hover::before,.node-card:focus-within::before{transform:translateX(115%)}
-.node-index{font-family:var(--display);font-size:4.6rem;line-height:.85;color:transparent;-webkit-text-stroke:1.4px var(--accent)}
-.node-card .kicker{font-family:var(--mono);color:var(--accent);font-size:.7rem;font-weight:900;letter-spacing:.2em;text-transform:uppercase;margin-top:22px}
-.node-card h3{font-size:clamp(1.7rem,3.4vw,2.7rem);letter-spacing:-.035em;margin-top:10px}
-.node-card p{color:var(--muted);margin:16px 0 0}
-.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
-.tag{font-family:var(--mono);font-size:.68rem;letter-spacing:.05em;color:var(--ink);border:1px solid color-mix(in srgb,var(--accent) 42%,transparent);background:color-mix(in srgb,var(--accent) 10%,transparent);padding:7px 10px;border-radius:999px}
-.projects{margin-top:9vh;display:grid;gap:14vh}
-.project{width:min(760px,92vw);min-height:62svh;padding:clamp(28px,5vw,54px);border:1px solid var(--line);border-radius:42px;position:relative;overflow:hidden;display:flex;flex-direction:column;
-background:linear-gradient(150deg,rgba(255,255,255,.11),rgba(9,13,20,.55) 42%,color-mix(in srgb,var(--accent) 16%,transparent));backdrop-filter:blur(26px) saturate(160%);box-shadow:0 44px 130px rgba(0,0,0,.5);transform:rotate(var(--tilt,-1.8deg)) translateX(var(--shift,-3vw))}
-.project:nth-child(even){margin-left:auto;--tilt:1.8deg;--shift:3vw}
-.project::before{content:attr(data-index);position:absolute;right:-.08em;top:-.22em;font-family:var(--display);font-size:clamp(9rem,26vw,22rem);line-height:.8;color:transparent;-webkit-text-stroke:1px color-mix(in srgb,var(--accent) 34%,transparent);pointer-events:none}
-.project::after{content:"";position:absolute;inset:auto -20% -42% 18%;height:62%;background:radial-gradient(circle,color-mix(in srgb,var(--accent) 30%,transparent),transparent 68%);filter:blur(24px);pointer-events:none}
-.project-top{display:flex;justify-content:space-between;gap:16px;align-items:center;position:relative;z-index:1}
-.status{font-family:var(--mono);font-size:.68rem;font-weight:900;letter-spacing:.13em;text-transform:uppercase;color:#071014;background:var(--accent);padding:8px 12px;border-radius:999px}
-.status.dev{background:var(--accent2)}
-.project h3{font-family:var(--display);text-transform:uppercase;letter-spacing:-.045em;font-size:clamp(2.4rem,6.4vw,5.6rem);margin-top:auto;position:relative;z-index:1}
-.project p{color:var(--muted);font-size:1.06rem;max-width:620px;position:relative;z-index:1}
-.project-detail{max-height:0;overflow:hidden;opacity:0;transition:max-height .65s cubic-bezier(.22,1,.36,1),opacity .45s;position:relative;z-index:1}
-.project.open .project-detail{max-height:260px;opacity:1}
-.project-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px;position:relative;z-index:1}
-.expand-btn{border:1px solid var(--line);background:rgba(255,255,255,.07);color:var(--ink);border-radius:999px;min-height:50px;padding:12px 20px;font-family:var(--mono);font-size:.72rem;font-weight:900;letter-spacing:.13em;text-transform:uppercase;cursor:pointer}
-.expand-btn:hover{border-color:var(--accent)}
-.project-link{display:inline-flex;align-items:center;min-height:50px;color:var(--accent2);font-weight:900}
-.drag-note{font-family:var(--mono);color:var(--dim);font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;margin-top:34px}
-.skills-orbit{margin-top:8vh;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.skill{padding:28px;border:1px solid var(--line);border-radius:30px;background:linear-gradient(150deg,rgba(255,255,255,.08),rgba(9,13,20,.5));backdrop-filter:blur(20px);transform:rotate(var(--tilt,0deg));transition:transform .35s,border-color .35s}
-.skill:nth-child(2n){--tilt:1.4deg}.skill:nth-child(3n){--tilt:-1.4deg}
-.skill:hover{transform:translateY(-8px) rotate(0);border-color:var(--accent)}
-.skill b{font-family:var(--display);font-size:clamp(1.25rem,2.4vw,2rem);text-transform:uppercase;letter-spacing:-.03em;display:block}
-.skill span{color:var(--muted);display:block;margin-top:10px}
-.level{height:5px;border-radius:99px;background:rgba(255,255,255,.12);margin-top:20px;overflow:hidden}
-.level i{display:block;height:100%;width:var(--w);border-radius:inherit;background:linear-gradient(90deg,var(--accent),var(--accent2))}
-.principles{margin-top:8vh;display:grid;gap:0}
-.principle{display:grid;grid-template-columns:74px 1fr;gap:18px;align-items:center;padding:24px 0;border-top:1px solid var(--line);font-size:clamp(1.15rem,2.6vw,2rem);font-weight:800;letter-spacing:-.025em}
-.principle b{font-family:var(--mono);color:var(--accent);font-size:.78rem;letter-spacing:.18em}
-.ai-scene{text-align:center}
-.ai-scene .eyebrow{justify-content:center}.ai-scene .eyebrow::after{content:"";width:44px;height:1px;background:var(--accent)}
-.ai-scene .lead{margin-inline:auto}
-.ai-orb-button{margin:6vh auto 0;width:min(46vmin,340px);aspect-ratio:1;border-radius:50%;border:1px solid color-mix(in srgb,var(--accent) 55%,transparent);cursor:pointer;color:var(--ink);
-background:radial-gradient(circle at 34% 28%,rgba(255,255,255,.5),color-mix(in srgb,var(--accent) 42%,transparent) 26%,rgba(8,12,18,.72) 66%);backdrop-filter:blur(18px);
-font-family:var(--mono);font-size:.78rem;font-weight:900;letter-spacing:.2em;text-transform:uppercase;box-shadow:0 40px 120px color-mix(in srgb,var(--accent) 28%,transparent);transition:transform .35s}
-.ai-orb-button:hover{transform:scale(1.045)}
-.finale{text-align:center}
-.finale .eyebrow{justify-content:center}.finale .eyebrow::after{content:"";width:44px;height:1px;background:var(--accent)}
-.finale .lead{margin-inline:auto}
-.finale-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:14px;margin-top:44px}
-footer{position:relative;z-index:4;padding:34px 20px 118px;border-top:1px solid var(--line);color:var(--dim);font-family:var(--mono);font-size:.74rem}
-.footer-inner{width:min(1440px,100%);margin:auto;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
-.overlay{position:fixed;inset:0;z-index:180;display:grid;place-items:center;padding:18px;background:rgba(3,5,8,.62);backdrop-filter:blur(22px) saturate(140%);opacity:0;pointer-events:none;transition:opacity .45s}
-.overlay.open{opacity:1;pointer-events:auto}
-.overlay-card{width:min(920px,100%);max-height:min(88svh,900px);overflow:auto;border:1px solid var(--line);border-radius:38px;background:linear-gradient(155deg,rgba(255,255,255,.1),rgba(8,12,18,.88) 48%,color-mix(in srgb,var(--accent) 13%,transparent));box-shadow:0 50px 160px rgba(0,0,0,.62);transform:translateY(44px) scale(.97);transition:transform .55s cubic-bezier(.22,1,.36,1)}
-.overlay.open .overlay-card{transform:none}
-.overlay-head{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 24px;border-bottom:1px solid var(--line);background:rgba(7,10,15,.78);backdrop-filter:blur(18px);font-family:var(--mono);font-size:.74rem;font-weight:900;letter-spacing:.16em;text-transform:uppercase}
-.close-btn{border:1px solid var(--line);background:rgba(255,255,255,.07);color:var(--ink);min-width:48px;min-height:48px;border-radius:999px;cursor:pointer;font-size:1.1rem}
-.contact-body{padding:clamp(30px,6vw,68px)}
-.contact-body h2{font-family:var(--display);text-transform:uppercase;letter-spacing:-.05em;font-size:clamp(2.6rem,8vw,6.8rem)}
-.contact-body p{color:var(--muted);font-size:1.08rem;max-width:680px}
-.contact-links{display:grid;gap:14px;margin-top:38px}
-.contact-links a{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:24px;border:1px solid var(--line);border-radius:26px;background:rgba(255,255,255,.05);font-family:var(--display);text-transform:uppercase;font-size:clamp(1.4rem,4vw,2.6rem);letter-spacing:-.035em}
-.contact-links a:hover{border-color:var(--accent)}
-.contact-links span{font-family:var(--mono);font-size:.72rem;letter-spacing:.16em;color:var(--accent)}
-.chat-body{padding:24px}
-.chat-intro{color:var(--muted);margin:0 0 18px}
-.suggestions{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px}
-.suggestions button{border:1px solid color-mix(in srgb,var(--accent) 45%,transparent);background:color-mix(in srgb,var(--accent) 9%,transparent);color:var(--ink);border-radius:999px;padding:11px 15px;cursor:pointer;text-align:left}
-.messages{display:flex;flex-direction:column;gap:14px;min-height:280px;max-height:46svh;overflow:auto;padding:6px 2px 18px}
-.msg{max-width:88%;padding:15px 17px;border-radius:22px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
-.msg.bot{align-self:flex-start;background:color-mix(in srgb,var(--accent) 11%,rgba(10,15,22,.8));border:1px solid color-mix(in srgb,var(--accent) 28%,transparent);border-bottom-left-radius:7px}
-.msg.user{align-self:flex-end;background:var(--ink);color:#0b1016;border-bottom-right-radius:7px;font-weight:650}
-.msg small{display:block;margin-top:8px;color:var(--dim);font-family:var(--mono);font-size:.68rem}
-.chat-form{display:flex;gap:10px;padding-top:16px;border-top:1px solid var(--line)}
-.chat-form input{flex:1;min-width:0;min-height:56px;border:1px solid var(--line);border-radius:999px;background:rgba(5,8,12,.72);color:var(--ink);padding:0 20px}
-.chat-form input::placeholder{color:#7d8b99}
-.chat-form button{border:0;border-radius:999px;background:var(--accent2);color:#071014;font-weight:900;padding:0 24px;cursor:pointer;min-height:56px}
-.chat-form button:disabled{opacity:.55;cursor:wait}
-.glitch{position:relative}
-@media(hover:hover) and (pointer:fine){
- .glitch:hover{animation:glitch .28s steps(2) both;text-shadow:3px 0 color-mix(in srgb,var(--accent) 75%,transparent),-3px 0 color-mix(in srgb,var(--accent2) 75%,transparent)}
- @keyframes glitch{25%{transform:translate(2px,-1px) skewX(-2deg)}50%{transform:translate(-3px,1px)}75%{transform:translate(1px,2px) skewX(2deg)}}
-}
-@media(max-width:900px){
- .chapter{padding:118px 16px 126px}.chapter-meter{display:none}
- .pill-nav{left:12px;transform:none}.pill-nav a,.pill-nav button{padding-inline:13px}
- .pill-nav .hide-mobile{display:none}.lang{right:12px;top:76px}.lang button{min-width:38px}
- .hero-poster{min-height:calc(100svh - 244px)}
- .portrait-stage{right:-9vw;top:42%;width:min(66vw,420px);opacity:.94}
- .hero-name .first{font-size:18.5vw}.hero-name .last{font-size:15.4vw;transform:translateX(2vw)}
- .hero-name .signal{font-size:8.2vw;max-width:78vw}
- .hero-bottom{grid-template-columns:1fr;margin-top:8vh}
- .telemetry{grid-template-columns:repeat(2,minmax(0,1fr))}
- .hero-actions .btn{flex:1}
- .node-card,.project{width:92vw}.project{min-height:68svh;transform:rotate(var(--tilt,-1.2deg))}
- .project:nth-child(even){--tilt:1.2deg}
- .skills-orbit{grid-template-columns:1fr}
- .principle{grid-template-columns:52px 1fr}
- .ask-pill{width:calc(100% - 28px);justify-content:space-between}
- .overlay{padding:10px}.overlay-card{border-radius:30px;max-height:92svh}
- .chat-form button{padding-inline:17px}.msg{max-width:94%}
- .core-wrap{width:min(86vmin,520px)}
-}
-@media(max-width:430px){
- .pill-nav a,.pill-nav button{font-size:.66rem;padding-inline:10px;letter-spacing:.1em}
- .lang button{min-width:34px;font-size:.66rem}
- .hero-kicker span:last-child{display:none}
- .telemetry b{font-size:1.35rem}
-}
-@media(prefers-reduced-motion:reduce){
- html{scroll-behavior:auto}
- *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
- .loader,.cursor,.cursor-ring,#scene,.grain{display:none!important}
- .core .orbit{animation:none}.skill-strip-track{animation:none}
- .js .reveal{opacity:1;transform:none;clip-path:none}
- .core-wrap{transform:translate(-50%,-50%) scale(.72);opacity:.55}
-}
+.term{border:1px solid var(--ln);background:#0a0f16cc;border-radius:14px;overflow:hidden;font:12px/1.7 var(--mono);min-width:0}
+.term header{display:flex;gap:6px;align-items:center;padding:8px 12px;border-bottom:1px solid var(--ln);color:var(--mu)}
+.term i{width:9px;height:9px;border-radius:50%;background:#2a3642}.term header span{margin-left:auto;font-size:10px;letter-spacing:.1em}
+.term pre{padding:12px;white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;color:#b9c8d0}.term .g{color:var(--l)}.term .c{color:var(--c)}
+.cur{display:inline-block;width:7px;height:13px;background:var(--l);vertical-align:-2px;animation:bl 1s steps(2) infinite}@keyframes bl{50%{opacity:0}}
+.grid{display:grid;grid-template-columns:repeat(26,1fr);gap:3px;padding:0 12px 12px}
+.grid s{display:block;aspect-ratio:1;border-radius:2px;background:#122029;text-decoration:none}
+.grid s.a1{background:color-mix(in srgb,var(--c) 30%,#0b1419)}.grid s.a2{background:color-mix(in srgb,var(--c) 60%,#0b1419)}.grid s.a3{background:var(--l)}
+.mq{overflow:hidden;border-block:1px solid var(--ln);margin-top:8px;white-space:nowrap;font:12px var(--mono);color:var(--mu);padding:10px 0}
+.mq div{display:inline-block;animation:mq 30s linear infinite}@keyframes mq{to{transform:translateX(-50%)}}
+.cards{display:grid;gap:12px;margin-top:24px}
+.card{border:1px solid var(--ln);background:var(--gl);border-radius:16px;padding:16px;min-width:0;position:relative;transition:border-color .3s,transform .3s;transform:perspective(700px) rotateX(var(--tx2,0deg)) rotateY(var(--ty,0deg))}
+.card:hover{border-color:color-mix(in srgb,var(--a) 60%,transparent)}
+.card small{font:11px var(--mono);color:var(--a);letter-spacing:.1em;text-transform:uppercase}
+.card h3{font-size:1.15rem;margin:6px 0;line-height:1.25}.card p{color:var(--mu);font-size:.95rem}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.tags span{font:11px var(--mono);border:1px solid var(--ln);border-radius:6px;padding:3px 8px;color:var(--mu)}
+.card a.rl{display:inline-block;margin-top:12px;color:var(--l);font:600 13px var(--mono);text-decoration:none;padding:6px 0}
+.card .st{font:11px var(--mono);color:var(--mu)}
+.sk{display:grid;grid-template-columns:1fr;gap:10px;margin-top:24px}
+.sk div{border-left:2px solid var(--a);padding:6px 0 6px 12px}.sk b{display:block}.sk span{color:var(--mu);font-size:.9rem}
+.pr{margin-top:22px;display:grid;gap:8px;counter-reset:p}.pr li{list-style:none;counter-increment:p;color:var(--mu);padding-left:34px;position:relative}.pr li:before{content:"0" counter(p);position:absolute;left:0;font:12px var(--mono);color:var(--l);top:3px}
+.ai-in{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.pill{border:1px solid var(--ln);background:var(--gl);border-radius:999px;padding:8px 14px;font-size:.9rem}
+.cta2{padding-bottom:calc(80px + var(--fb))}
+footer{position:relative;z-index:1;text-align:center;color:var(--mu);font:11px var(--mono);padding:0 18px calc(var(--fb) + 20px)}
+.fab{position:fixed;left:max(12px,env(safe-area-inset-left));bottom:var(--fb);z-index:40;display:none;align-items:center;gap:6px;background:#0a0f16e6;border:1px solid var(--c);color:var(--c);border-radius:999px;padding:8px 14px;font:12px var(--mono);backdrop-filter:blur(8px)}
+.fab.show{display:flex}
+.sheet{position:fixed;inset:0;z-index:80;display:none;height:100dvh;background:#05070bf5;flex-direction:column}
+.sheet.open{display:flex}
+.sheet header{display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top,0px) + 12px) 14px 12px;border-bottom:1px solid var(--ln);font:12px var(--mono)}
+.sheet header b{color:var(--l)}.sheet header button{margin-left:auto;background:var(--gl);border:1px solid var(--ln);border-radius:50%;width:38px;height:38px}
+#log{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:14px;display:flex;flex-direction:column;gap:10px}
+.m{max-width:88%;padding:10px 13px;border-radius:14px;font-size:.95rem;overflow-wrap:anywhere;white-space:pre-wrap}
+.m.b{background:var(--gl);border:1px solid var(--ln);align-self:flex-start}.m.u{background:var(--c);color:#001015;align-self:flex-end}
+.sug{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 8px}.sug button{background:var(--gl);border:1px solid var(--ln);border-radius:999px;padding:6px 11px;font-size:.8rem}
+#f{display:flex;gap:8px;padding:10px 14px calc(var(--fb) + 4px);border-top:1px solid var(--ln);background:#05070b}
+#f input{flex:1;min-width:0;background:var(--gl);border:1px solid var(--ln);border-radius:999px;padding:0 16px;height:46px;color:var(--tx);font-size:16px}
+#f button{flex:none;min-width:46px;height:46px;border-radius:999px;border:0;background:linear-gradient(90deg,var(--c),var(--l));color:#021015;font-weight:700;padding:0 16px}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s}.rv.in{opacity:1;transform:none}
+@media(min-width:760px){
+.links{display:flex}.cards.c2{grid-template-columns:1fr 1fr}.cards.c3{grid-template-columns:repeat(3,1fr)}.sk{grid-template-columns:1fr 1fr 1fr}
+.hero{grid-template-columns:1.15fr .85fr;align-items:center}.core{width:min(100%,330px)}
+.sheet{inset:auto 16px 16px auto;width:420px;height:min(640px,calc(100dvh - 32px));border:1px solid var(--ln);border-radius:20px;overflow:hidden}
+.fab{bottom:20px}}
+@media(max-width:380px){.snd .t{display:none}.lang button{padding:6px 7px}}
+@media(hover:none){.glow{display:none}}
+@media(prefers-reduced-motion:reduce){*,*:before{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}}
 </style>
-<noscript><style>.loader{display:none}.reveal{opacity:1!important;transform:none!important}</style></noscript>
 </head>
-<body data-chapter="0">
-<div class="loader" id="loader" aria-hidden="true"><div class="loader-inner">
-<div class="loader-count"><span>//</span><span id="loaderCount">0</span></div>
-<p data-i18n="bootLine">Inicializando sistema / dados / automação / IA</p>
-<div class="loader-bar"><i id="loaderBar"></i></div></div></div>
-<a class="skip" href="#main" data-i18n="skip">Pular para o conteúdo</a>
-<canvas id="scene" aria-hidden="true"></canvas><div class="aura" aria-hidden="true"></div><div class="spine" aria-hidden="true"></div>
-<div class="core-wrap" aria-hidden="true"><div class="core" id="core" title="System core">
-<svg viewBox="0 0 400 400" role="img" aria-label="">
-<defs>
-<linearGradient id="chrome" x1="0" y1="0" x2="1" y2="1">
-<stop offset="0" stop-color="#ffffff"/><stop offset=".28" stop-color="var(--accent)"/><stop offset=".55" stop-color="#101722"/><stop offset=".78" stop-color="var(--accent2)"/><stop offset="1" stop-color="#ffffff"/>
-</linearGradient>
-<radialGradient id="orbGrad" cx=".35" cy=".3" r=".85">
-<stop offset="0" stop-color="#ffffff"/><stop offset=".32" stop-color="var(--accent)"/><stop offset=".72" stop-color="#0a1018"/><stop offset="1" stop-color="#05070b"/>
-</radialGradient>
-<filter id="softDistort"><feTurbulence type="fractalNoise" baseFrequency=".012 .03" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="7"/></filter>
-</defs>
-<g filter="url(#softDistort)">
-<circle class="ring" cx="200" cy="200" r="132" stroke-dasharray="620 210" transform="rotate(-38 200 200)"/>
-<circle class="ring3" cx="200" cy="200" r="162"/>
-<g class="orbit"><circle class="ring2" cx="200" cy="200" r="148"/><circle class="node" cx="348" cy="200" r="8"/><circle class="node" cx="86" cy="104" r="5"/></g>
-<g class="orbit rev"><circle class="ring2" cx="200" cy="200" r="108"/><circle class="node" cx="200" cy="92" r="6"/><circle class="node" cx="292" cy="274" r="5"/></g>
-<circle class="orb" cx="200" cy="200" r="58"/>
-<circle cx="178" cy="176" r="16" fill="rgba(255,255,255,.55)"/>
-</g></svg><span class="core-label">GD.SYS / CORE</span></div></div>
-<div class="grain" aria-hidden="true"></div>
-<div class="cursor" aria-hidden="true"></div><div class="cursor-ring" aria-hidden="true"></div>
-
-<header>
-<nav class="pill-nav" aria-label="Principal">
-<a class="brand magnetic" href="#top" aria-label="Gustavo Diaciunas">GD</a>
-<a class="hide-mobile magnetic" href="#projects" data-i18n="navProjects">Projetos</a>
-<button class="magnetic" type="button" data-open-contact data-i18n="navContact">Contato</button>
-<button class="sound-toggle magnetic" id="soundToggle" type="button" aria-pressed="false" aria-label="Sound">
-<span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span data-i18n="sound">Som</span></button>
+<body>
+<a class="skip" href="#main" data-t="skip">Pular para o conteúdo</a>
+<canvas id="bg" aria-hidden="true"></canvas><div class="glow" id="glow" aria-hidden="true"></div><div id="prog" aria-hidden="true"></div>
+<nav aria-label="Principal">
+ <a class="brand" href="#top" data-s>GD<b>.</b>SYS</a>
+ <div class="links"><a href="#journey" data-t="n1" data-s>Trajetória</a><a href="#projects" data-t="n2" data-s>Projetos</a><a href="#ai" data-t="n3" data-s>IA</a><a href="#contact" data-t="n4" data-s>Contato</a></div>
+ <div class="lang" role="group" aria-label="Idioma"><button data-l="pt" aria-pressed="true">PT</button><button data-l="en" aria-pressed="false">EN</button><button data-l="es" aria-pressed="false">ES</button></div>
+ <button class="snd" id="snd" aria-pressed="false" aria-label="Som"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="w" d="M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12"/></svg><span class="t" id="sndT">SOM OFF</span></button>
 </nav>
-<div class="lang" role="group" aria-label="Language">
-<button type="button" data-lang="pt" aria-pressed="true">PT</button>
-<button type="button" data-lang="en" aria-pressed="false">EN</button>
-<button type="button" data-lang="es" aria-pressed="false">ES</button>
-</div>
-<div class="chapter-meter" aria-hidden="true"><b id="chapterNow">00</b> / 05&nbsp;&nbsp;<span id="chapterName">SYSTEM</span></div>
-</header>
-
 <main id="main">
-<section class="chapter hero" id="top" data-chapter="0" data-name="SYSTEM" aria-labelledby="hero-title">
-<div class="chapter-inner hero-poster">
-<div class="hero-kicker"><span><b>●</b> <span data-i18n="statusOpen">Aberto a estágio</span></span><span>SUZANO / SP / BRAZIL</span><span>ADS / UMC</span></div>
-<div class="portrait-stage" aria-hidden="false"><div class="portrait-mask">
-<img src="assets/gustavo.jpg" width="900" height="1200" fetchpriority="high" alt="Gustavo Diaciunas de terno, visto de cima em uma rua movimentada" data-i18n-alt="photoAlt">
-</div><span class="portrait-tag" data-i18n="photoRole">ADS / UMC · SUZANO, SP</span></div>
-<h1 class="hero-name" id="hero-title"><span class="first">Gustavo</span><span class="last">Diaciunas</span><span class="signal" data-i18n="heroSignal">conecta sistemas.</span></h1>
-<div class="hero-bottom">
-<div>
-<p class="lead" data-i18n-html="heroCopy">Estudante de <strong>Análise e Desenvolvimento de Sistemas na UMC</strong>, em Suzano. Transformo processos reais em automação, dados claros e software útil, com foco em <strong>desenvolvimento, dados, IA e SAP</strong>.</p>
-<div class="telemetry" aria-label="Proof">
-<div><b><span data-count="400">0</span>+</b><small data-i18n="metaEnrollments">matrículas por semestre em fluxo automatizado</small></div>
-<div><b>C1</b><small data-i18n="metaEnglish">inglês certificado EF SET</small></div>
-<div><b>ADS</b><small>UMC / Suzano</small></div>
-<div><b>SAP</b><small data-i18n="metaSap">experiência atual em atendimento EDP</small></div>
-</div></div>
-<div class="hero-actions">
-<a class="btn primary magnetic" href="#projects" data-i18n="heroProjects">Ver projetos</a>
-<button class="btn magnetic" type="button" data-open-ai data-i18n="heroAsk">Perguntar para a IA</button>
-</div></div>
-<div class="skill-strip" aria-hidden="true"><div class="skill-strip-track">
-<span>Python <b>✦</b> SQL <b>✦</b> Power BI <b>✦</b> DAX <b>✦</b> Power Automate <b>✦</b> SAP IS-U <b>✦</b> Django <b>✦</b> AI <b>✦</b></span>
-<span>Python <b>✦</b> SQL <b>✦</b> Power BI <b>✦</b> DAX <b>✦</b> Power Automate <b>✦</b> SAP IS-U <b>✦</b> Django <b>✦</b> AI <b>✦</b></span>
-</div></div>
-<div class="scroll-hint" data-i18n="scrollHint">Role para atravessar o sistema</div>
-</div></section>
+<section class="hero" id="top" data-ch="0">
+ <div>
+  <div class="chips"><span class="chip ok" data-t="open">Aberto a estágio</span><span class="chip">ADS / UMC</span><span class="chip">SUZANO / SP</span></div>
+  <h1 data-th="h1">Gustavo<br>Diaciunas<br><em>conecta sistemas.</em></h1>
+  <p class="lead" style="margin-top:18px" data-th="lead">Estudante de <b>Análise e Desenvolvimento de Sistemas na UMC</b>, em Suzano. Transformo processos reais em automação, dados claros e software útil, com foco em <b>desenvolvimento, dados, IA e SAP</b>.</p>
+  <div class="cta"><a class="btn p mag" href="#projects" data-t="c1" data-s>Ver projetos</a><button class="btn mag" id="askBtn" data-t="c2" data-s>Perguntar para a IA</button></div>
+  <div class="proof"><div><b>400+</b><span data-t="p1">matrículas por semestre em fluxo automatizado</span></div><div><b>C1</b><span data-t="p2">inglês certificado EF SET</span></div><div><b>ADS</b><span>UMC / Suzano</span></div><div><b>SAP</b><span data-t="p4">experiência atual em atendimento EDP</span></div></div>
+ </div>
+ <div class="vis" aria-hidden="true">
+  <div class="core" id="core"><svg viewBox="0 0 300 300"><defs><radialGradient id="ch" cx="35%" cy="30%"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".25" stop-color="#9fe7f5"/><stop offset=".6" stop-color="#0e3a47"/><stop offset="1" stop-color="#05121a"/></radialGradient><linearGradient id="rg"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#a3e635"/></linearGradient></defs>
+   <g class="r3"><circle cx="150" cy="150" r="142" fill="none" stroke="url(#rg)" stroke-width="1" stroke-dasharray="2 8"/><circle cx="150" cy="8" r="5" fill="#a3e635"/></g>
+   <g class="r2"><circle cx="150" cy="150" r="112" fill="none" stroke="#22d3ee" stroke-opacity=".5" stroke-dasharray="40 14"/><circle cx="262" cy="150" r="4" fill="#22d3ee"/><circle cx="38" cy="150" r="3" fill="#a3e635"/></g>
+   <g class="r1"><circle cx="150" cy="150" r="84" fill="none" stroke="url(#rg)" stroke-width="1.5"/><circle cx="150" cy="66" r="4" fill="#22d3ee"/></g>
+   <circle cx="150" cy="150" r="58" fill="url(#ch)" stroke="#22d3ee" stroke-opacity=".5"/><ellipse cx="132" cy="128" rx="16" ry="9" fill="#fff" opacity=".35" transform="rotate(-30 132 128)"/>
+   <text x="150" y="158" text-anchor="middle" font-family="monospace" font-size="16" fill="#e8f1f5" opacity=".85">GD</text></svg></div>
+  <div class="term"><header><i></i><i></i><i></i><span>gd.sys / status</span></header>
+<pre><span class="g">$</span> gd --stack
+<span class="c">python sql power-bi dax power-automate sap-is-u django</span>
+<span class="g">$</span> gd --now
+customer service EDP @ NeoHype <span class="cur"></span></pre><div class="grid" id="cg"></div></div>
+ </div>
+</section>
+<div class="mq" aria-hidden="true"><div id="mq"></div></div>
 
-<section class="chapter" id="trajectory" data-chapter="1" data-name="TRAJECTORY" aria-labelledby="trajectory-title">
-<div class="chapter-inner"><span class="ghost-num" aria-hidden="true">01</span>
-<p class="eyebrow reveal" data-i18n="trajectoryEyebrow">Input / Process / Output</p>
-<h2 class="statement reveal glitch" id="trajectory-title" data-i18n-html="trajectoryTitle">Da fila de chamados <em>ao sistema.</em></h2>
-<p class="lead reveal" data-i18n="trajectoryIntro">Minha trajetória passa por suporte, pessoas, dados e atendimento em operação real. Esse caminho me ensinou a enxergar o processo antes de automatizar a tela.</p>
-<div class="pathway">
-<article class="node-card reveal"><div class="node-index">01</div><p class="kicker">EuroChem / TI</p><h3 data-i18n="step1Title">Suporte que escuta o problema</h3><p data-i18n="step1Text">Experiência em suporte de TI, entendendo usuários, falhas e o custo de um processo mal desenhado.</p><div class="tags"><span class="tag">IT Support</span><span class="tag">Users</span><span class="tag">Process</span></div></article>
-<article class="node-card reveal"><div class="node-index">02</div><p class="kicker">EuroChem / RH</p><h3 data-i18n="step2Title">Automação com impacto real</h3><p data-i18n="step2Text">Automatizei um fluxo de RH com mais de 400 matrículas por semestre usando Power Automate.</p><div class="tags"><span class="tag">Power Automate</span><span class="tag">400+</span><span class="tag">HR Ops</span></div></article>
-<article class="node-card reveal"><div class="node-index">03</div><p class="kicker">Power BI / Data</p><h3 data-i18n="step3Title">Dados que chegam à decisão</h3><p data-i18n="step3Text">Criei um hub de dashboards em Power BI e apresentei o trabalho à VP de Pessoas e Cultura.</p><div class="tags"><span class="tag">Power BI</span><span class="tag">DAX</span><span class="tag">Analytics</span></div></article>
-<article class="node-card reveal"><div class="node-index">04</div><p class="kicker">EDP / NeoHype</p><h3 data-i18n="step4Title">Operação, cliente e SAP</h3><p data-i18n="step4Text">Hoje atuo no atendimento da EDP via NeoHype, usando SAP IS-U e aprendendo a estrutura por trás da operação.</p><div class="tags"><span class="tag">SAP IS-U</span><span class="tag">Customer</span><span class="tag">Operations</span></div></article>
-</div></div></section>
+<section id="journey" data-ch="1"><div class="k">01 / Input · Process · Output</div><h2 data-th="j_h">Da fila de chamados <em>ao sistema.</em></h2><p class="lead" data-t="j_p">Minha trajetória passa por suporte, pessoas, dados e atendimento em operação real. Esse caminho me ensinou a enxergar o processo antes de automatizar a tela.</p>
+ <div class="cards c2">
+  <article class="card rv"><small>EuroChem / TI</small><h3 data-t="j1t">Suporte que escuta o problema</h3><p data-t="j1p">Experiência em suporte de TI, entendendo usuários, falhas e o custo de um processo mal desenhado.</p></article>
+  <article class="card rv"><small>EuroChem / RH</small><h3 data-t="j2t">Automação com impacto real</h3><p data-t="j2p">Automatizei um fluxo de RH com mais de 400 matrículas por semestre usando Power Automate.</p></article>
+  <article class="card rv"><small>Power BI / Data</small><h3 data-t="j3t">Dados que chegam à decisão</h3><p data-t="j3p">Criei um hub de dashboards em Power BI e apresentei o trabalho à VP de Pessoas e Cultura.</p></article>
+  <article class="card rv"><small>EDP / NeoHype</small><h3 data-t="j4t">Operação, cliente e SAP</h3><p data-t="j4p">Hoje atuo no atendimento da EDP via NeoHype, usando SAP IS-U e aprendendo a estrutura por trás da operação.</p></article>
+ </div></section>
 
-<section class="chapter" id="projects" data-chapter="2" data-name="PROJECTS" aria-labelledby="projects-title">
-<div class="chapter-inner"><span class="ghost-num" aria-hidden="true">02</span>
-<p class="eyebrow reveal" data-i18n="projectsEyebrow">Project Lab</p>
-<h2 class="statement reveal glitch" id="projects-title" data-i18n-html="projectsTitle">Projetos como <em>módulos.</em></h2>
-<p class="lead reveal" data-i18n="projectsIntro">Cada projeto testa uma parte do sistema: dados, lógica de negócio, interface e evolução contínua. Sem maquiagem de status.</p>
-<p class="drag-note reveal" data-i18n="dragHint">Arraste o núcleo. Toque nos módulos. Atravesse a cena.</p>
-<div class="projects">
-<article class="project reveal" data-index="01"><div class="project-top"><span class="status" data-i18n="statusLive">No GitHub</span><span class="tag">Python / SQL</span></div>
-<h3>HR Enrollment Analytics</h3><p data-i18n="project1Text">Análise de matrículas de RH com Python, SQL e SQLite, conectando experiência operacional, limpeza de dados e leitura para decisão.</p>
-<div class="project-detail"><p data-i18n="project1Detail"></p></div>
-<div class="tags"><span class="tag">Python</span><span class="tag">SQL</span><span class="tag">SQLite</span><span class="tag">Data</span></div>
-<div class="project-actions"><button class="expand-btn magnetic" type="button" aria-expanded="false" data-expand data-i18n="expandProject">Abrir módulo</button>
-<a class="project-link" href="https://github.com/gust-diac/HR-Enrollment-Analytics" target="_blank" rel="noopener noreferrer"><span data-i18n="viewRepo">Ver repositório</span>&nbsp;↗</a></div></article>
+<section id="projects" data-ch="2"><div class="k">02 / Project Lab</div><h2 data-th="pr_h">Projetos como <em>módulos.</em></h2><p class="lead" data-t="pr_p">Cada projeto testa uma parte do sistema: dados, lógica de negócio, interface e evolução contínua. Sem maquiagem de status.</p>
+ <div class="cards c3">
+  <article class="card rv tilt"><small data-t="gh1">No GitHub · Python / SQL</small><h3>HR Enrollment Analytics</h3><p data-t="pa">Análise de matrículas de RH com Python, SQL e SQLite, conectando experiência operacional, limpeza de dados e leitura para decisão.</p><div class="tags"><span>Python</span><span>SQL</span><span>SQLite</span></div><a class="rl" data-s href="https://github.com/gust-diac/HR-Enrollment-Analytics" target="_blank" rel="noopener noreferrer" data-t="repo">Ver repositório ↗</a></article>
+  <article class="card rv tilt"><small data-t="gh2">No GitHub · Python / CRUD</small><h3 data-t="pbt">Sistema CRUD de Lanchonete</h3><p data-t="pb">Sistema em Python puro para produtos, colaboradores e pedidos, com regras de acesso e persistência em arquivos.</p><div class="tags"><span>Python</span><span>CRUD</span><span>Files</span></div><a class="rl" data-s href="https://github.com/gust-diac/sistema-lanchonete" target="_blank" rel="noopener noreferrer" data-t="repo">Ver repositório ↗</a></article>
+  <article class="card rv tilt"><small data-t="dev">Em desenvolvimento · Django / Data</small><h3>Financial Manager</h3><p data-t="pc">Aplicação web em Django para entender para onde o dinheiro vai, com histórico por mês e evolução planejada para importação e validação de planilhas.</p><div class="tags"><span>Django</span><span>Python</span><span>SQLite</span><span>Pandas</span></div><p class="st" style="margin-top:12px" data-t="pcs">Construindo com dados reais</p></article>
+ </div></section>
 
-<article class="project reveal" data-index="02"><div class="project-top"><span class="status" data-i18n="statusLive2">No GitHub</span><span class="tag">Python / CRUD</span></div>
-<h3 data-i18n="project2Title">Sistema CRUD de Lanchonete</h3><p data-i18n="project2Text">Sistema em Python puro para produtos, colaboradores e pedidos, com regras de acesso e persistência em arquivos.</p>
-<div class="project-detail"><p data-i18n="project2Detail"></p></div>
-<div class="tags"><span class="tag">Python</span><span class="tag">CRUD</span><span class="tag">Logic</span><span class="tag">Files</span></div>
-<div class="project-actions"><button class="expand-btn magnetic" type="button" aria-expanded="false" data-expand data-i18n="expandProject">Abrir módulo</button>
-<a class="project-link" href="https://github.com/gust-diac/sistema-lanchonete" target="_blank" rel="noopener noreferrer"><span data-i18n="viewRepo2">Ver repositório</span>&nbsp;↗</a></div></article>
+<section id="skills" data-ch="3"><div class="k">03 / Capability Map</div><h2 data-th="s_h">Ferramenta muda. <em>Estrutura fica.</em></h2><p class="lead" data-t="s_p">Uso tecnologia para reduzir trabalho repetitivo, organizar dados e melhorar a experiência de quem está do outro lado do sistema.</p>
+ <div class="sk">
+  <div class="rv"><b>Python + SQL</b><span data-t="k1">dados, lógica e automação</span></div><div class="rv"><b>Power BI + DAX</b><span data-t="k2">dashboards e indicadores</span></div><div class="rv"><b>Power Automate</b><span data-t="k3">fluxos de RH e operação</span></div>
+  <div class="rv"><b>SAP IS-U</b><span data-t="k4">atendimento e processo EDP</span></div><div class="rv"><b>Django</b><span data-t="k5">web app em desenvolvimento</span></div><div class="rv"><b>Git + GitHub</b><span data-t="k6">versionamento e portfólio</span></div>
+ </div>
+ <ol class="pr"><li data-t="q1">Entender a estrutura antes de derrubar a cerca.</li><li data-t="q2">Automatizar o repetitivo para liberar tempo humano.</li><li data-t="q3">Mostrar dado com contexto, não só gráfico bonito.</li><li data-t="q4">Aprender teoria, reconhecer padrões e construir.</li></ol></section>
 
-<article class="project reveal" data-index="03"><div class="project-top"><span class="status dev" data-i18n="statusDev">Em desenvolvimento</span><span class="tag">Django / Data</span></div>
-<h3>Financial Manager</h3><p data-i18n="project3Text">Aplicação web em Django para entender para onde o dinheiro vai, com histórico por mês e evolução planejada para importação e validação de planilhas.</p>
-<div class="project-detail"><p data-i18n="project3Detail"></p></div>
-<div class="tags"><span class="tag">Django</span><span class="tag">Python</span><span class="tag">SQLite</span><span class="tag">Pandas</span></div>
-<div class="project-actions"><button class="expand-btn magnetic" type="button" aria-expanded="false" data-expand data-i18n="expandProject">Abrir módulo</button>
-<span class="project-link" data-i18n="project3Status">Construindo com dados reais</span></div></article>
-</div></div></section>
+<section id="ai" data-ch="4"><div class="k">04 / Conversational Layer</div><h2 data-th="a_h">Pergunte sobre <em>o Gustavo.</em></h2><p class="lead" data-t="a_p">Uma IA de portfólio, com conhecimento curado sobre experiência, projetos, skills e objetivos. Ela não é o Gustavo e não inventa o que não sabe.</p>
+ <div class="cta"><button class="btn p mag" id="askBtn2" data-t="a_b" data-s>Pergunte qualquer coisa</button></div></section>
 
-<section class="chapter" id="skills" data-chapter="3" data-name="CAPABILITY" aria-labelledby="skills-title">
-<div class="chapter-inner"><span class="ghost-num" aria-hidden="true">03</span>
-<p class="eyebrow reveal" data-i18n="skillsEyebrow">Capability Map</p>
-<h2 class="statement reveal glitch" id="skills-title" data-i18n-html="skillsTitle">Ferramenta muda. <em>Estrutura fica.</em></h2>
-<p class="lead reveal" data-i18n="skillsIntro">Uso tecnologia para reduzir trabalho repetitivo, organizar dados e melhorar a experiência de quem está do outro lado do sistema.</p>
-<div class="skills-orbit">
-<div class="skill reveal"><b>Python + SQL</b><span data-i18n="skillPython">dados, lógica e automação</span><div class="level"><i style="--w:72%"></i></div></div>
-<div class="skill reveal"><b>Power BI + DAX</b><span data-i18n="skillBi">dashboards e indicadores</span><div class="level"><i style="--w:78%"></i></div></div>
-<div class="skill reveal"><b>Power Automate</b><span data-i18n="skillAutomate">fluxos de RH e operação</span><div class="level"><i style="--w:80%"></i></div></div>
-<div class="skill reveal"><b>SAP IS-U</b><span data-i18n="skillSap">atendimento e processo EDP</span><div class="level"><i style="--w:58%"></i></div></div>
-<div class="skill reveal"><b>Django</b><span data-i18n="skillDjango">web app em desenvolvimento</span><div class="level"><i style="--w:52%"></i></div></div>
-<div class="skill reveal"><b>Git + GitHub</b><span data-i18n="skillGit">versionamento e portfólio</span><div class="level"><i style="--w:62%"></i></div></div>
-</div>
-<div class="principles reveal">
-<div class="principle"><b>01</b><span data-i18n="principle1">Entender a estrutura antes de derrubar a cerca.</span></div>
-<div class="principle"><b>02</b><span data-i18n="principle2">Automatizar o repetitivo para liberar tempo humano.</span></div>
-<div class="principle"><b>03</b><span data-i18n="principle3">Mostrar dado com contexto, não só gráfico bonito.</span></div>
-<div class="principle"><b>04</b><span data-i18n="principle4">Aprender teoria, reconhecer padrões e construir.</span></div>
-</div></div></section>
-
-<section class="chapter ai-scene" id="ai" data-chapter="4" data-name="AI LAYER" aria-labelledby="ai-title">
-<div class="chapter-inner"><span class="ghost-num" aria-hidden="true">04</span>
-<p class="eyebrow reveal" data-i18n="aiEyebrow">Conversational Layer</p>
-<h2 class="statement reveal glitch" id="ai-title" data-i18n-html="aiTitle">Pergunte sobre <em>o Gustavo.</em></h2>
-<p class="lead reveal" data-i18n="aiIntro">Uma IA de portfólio, com conhecimento curado sobre experiência, projetos, skills e objetivos. Ela não é o Gustavo e não inventa o que não sabe.</p>
-<button class="ai-orb-button magnetic reveal" type="button" data-open-ai><span data-i18n="askPill">Pergunte qualquer coisa</span></button>
-</div></section>
-
-<section class="chapter finale" id="contact" data-chapter="5" data-name="NEXT NODE" aria-labelledby="contact-title">
-<div class="chapter-inner"><span class="ghost-num" aria-hidden="true">05</span>
-<p class="eyebrow reveal" data-i18n="contactEyebrow">Next Node</p>
-<h2 class="statement reveal glitch" id="contact-title" data-i18n-html="contactTitle">Vamos construir <em>o próximo sistema?</em></h2>
-<p class="lead reveal" data-i18n="contactText">Estou buscando estágio em software, dados, IA, automação ou SAP. Se sua equipe precisa de alguém curioso, analítico e com vontade real de construir, vamos conversar.</p>
-<div class="finale-actions reveal">
-<button class="btn primary magnetic" type="button" data-open-contact data-i18n="navContact">Contato</button>
-<a class="btn magnetic" href="https://github.com/gust-diac" target="_blank" rel="noopener noreferrer" data-i18n="contactGithub">Ver GitHub</a>
-</div></div></section>
+<section id="contact" class="cta2" data-ch="4"><div class="k">05 / Next Node</div><h2 data-th="x_h">Vamos construir <em>o próximo sistema?</em></h2><p class="lead" data-t="x_p">Estou buscando estágio em software, dados, IA, automação ou SAP. Se sua equipe precisa de alguém curioso, analítico e com vontade real de construir, vamos conversar.</p>
+ <div class="cta"><a class="btn p mag" data-s href="https://www.linkedin.com/in/gustavo-diaciunas/" target="_blank" rel="noopener noreferrer" data-t="x1">Falar no LinkedIn</a><a class="btn mag" data-s href="https://github.com/gust-diac" target="_blank" rel="noopener noreferrer" data-t="x2">Ver GitHub</a></div></section>
 </main>
-<footer><div class="footer-inner"><span>© <span id="year"></span> Gustavo Diaciunas</span><span data-i18n="footerText">System in Motion. Feito com estrutura, dados e curiosidade.</span><span>GD.SYS / READY</span></div></footer>
+<footer>© Gustavo Diaciunas · System in Motion · GD.SYS / READY</footer>
 
-<button class="ask-pill magnetic" type="button" data-open-ai><span data-i18n="askPill">Pergunte qualquer coisa</span><i aria-hidden="true">↗</i></button>
+<button class="fab" id="fab" aria-label="IA"><span aria-hidden="true">✦</span> <span data-t="fab">Perguntar à IA</span></button>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh"><header><b id="sh">GUSTAVO.SYSTEM / AI</b><span data-t="base">Base curada ativa</span><button id="x" aria-label="Fechar">×</button></header>
+ <div id="log" aria-live="polite"></div><div class="sug" id="sug"></div>
+ <form id="f" autocomplete="off"><input id="q" maxlength="300" aria-label="Pergunta" data-p="ph"><button type="submit" data-t="send">Enviar</button></form></div>
 
-<div class="overlay" id="contactOverlay" role="dialog" aria-modal="true" aria-labelledby="contactOverlayTitle" aria-hidden="true" inert>
-<div class="overlay-card"><div class="overlay-head"><span>GD.SYS / CONTACT</span><button class="close-btn" type="button" data-close aria-label="Close">×</button></div>
-<div class="contact-body"><p class="eyebrow" data-i18n="contactEyebrow">Next Node</p>
-<h2 id="contactOverlayTitle" data-i18n-html="contactTitle">Vamos construir <em>o próximo sistema?</em></h2>
-<p data-i18n="contactText">Estou buscando estágio em software, dados, IA, automação ou SAP.</p>
-<div class="contact-links">
-<a href="https://www.linkedin.com/in/gustavo-diaciunas/" target="_blank" rel="noopener noreferrer">LinkedIn <span data-i18n="contactLinkedin">Falar no LinkedIn</span></a>
-<a href="https://github.com/gust-diac" target="_blank" rel="noopener noreferrer">GitHub <span data-i18n="contactGithub">Ver GitHub</span></a>
-</div></div></div></div>
-
-<div class="overlay" id="aiOverlay" role="dialog" aria-modal="true" aria-labelledby="aiOverlayTitle" aria-hidden="true" inert>
-<div class="overlay-card"><div class="overlay-head"><span id="aiOverlayTitle">GUSTAVO.SYSTEM / AI</span><span data-i18n="chatOnline">Base curada ativa</span><button class="close-btn" type="button" data-close aria-label="Close">×</button></div>
-<div class="chat-body"><p class="chat-intro" data-i18n="chatIntroText">Pergunte como ele automatizou um processo, quais projetos já construiu, onde estuda, o que procura em um estágio ou como SAP entra na trajetória.</p>
-<div class="suggestions">
-<button type="button" data-question data-i18n="suggestAutomation">Como ele automatizou o RH?</button>
-<button type="button" data-question data-i18n="suggestProjects">Quais projetos ele já fez?</button>
-<button type="button" data-question data-i18n="suggestInternship">Que estágio ele procura?</button>
-<button type="button" data-question data-i18n="suggestSap">Qual é a experiência com SAP?</button>
-</div>
-<div class="messages" id="messages" aria-live="polite"></div>
-<form class="chat-form" id="chatForm"><label class="sr-only" for="chatInput" data-i18n="chatLabel">Pergunte sobre Gustavo</label>
-<input id="chatInput" name="message" type="text" maxlength="600" autocomplete="off" placeholder="Pergunte sobre experiência, projetos ou estágio" data-i18n-placeholder="chatPlaceholder">
-<button id="chatButton" type="submit" data-i18n="chatSend">Enviar</button></form>
-</div></div></div>
 <script>
-(() => {
+(()=>{
 "use strict";
-document.documentElement.classList.add("js");
-const translations = {
-        pt: {
-          skip:"Pular para o conteúdo", navTrajectory:"Trajetória", navProjects:"Projetos", navSkills:"Skills", navAi:"IA", navContact:"Contato",
-          statusOpen:"Aberto a estágio", heroEyebrow:"System in Motion", heroSignal:"conecta sistemas.",
-          heroCopy:"Estudante de <strong>Análise e Desenvolvimento de Sistemas na UMC</strong>, em Suzano. Transformo processos reais em automação, dados claros e software útil, com foco em <strong>desenvolvimento, dados, IA e SAP</strong>.",
-          heroProjects:"Ver projetos", heroAsk:"Perguntar para a IA", metaEnrollments:"matrículas por semestre em fluxo automatizado",
-          metaEnglish:"inglês certificado EF SET", metaSap:"experiência atual em atendimento EDP",
-          photoAlt:"Gustavo Diaciunas de terno, visto de cima em uma rua movimentada", photoName:"Gustavo Diaciunas", photoRole:"ADS / UMC<br>SUZANO, SP",
-          trajectoryEyebrow:"Input / Process / Output", trajectoryTitle:"Da fila de chamados <em>ao sistema.</em>",
-          trajectoryIntro:"Minha trajetória passa por suporte, pessoas, dados e atendimento em operação real. Esse caminho me ensinou a enxergar o processo antes de automatizar a tela.",
-          step1Title:"Suporte que escuta o problema", step1Text:"Experiência em suporte de TI, entendendo usuários, falhas e o custo de um processo mal desenhado.",
-          step2Title:"Automação com impacto real", step2Text:"Automatizei um fluxo de RH com mais de 400 matrículas por semestre usando Power Automate.",
-          step3Title:"Dados que chegam à decisão", step3Text:"Criei um hub de dashboards em Power BI e apresentei o trabalho à VP de Pessoas e Cultura.",
-          step4Title:"Operação, cliente e SAP", step4Text:"Hoje atuo no atendimento da EDP via NeoHype, usando SAP IS-U e aprendendo a estrutura por trás da operação.",
-          projectsEyebrow:"Project Lab", projectsTitle:"Projetos como <em>módulos.</em>",
-          projectsIntro:"Cada projeto testa uma parte do sistema: dados, lógica de negócio, interface e evolução contínua. Sem maquiagem de status.",
-          statusLive:"No GitHub", statusLive2:"No GitHub", statusDev:"Em desenvolvimento",
-          project1Text:"Análise de matrículas de RH com Python, SQL e SQLite, conectando experiência operacional, limpeza de dados e leitura para decisão.",
-          project2Title:"Sistema CRUD de Lanchonete", project2Text:"Sistema em Python puro para produtos, colaboradores e pedidos, com regras de acesso e persistência em arquivos.",
-          project3Text:"Aplicação web em Django para entender para onde o dinheiro vai, com histórico por mês e evolução planejada para importação e validação de planilhas.",
-          viewRepo:"Ver repositório", viewRepo2:"Ver repositório", project3Status:"Construindo com dados reais",
-          skillsEyebrow:"Capability Map", skillsTitle:"Ferramenta muda. <em>Estrutura fica.</em>",
-          skillsIntro:"Uso tecnologia para reduzir trabalho repetitivo, organizar dados e melhorar a experiência de quem está do outro lado do sistema.",
-          skillsNow:"O que já uso", skillPython:"dados, lógica e automação", skillBi:"dashboards e indicadores",
-          skillAutomate:"fluxos de RH e operação", skillSap:"atendimento e processo EDP", skillDjango:"web app em desenvolvimento",
-          skillGit:"versionamento e portfólio", principlesTitle:"Como eu trabalho",
-          principle1:"Entender a estrutura antes de derrubar a cerca.", principle2:"Automatizar o repetitivo para liberar tempo humano.",
-          principle3:"Mostrar dado com contexto, não só gráfico bonito.", principle4:"Aprender teoria, reconhecer padrões e construir.",
-          tagEnglish:"Inglês C1", tagInternship:"Buscando estágio",
-          aiEyebrow:"Conversational Layer", aiTitle:"Pergunte sobre <em>o Gustavo.</em>",
-          aiIntro:"Uma IA de portfólio, com conhecimento curado sobre experiência, projetos, skills e objetivos. Ela não é o Gustavo e não inventa o que não sabe.",
-          chatIntroTitle:"Converse com o sistema.", chatIntroText:"Pergunte como ele automatizou um processo, quais projetos já construiu, onde estuda, o que procura em um estágio ou como SAP entra na trajetória.",
-          suggestAutomation:"Como ele automatizou o RH?", suggestProjects:"Quais projetos ele já fez?",
-          suggestInternship:"Que estágio ele procura?", suggestSap:"Qual é a experiência com SAP?",
-          chatOnline:"Base curada ativa", chatLabel:"Pergunte sobre Gustavo", chatPlaceholder:"Pergunte sobre experiência, projetos ou estágio", chatSend:"Enviar",
-          contactEyebrow:"Next Node", contactTitle:"Vamos construir <em>o próximo sistema?</em>",
-          contactText:"Estou buscando estágio em software, dados, IA, automação ou SAP. Se sua equipe precisa de alguém curioso, analítico e com vontade real de construir, vamos conversar.",
-          contactLinkedin:"Falar no LinkedIn", contactGithub:"Ver GitHub",
-          footerText:"System in Motion. Feito com estrutura, dados e curiosidade.",
-          bootLine:"Inicializando sistema / dados / automação / IA", expandProject:"Abrir módulo", closeProject:"Fechar módulo", project1Detail:"Módulo de dados: entrada operacional, limpeza, modelagem em SQLite e leitura para decisão. A prova está no repositório e na conexão com a experiência real de RH.", project2Detail:"Módulo de lógica: entidades, regras de acesso, pedidos e persistência. Um exercício de estrutura antes de framework, para entender o sistema por dentro.", project3Detail:"Módulo em construção: Django, SQLite e dados reais. A evolução planejada inclui importação e validação de planilhas com Pandas, sem fingir que já está pronto.", chatWelcome:"Olá. Sou a IA do portfólio do Gustavo, não o próprio Gustavo. Posso conversar sobre experiência, projetos, skills, estudos e o estágio que ele procura. O que você quer saber?",
-          chatThinking:"Consultando a base curada...", chatFallbackNote:"Resposta da base local curada.",
-          chatError:"Não consegui responder agora. Tente perguntar sobre experiência, projetos, SAP, estudos ou estágio."
-        },
-        en: {
-          skip:"Skip to content", navTrajectory:"Trajectory", navProjects:"Projects", navSkills:"Skills", navAi:"AI", navContact:"Contact",
-          statusOpen:"Open to internships", heroEyebrow:"System in Motion", heroSignal:"connects systems.",
-          heroCopy:"<strong>Systems Analysis and Development student at UMC</strong>, based in Suzano, Brazil. I turn real processes into automation, clear data and useful software, focused on <strong>development, data, AI and SAP</strong>.",
-          heroProjects:"View projects", heroAsk:"Ask the AI", metaEnrollments:"enrollments per semester in an automated workflow",
-          metaEnglish:"EF SET certified English", metaSap:"current EDP customer service experience",
-          photoAlt:"Gustavo Diaciunas in a suit, seen from above on a busy street", photoName:"Gustavo Diaciunas", photoRole:"ADS / UMC<br>SUZANO, BRAZIL",
-          trajectoryEyebrow:"Input / Process / Output", trajectoryTitle:"From the ticket queue <em>to the system.</em>",
-          trajectoryIntro:"My path goes through support, people, data and real customer operations. It taught me to understand the process before automating the screen.",
-          step1Title:"Support that listens first", step1Text:"IT support experience, learning how users, failures and poorly designed processes create real operational cost.",
-          step2Title:"Automation with real impact", step2Text:"I automated an HR workflow handling more than 400 enrollments per semester with Power Automate.",
-          step3Title:"Data that reaches decisions", step3Text:"I built a Power BI dashboard hub and presented the work to the VP of People and Culture.",
-          step4Title:"Operations, customers and SAP", step4Text:"I currently work in EDP customer service through NeoHype, using SAP IS-U and learning the structure behind the operation.",
-          projectsEyebrow:"Project Lab", projectsTitle:"Projects as <em>modules.</em>",
-          projectsIntro:"Each project tests part of the system: data, business logic, interface and continuous evolution. No inflated status.",
-          statusLive:"On GitHub", statusLive2:"On GitHub", statusDev:"In development",
-          project1Text:"HR enrollment analytics with Python, SQL and SQLite, connecting operational experience, data cleaning and decision-ready reading.",
-          project2Title:"Snack Bar CRUD System", project2Text:"Pure Python system for products, employees and orders, with access rules and file persistence.",
-          project3Text:"Django web application to understand where money goes, with monthly history and planned spreadsheet import and validation.",
-          viewRepo:"View repository", viewRepo2:"View repository", project3Status:"Building with real data",
-          skillsEyebrow:"Capability Map", skillsTitle:"Tools change. <em>Structure stays.</em>",
-          skillsIntro:"I use technology to reduce repetitive work, organize data and improve the experience on the other side of the system.",
-          skillsNow:"What I already use", skillPython:"data, logic and automation", skillBi:"dashboards and indicators",
-          skillAutomate:"HR and operations workflows", skillSap:"EDP service and process", skillDjango:"web app in development",
-          skillGit:"version control and portfolio", principlesTitle:"How I work",
-          principle1:"Understand the structure before tearing down the fence.", principle2:"Automate repetitive work to free human time.",
-          principle3:"Show data with context, not only a beautiful chart.", principle4:"Learn theory, recognize patterns and build.",
-          tagEnglish:"English C1", tagInternship:"Seeking internship",
-          aiEyebrow:"Conversational Layer", aiTitle:"Ask about <em>Gustavo.</em>",
-          aiIntro:"A portfolio AI with curated knowledge about experience, projects, skills and goals. It is not Gustavo and does not invent what it does not know.",
-          chatIntroTitle:"Talk to the system.", chatIntroText:"Ask how he automated a process, which projects he has built, where he studies, what internship he wants or how SAP fits his path.",
-          suggestAutomation:"How did he automate HR?", suggestProjects:"Which projects has he built?",
-          suggestInternship:"What internship is he seeking?", suggestSap:"What is his SAP experience?",
-          chatOnline:"Curated base active", chatLabel:"Ask about Gustavo", chatPlaceholder:"Ask about experience, projects or internship", chatSend:"Send",
-          contactEyebrow:"Next Node", contactTitle:"Shall we build <em>the next system?</em>",
-          contactText:"I am seeking an internship in software, data, AI, automation or SAP. If your team needs someone curious, analytical and eager to build, let us talk.",
-          contactLinkedin:"Message on LinkedIn", contactGithub:"View GitHub",
-          footerText:"System in Motion. Built with structure, data and curiosity.",
-          bootLine:"Booting system / data / automation / AI", expandProject:"Open module", closeProject:"Close module", project1Detail:"Data module: operational input, cleaning, SQLite modeling and decision-ready reading. The proof is in the repository and its connection to real HR experience.", project2Detail:"Logic module: entities, access rules, orders and persistence. A structure-first exercise before frameworks, built to understand the system from inside.", project3Detail:"Module in progress: Django, SQLite and real data. Planned evolution includes spreadsheet import and validation with Pandas, without pretending it is already finished.", chatWelcome:"Hello. I am Gustavo's portfolio AI, not Gustavo himself. I can talk about his experience, projects, skills, studies and internship goals. What would you like to know?",
-          chatThinking:"Checking the curated base...", chatFallbackNote:"Answer from the local curated base.",
-          chatError:"I could not answer right now. Try asking about experience, projects, SAP, studies or internship goals."
-        },
-        es: {
-          skip:"Saltar al contenido", navTrajectory:"Trayectoria", navProjects:"Proyectos", navSkills:"Skills", navAi:"IA", navContact:"Contacto",
-          statusOpen:"Abierto a prácticas", heroEyebrow:"System in Motion", heroSignal:"conecta sistemas.",
-          heroCopy:"Estudiante de <strong>Análisis y Desarrollo de Sistemas en UMC</strong>, en Suzano, Brasil. Transformo procesos reales en automatización, datos claros y software útil, con foco en <strong>desarrollo, datos, IA y SAP</strong>.",
-          heroProjects:"Ver proyectos", heroAsk:"Preguntar a la IA", metaEnrollments:"inscripciones por semestre en un flujo automatizado",
-          metaEnglish:"inglés certificado EF SET", metaSap:"experiencia actual en atención EDP",
-          photoAlt:"Gustavo Diaciunas con traje, visto desde arriba en una calle concurrida", photoName:"Gustavo Diaciunas", photoRole:"ADS / UMC<br>SUZANO, BRASIL",
-          trajectoryEyebrow:"Input / Process / Output", trajectoryTitle:"De la fila de tickets <em>al sistema.</em>",
-          trajectoryIntro:"Mi trayectoria pasa por soporte, personas, datos y atención en operaciones reales. Aprendí a entender el proceso antes de automatizar la pantalla.",
-          step1Title:"Soporte que escucha primero", step1Text:"Experiencia en soporte de TI, entendiendo usuarios, fallas y el costo de un proceso mal diseñado.",
-          step2Title:"Automatización con impacto real", step2Text:"Automaticé un flujo de RR. HH. con más de 400 inscripciones por semestre usando Power Automate.",
-          step3Title:"Datos que llegan a la decisión", step3Text:"Creé un hub de dashboards en Power BI y presenté el trabajo a la VP de Personas y Cultura.",
-          step4Title:"Operación, cliente y SAP", step4Text:"Hoy trabajo en atención al cliente de EDP mediante NeoHype, usando SAP IS-U y aprendiendo la estructura detrás de la operación.",
-          projectsEyebrow:"Project Lab", projectsTitle:"Proyectos como <em>módulos.</em>",
-          projectsIntro:"Cada proyecto prueba una parte del sistema: datos, lógica de negocio, interfaz y evolución continua. Sin inflar el estado.",
-          statusLive:"En GitHub", statusLive2:"En GitHub", statusDev:"En desarrollo",
-          project1Text:"Análisis de inscripciones de RR. HH. con Python, SQL y SQLite, conectando experiencia operativa, limpieza de datos y lectura para decidir.",
-          project2Title:"Sistema CRUD de Cafetería", project2Text:"Sistema en Python puro para productos, empleados y pedidos, con reglas de acceso y persistencia en archivos.",
-          project3Text:"Aplicación web en Django para entender a dónde va el dinero, con historial mensual e importación y validación de planillas planificadas.",
-          viewRepo:"Ver repositorio", viewRepo2:"Ver repositorio", project3Status:"Construyendo con datos reales",
-          skillsEyebrow:"Capability Map", skillsTitle:"La herramienta cambia. <em>La estructura queda.</em>",
-          skillsIntro:"Uso tecnología para reducir trabajo repetitivo, organizar datos y mejorar la experiencia del otro lado del sistema.",
-          skillsNow:"Lo que ya uso", skillPython:"datos, lógica y automatización", skillBi:"dashboards e indicadores",
-          skillAutomate:"flujos de RR. HH. y operación", skillSap:"atención y proceso EDP", skillDjango:"web app en desarrollo",
-          skillGit:"control de versiones y portafolio", principlesTitle:"Cómo trabajo",
-          principle1:"Entender la estructura antes de derribar la cerca.", principle2:"Automatizar lo repetitivo para liberar tiempo humano.",
-          principle3:"Mostrar datos con contexto, no solo un gráfico bonito.", principle4:"Aprender teoría, reconocer patrones y construir.",
-          tagEnglish:"Inglés C1", tagInternship:"Buscando prácticas",
-          aiEyebrow:"Conversational Layer", aiTitle:"Pregunta sobre <em>Gustavo.</em>",
-          aiIntro:"Una IA de portafolio con conocimiento curado sobre experiencia, proyectos, skills y objetivos. No es Gustavo y no inventa lo que no sabe.",
-          chatIntroTitle:"Habla con el sistema.", chatIntroText:"Pregunta cómo automatizó un proceso, qué proyectos construyó, dónde estudia, qué práctica busca o cómo SAP entra en su trayectoria.",
-          suggestAutomation:"¿Cómo automatizó RR. HH.?", suggestProjects:"¿Qué proyectos ha construido?",
-          suggestInternship:"¿Qué práctica busca?", suggestSap:"¿Cuál es su experiencia con SAP?",
-          chatOnline:"Base curada activa", chatLabel:"Pregunta sobre Gustavo", chatPlaceholder:"Pregunta sobre experiencia, proyectos o prácticas", chatSend:"Enviar",
-          contactEyebrow:"Next Node", contactTitle:"¿Construimos <em>el próximo sistema?</em>",
-          contactText:"Busco prácticas en software, datos, IA, automatización o SAP. Si tu equipo necesita a alguien curioso, analítico y con ganas reales de construir, hablemos.",
-          contactLinkedin:"Hablar en LinkedIn", contactGithub:"Ver GitHub",
-          footerText:"System in Motion. Hecho con estructura, datos y curiosidad.",
-          bootLine:"Iniciando sistema / datos / automatización / IA", expandProject:"Abrir módulo", closeProject:"Cerrar módulo", project1Detail:"Módulo de datos: entrada operativa, limpieza, modelado en SQLite y lectura para decidir. La prueba está en el repositorio y en su conexión con experiencia real de RR. HH.", project2Detail:"Módulo de lógica: entidades, reglas de acceso, pedidos y persistencia. Un ejercicio de estructura antes de frameworks, para entender el sistema por dentro.", project3Detail:"Módulo en construcción: Django, SQLite y datos reales. La evolución planificada incluye importación y validación de planillas con Pandas, sin fingir que ya está listo.", chatWelcome:"Hola. Soy la IA del portafolio de Gustavo, no el propio Gustavo. Puedo hablar sobre su experiencia, proyectos, skills, estudios y objetivos de prácticas. ¿Qué quieres saber?",
-          chatThinking:"Consultando la base curada...", chatFallbackNote:"Respuesta de la base local curada.",
-          chatError:"No pude responder ahora. Prueba preguntar sobre experiencia, proyectos, SAP, estudios o prácticas."
-        }
-      };
-const extraTranslations={
- pt:{sound:"Som",askPill:"Pergunte qualquer coisa",scrollHint:"Role para atravessar o sistema",dragHint:"Arraste o núcleo. Toque nos módulos. Atravesse a cena."},
- en:{sound:"Sound",askPill:"Ask me anything",scrollHint:"Scroll through the system",dragHint:"Drag the core. Touch the modules. Cross the scene."},
- es:{sound:"Sonido",askPill:"Pregunta lo que quieras",scrollHint:"Desplázate por el sistema",dragHint:"Arrastra el núcleo. Toca los módulos. Cruza la escena."}
-};
-for(const k of Object.keys(translations)) Object.assign(translations[k],extraTranslations[k]);
-const knowledge = {
-        pt: [
-          {keys:["automat","power automate","rh","matricula","400"], answer:"Na EuroChem, Gustavo automatizou um fluxo de RH com mais de 400 matrículas por semestre usando Power Automate. O ponto forte dele foi enxergar o processo repetitivo, estruturar o fluxo e liberar tempo da equipe para trabalho menos operacional."},
-          {keys:["power bi","dashboard","vp","dado","bi"], answer:"Ele criou um hub de dashboards em Power BI na EuroChem e apresentou o trabalho à VP de Pessoas e Cultura. A experiência conecta Power BI, DAX, organização de indicadores e comunicação de dados para decisão."},
-          {keys:["sap","edp","neohype","atendimento"], answer:"Hoje Gustavo trabalha no atendimento da EDP via NeoHype, usando SAP IS-U. Ele conhece a operação e os menus no uso real, e está aprofundando a compreensão da estrutura por trás do sistema."},
-          {keys:["projeto","github","crud","financial","financeiro","django"], answer:"Os projetos principais são HR Enrollment Analytics, com Python, SQL e SQLite; um sistema CRUD de lanchonete em Python puro; e o Financial Manager, uma aplicação Django em desenvolvimento para acompanhar receitas, despesas e histórico mensal com dados reais."},
-          {keys:["estagio","vaga","oportunidade","contratar","junior"], answer:"Gustavo procura estágio em software, dados, IA, automação ou SAP. Ele quer trabalhar com tecnologia enquanto estuda, aprender com projetos reais e crescer em uma equipe que valorize curiosidade, estrutura e responsabilidade."},
-          {keys:["estuda","faculdade","umc","ads","curso"], answer:"Gustavo estuda Análise e Desenvolvimento de Sistemas na UMC e mora em Suzano, SP. Ele também tem inglês EF SET C1 e vem fortalecendo Python, SQL, dados, IA e automação."},
-          {keys:["ingles","english","c1"], answer:"Gustavo tem certificação EF SET de inglês nível C1, o que ajuda em documentação, cursos, reuniões e trabalho com times ou materiais internacionais."},
-          {keys:["skill","habilidade","tecnologia","stack","python","sql"], answer:"As skills mais fortes hoje são Python, SQL, Power BI, DAX, Power Automate, automação de processos e leitura de dados. Também usa SAP IS-U no trabalho atual e está construindo com Django, Git e GitHub."},
-          {keys:["quem","sobre","resumo","perfil"], answer:"Gustavo Diaciunas é estudante de ADS na UMC, em Suzano. Passou por suporte de TI e RH na EuroChem, automatizou processos, criou dashboards em Power BI e hoje atua com atendimento EDP e SAP IS-U. Procura estágio em software, dados, IA, automação ou SAP."},
-          {keys:["contato","linkedin","falar"], answer:"O melhor caminho é chamar Gustavo no LinkedIn ou ver o GitHub dele. Os links estão na seção de contato deste portfólio."}
-        ],
-        en: [
-          {keys:["automat","power automate","hr","enrollment","400"], answer:"At EuroChem, Gustavo automated an HR workflow handling more than 400 enrollments per semester with Power Automate. His strength was seeing the repetitive process, structuring the flow and freeing team time from operational work."},
-          {keys:["power bi","dashboard","vp","data","bi"], answer:"He built a Power BI dashboard hub at EuroChem and presented the work to the VP of People and Culture. The experience connects Power BI, DAX, indicator design and communicating data for decisions."},
-          {keys:["sap","edp","neohype","customer"], answer:"Gustavo currently works in EDP customer service through NeoHype, using SAP IS-U. He knows the operation through real use and is deepening his understanding of the structure behind the system."},
-          {keys:["project","github","crud","financial","django"], answer:"His main projects are HR Enrollment Analytics with Python, SQL and SQLite; a snack bar CRUD system in pure Python; and Financial Manager, a Django application in development to track income, expenses and monthly history with real data."},
-          {keys:["internship","job","opportunity","hire","junior"], answer:"Gustavo is seeking an internship in software, data, AI, automation or SAP. He wants to work in technology while studying, learn from real projects and grow with a team that values curiosity, structure and ownership."},
-          {keys:["study","college","umc","ads","course"], answer:"Gustavo studies Systems Analysis and Development at UMC and lives in Suzano, Brazil. He also has EF SET English C1 and is strengthening Python, SQL, data, AI and automation."},
-          {keys:["english","c1"], answer:"Gustavo has EF SET English C1 certification, useful for documentation, courses, meetings and international materials or teams."},
-          {keys:["skill","technology","stack","python","sql"], answer:"His strongest skills today are Python, SQL, Power BI, DAX, Power Automate, process automation and data reading. He also uses SAP IS-U in his current role and is building with Django, Git and GitHub."},
-          {keys:["who","about","summary","profile"], answer:"Gustavo Diaciunas is an ADS student at UMC in Suzano, Brazil. He worked in IT support and HR at EuroChem, automated processes, built Power BI dashboards and now works with EDP customer service and SAP IS-U. He is seeking an internship in software, data, AI, automation or SAP."},
-          {keys:["contact","linkedin","talk"], answer:"The best path is to message Gustavo on LinkedIn or view his GitHub. Both links are in the contact section of this portfolio."}
-        ],
-        es: [
-          {keys:["automat","power automate","rr","inscripcion","400"], answer:"En EuroChem, Gustavo automatizó un flujo de RR. HH. con más de 400 inscripciones por semestre usando Power Automate. Su fortaleza fue ver el proceso repetitivo, estructurar el flujo y liberar tiempo del equipo."},
-          {keys:["power bi","dashboard","vp","dato","bi"], answer:"Creó un hub de dashboards en Power BI en EuroChem y presentó el trabajo a la VP de Personas y Cultura. La experiencia conecta Power BI, DAX, indicadores y comunicación de datos para decidir."},
-          {keys:["sap","edp","neohype","atencion","cliente"], answer:"Hoy Gustavo trabaja en atención al cliente de EDP mediante NeoHype, usando SAP IS-U. Conoce la operación en uso real y está profundizando la estructura detrás del sistema."},
-          {keys:["proyecto","github","crud","financial","financiero","django"], answer:"Sus proyectos principales son HR Enrollment Analytics con Python, SQL y SQLite; un sistema CRUD de cafetería en Python puro; y Financial Manager, una aplicación Django en desarrollo para seguir ingresos, gastos e historial mensual con datos reales."},
-          {keys:["practica","empleo","oportunidad","contratar","junior"], answer:"Gustavo busca prácticas en software, datos, IA, automatización o SAP. Quiere trabajar en tecnología mientras estudia, aprender con proyectos reales y crecer en un equipo que valore curiosidad, estructura y responsabilidad."},
-          {keys:["estudia","universidad","umc","ads","curso"], answer:"Gustavo estudia Análisis y Desarrollo de Sistemas en UMC y vive en Suzano, Brasil. También tiene inglés EF SET C1 y está fortaleciendo Python, SQL, datos, IA y automatización."},
-          {keys:["ingles","c1"], answer:"Gustavo tiene certificación EF SET de inglés nivel C1, útil para documentación, cursos, reuniones y materiales o equipos internacionales."},
-          {keys:["skill","habilidad","tecnologia","stack","python","sql"], answer:"Sus skills más fuertes hoy son Python, SQL, Power BI, DAX, Power Automate, automatización de procesos y lectura de datos. También usa SAP IS-U en su trabajo actual y construye con Django, Git y GitHub."},
-          {keys:["quien","sobre","resumen","perfil"], answer:"Gustavo Diaciunas es estudiante de ADS en UMC, en Suzano, Brasil. Pasó por soporte de TI y RR. HH. en EuroChem, automatizó procesos, creó dashboards en Power BI y hoy trabaja con atención EDP y SAP IS-U. Busca prácticas en software, datos, IA, automatización o SAP."},
-          {keys:["contacto","linkedin","hablar"], answer:"El mejor camino es escribir a Gustavo en LinkedIn o ver su GitHub. Ambos enlaces están en la sección de contacto."}
-        ]
-      };
-const fallback = {
-        pt:"Não tenho essa informação na base curada, então não vou inventar. Posso falar sobre experiência na EuroChem, Power BI, SAP IS-U, projetos, estudos, skills e o estágio que Gustavo procura.",
-        en:"I do not have that information in the curated base, so I will not invent it. I can talk about EuroChem experience, Power BI, SAP IS-U, projects, studies, skills and Gustavo's internship goals.",
-        es:"No tengo esa información en la base curada, así que no la voy a inventar. Puedo hablar sobre EuroChem, Power BI, SAP IS-U, proyectos, estudios, skills y las prácticas que busca Gustavo."
-      };
-const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
-const fine=matchMedia("(pointer:fine)").matches;
-let lang=localStorage.getItem("gustavo-lang")||(navigator.language||"pt").slice(0,2);
-if(!translations[lang]) lang="pt";
-const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-const messages=$("#messages"),form=$("#chatForm"),input=$("#chatInput"),chatButton=$("#chatButton"),history=[];
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches,FINE=matchMedia("(hover:hover) and (pointer:fine)").matches;
+/* CONFIG: point to the existing chat function if there is one. Falls back to the local curated base. */
+const AI_ENDPOINT="/.netlify/functions/chat";
+const CH=["#22d3ee","#a78bfa","#f59e0b","#34d399","#a3e635"],ROOT=[110,123.5,130.8,146.8,164.8];
 
-/* Original synthesized sound architecture. Off until explicit user gesture. */
-const Sound=(()=>{
- let ctx=null,master=null,ambient=null,ambientGain=null,filter=null,enabled=false,chapter=0,lastTick=0,lastScrollTick=0;
- const roots=[55,49,58.27,65.41,43.65,73.42];
- const scales=[[0,3,7,10],[0,4,7,11],[0,3,7,10],[0,4,7,9],[0,3,7,10],[0,4,7,12]];
- function ensure(){
-  if(ctx) return true;
-  const AC=window.AudioContext||window.webkitAudioContext; if(!AC) return false;
-  ctx=new AC(); master=ctx.createGain(); master.gain.value=0;
-  const comp=ctx.createDynamicsCompressor(); master.connect(comp); comp.connect(ctx.destination);
-  filter=ctx.createBiquadFilter(); filter.type="lowpass"; filter.frequency.value=900; filter.Q.value=.7; filter.connect(master);
-  return true;
- }
- function startAmbient(){
-  if(!ctx||ambient) return;
-  ambientGain=ctx.createGain(); ambientGain.gain.value=0; ambientGain.connect(filter);
-  const o1=ctx.createOscillator(),o2=ctx.createOscillator(),o3=ctx.createOscillator(),g2=ctx.createGain(),g3=ctx.createGain(),lfo=ctx.createOscillator(),lfoG=ctx.createGain();
-  o1.type="sine";o2.type="triangle";o3.type="sine";g2.gain.value=.34;g3.gain.value=.12;
-  o1.connect(ambientGain);o2.connect(g2);g2.connect(ambientGain);o3.connect(g3);g3.connect(ambientGain);
-  lfo.frequency.value=.07;lfoG.gain.value=180;lfo.connect(lfoG);lfoG.connect(filter.frequency);
-  ambient={o1,o2,o3,lfo}; [o1,o2,o3,lfo].forEach(o=>o.start()); tune(true);
-  ambientGain.gain.linearRampToValueAtTime(.035,ctx.currentTime+1.4);
- }
- function tune(immediate){
-  if(!ctx||!ambient) return; const t=ctx.currentTime,root=roots[chapter]||55;
-  const set=(osc,f)=>{osc.frequency.cancelScheduledValues(t);osc.frequency.setTargetAtTime(f,t,immediate?.03:1.1)};
-  set(ambient.o1,root);set(ambient.o2,root*1.5);set(ambient.o3,root*2.02);
-  filter.frequency.setTargetAtTime(620+chapter*150,t,1.2);
- }
- function tone(freq,dur=.12,type="sine",vol=.05,slide=0,delay=0){
-  if(!enabled||!ctx) return; const t=ctx.currentTime+delay,o=ctx.createOscillator(),g=ctx.createGain();
-  o.type=type;o.frequency.setValueAtTime(freq,t); if(slide) o.frequency.exponentialRampToValueAtTime(Math.max(30,freq+slide),t+dur);
-  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
-  o.connect(g);g.connect(master);o.start(t);o.stop(t+dur+.03);
- }
- function noise(dur=.35,vol=.035,from=300,to=2400,delay=0){
-  if(!enabled||!ctx) return; const t=ctx.currentTime+delay,len=Math.max(1,ctx.sampleRate*dur),buf=ctx.createBuffer(1,len,ctx.sampleRate),d=buf.getChannelData(0);
-  for(let i=0;i<len;i++) d[i]=(Math.random()*2-1)*(1-i/len);
-  const src=ctx.createBufferSource(),f=ctx.createBiquadFilter(),g=ctx.createGain();src.buffer=buf;f.type="bandpass";f.Q.value=1.1;
-  f.frequency.setValueAtTime(from,t);f.frequency.exponentialRampToValueAtTime(to,t+dur);
-  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.04);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
-  src.connect(f);f.connect(g);g.connect(master);src.start(t);
- }
- const note=i=>{const root=(roots[chapter]||55)*4,s=scales[chapter]||scales[0];return root*Math.pow(2,s[i%s.length]/12)};
- return {
-  async toggle(){
-   if(!enabled){
-    if(!ensure()) return false; await ctx.resume(); enabled=true; localStorage.setItem("gustavo-sound","on");
-    master.gain.cancelScheduledValues(ctx.currentTime);master.gain.linearRampToValueAtTime(.9,ctx.currentTime+.35);
-    startAmbient(); tone(note(0),.28,"sine",.045,120);tone(note(2),.34,"sine",.035,80,.07); return true;
-   }
-   enabled=false;localStorage.setItem("gustavo-sound","off");
-   if(ctx&&master){master.gain.cancelScheduledValues(ctx.currentTime);master.gain.linearRampToValueAtTime(0,ctx.currentTime+.25);setTimeout(()=>{if(!enabled&&ctx)ctx.suspend()},320)}
-   return false;
-  },
-  get enabled(){return enabled},
-  setChapter(c){if(c===chapter)return;chapter=c;if(enabled){tune(false);noise(.75,.028,240+c*90,1800+c*260);tone(note(1),.5,"sine",.026,60,.08)}},
-  hover(){const n=performance.now();if(n-lastTick<70)return;lastTick=n;tone(note(3)*2,.055,"triangle",.012,30)},
-  click(){tone(note(0),.11,"triangle",.045,90);tone(note(2),.16,"sine",.032,50,.045)},
-  snap(){tone(note(2)*1.5,.09,"square",.014,-80);noise(.12,.012,1800,700)},
-  whoosh(){noise(.55,.045,260,2800);tone(note(0),.42,"sine",.028,180)},
-  scroll(){const n=performance.now();if(n-lastScrollTick<180)return;lastScrollTick=n;tone(note(3)*2,.035,"sine",.006,12)},
-  type(){tone(720+Math.random()*520,.035,"sine",.008,40)},
-  chime(){[0,1,2,3].forEach((i,j)=>tone(note(i),.42,"sine",.032,30,j*.075))},
-  drag(v){tone(160+Math.min(520,Math.abs(v)*3),.08,"sine",.016,v*1.4)},
-  visibility(hidden){if(!ctx||!enabled)return;if(hidden)ctx.suspend();else ctx.resume()}
- };
-})();
-const soundToggle=$("#soundToggle");
-soundToggle.addEventListener("click",async()=>{
- const on=await Sound.toggle(); soundToggle.setAttribute("aria-pressed",String(on));
- if(on) burst(innerWidth/2,70,26);
-});
-document.addEventListener("visibilitychange",()=>Sound.visibility(document.hidden));
+/* ---------- i18n ---------- */
+const T={pt:{skip:"Pular para o conteúdo",n1:"Trajetória",n2:"Projetos",n3:"IA",n4:"Contato",open:"Aberto a estágio",
+h1:"Gustavo<br>Diaciunas<br><em>conecta sistemas.</em>",lead:"Estudante de <b>Análise e Desenvolvimento de Sistemas na UMC</b>, em Suzano. Transformo processos reais em automação, dados claros e software útil, com foco em <b>desenvolvimento, dados, IA e SAP</b>.",
+c1:"Ver projetos",c2:"Perguntar para a IA",p1:"matrículas por semestre em fluxo automatizado",p2:"inglês certificado EF SET",p4:"experiência atual em atendimento EDP",
+j_h:"Da fila de chamados <em>ao sistema.</em>",j_p:"Minha trajetória passa por suporte, pessoas, dados e atendimento em operação real. Esse caminho me ensinou a enxergar o processo antes de automatizar a tela.",
+j1t:"Suporte que escuta o problema",j1p:"Experiência em suporte de TI, entendendo usuários, falhas e o custo de um processo mal desenhado.",j2t:"Automação com impacto real",j2p:"Automatizei um fluxo de RH com mais de 400 matrículas por semestre usando Power Automate.",j3t:"Dados que chegam à decisão",j3p:"Criei um hub de dashboards em Power BI e apresentei o trabalho à VP de Pessoas e Cultura.",j4t:"Operação, cliente e SAP",j4p:"Hoje atuo no atendimento da EDP via NeoHype, usando SAP IS-U e aprendendo a estrutura por trás da operação.",
+pr_h:"Projetos como <em>módulos.</em>",pr_p:"Cada projeto testa uma parte do sistema: dados, lógica de negócio, interface e evolução contínua. Sem maquiagem de status.",gh1:"No GitHub · Python / SQL",gh2:"No GitHub · Python / CRUD",dev:"Em desenvolvimento · Django / Data",
+pa:"Análise de matrículas de RH com Python, SQL e SQLite, conectando experiência operacional, limpeza de dados e leitura para decisão.",pbt:"Sistema CRUD de Lanchonete",pb:"Sistema em Python puro para produtos, colaboradores e pedidos, com regras de acesso e persistência em arquivos.",pc:"Aplicação web em Django para entender para onde o dinheiro vai, com histórico por mês e evolução planejada para importação e validação de planilhas.",pcs:"Construindo com dados reais",repo:"Ver repositório ↗",
+s_h:"Ferramenta muda. <em>Estrutura fica.</em>",s_p:"Uso tecnologia para reduzir trabalho repetitivo, organizar dados e melhorar a experiência de quem está do outro lado do sistema.",k1:"dados, lógica e automação",k2:"dashboards e indicadores",k3:"fluxos de RH e operação",k4:"atendimento e processo EDP",k5:"web app em desenvolvimento",k6:"versionamento e portfólio",
+q1:"Entender a estrutura antes de derrubar a cerca.",q2:"Automatizar o repetitivo para liberar tempo humano.",q3:"Mostrar dado com contexto, não só gráfico bonito.",q4:"Aprender teoria, reconhecer padrões e construir.",
+a_h:"Pergunte sobre <em>o Gustavo.</em>",a_p:"Uma IA de portfólio, com conhecimento curado sobre experiência, projetos, skills e objetivos. Ela não é o Gustavo e não inventa o que não sabe.",a_b:"Pergunte qualquer coisa",
+x_h:"Vamos construir <em>o próximo sistema?</em>",x_p:"Estou buscando estágio em software, dados, IA, automação ou SAP. Se sua equipe precisa de alguém curioso, analítico e com vontade real de construir, vamos conversar.",x1:"Falar no LinkedIn",x2:"Ver GitHub",
+fab:"Perguntar à IA",base:"Base curada ativa",send:"Enviar",ph:"Pergunte sobre Gustavo",on:"SOM ON",off:"SOM OFF",
+hi:"Pergunte como ele automatizou um processo, quais projetos já construiu, onde estuda, o que procura em um estágio ou como SAP entra na trajetória.",
+sg:["Como ele automatizou o RH?","Quais projetos ele já fez?","Que estágio ele procura?","Qual é a experiência com SAP?"],
+fb:"Não tenho essa informação na base curada. Você pode falar com o Gustavo pelo LinkedIn.",err:"A IA completa está indisponível agora. Respondendo pela base curada:",
+kb:[["rh|matr|automat|power automate","Ele automatizou um fluxo de RH com mais de 400 matrículas por semestre usando Power Automate, na EuroChem."],["projet|github|repos","HR Enrollment Analytics (Python, SQL, SQLite), Sistema CRUD de Lanchonete (Python) e Financial Manager (Django, em desenvolvimento)."],["est[aá]gio|procura|vaga|objetiv","Ele busca estágio em software, dados, IA, automação ou SAP."],["sap|edp|neohype","Hoje atua no atendimento da EDP via NeoHype, usando SAP IS-U."],["estuda|umc|faculdade|ads","Estuda Análise e Desenvolvimento de Sistemas na UMC, em Suzano."],["ingl[eê]s|c1|ef set","Tem inglês C1 certificado pelo EF SET."],["power bi|dax|dashboard","Criou um hub de dashboards em Power BI e apresentou à VP de Pessoas e Cultura."],["stack|skill|tecnolog|python|sql","Python, SQL, Power BI, DAX, Power Automate, SAP IS-U, Django e Git/GitHub."]]},
+en:{skip:"Skip to content",n1:"Journey",n2:"Projects",n3:"AI",n4:"Contact",open:"Open to internships",
+h1:"Gustavo<br>Diaciunas<br><em>connects systems.</em>",lead:"Student of <b>Systems Analysis and Development at UMC</b>, in Suzano, Brazil. I turn real processes into automation, clear data and useful software, focused on <b>development, data, AI and SAP</b>.",
+c1:"See projects",c2:"Ask the AI",p1:"enrollments per semester in an automated flow",p2:"EF SET certified English",p4:"current experience in EDP customer service",
+j_h:"From the ticket queue <em>to the system.</em>",j_p:"My path runs through support, people, data and customer service in real operations. It taught me to see the process before automating the screen.",
+j1t:"Support that hears the problem",j1p:"IT support experience, understanding users, failures and the cost of a badly designed process.",j2t:"Automation with real impact",j2p:"I automated an HR flow handling over 400 enrollments per semester with Power Automate.",j3t:"Data that reaches decisions",j3p:"I built a Power BI dashboard hub and presented it to the VP of People and Culture.",j4t:"Operations, customers and SAP",j4p:"Today I work in EDP customer service through NeoHype, using SAP IS-U and learning the structure behind the operation.",
+pr_h:"Projects as <em>modules.</em>",pr_p:"Each project tests a part of the system: data, business logic, interface and continuous evolution. No status makeup.",gh1:"On GitHub · Python / SQL",gh2:"On GitHub · Python / CRUD",dev:"In development · Django / Data",
+pa:"HR enrollment analysis with Python, SQL and SQLite, linking operational experience, data cleaning and decision-ready reading.",pbt:"Snack Bar CRUD System",pb:"Plain Python system for products, employees and orders, with access rules and file persistence.",pc:"Django web app to understand where money goes, with monthly history and planned spreadsheet import and validation.",pcs:"Building with real data",repo:"View repository ↗",
+s_h:"Tools change. <em>Structure stays.</em>",s_p:"I use technology to reduce repetitive work, organize data and improve the experience of whoever is on the other side of the system.",k1:"data, logic and automation",k2:"dashboards and indicators",k3:"HR and operations flows",k4:"EDP service and process",k5:"web app in development",k6:"versioning and portfolio",
+q1:"Understand the structure before tearing down the fence.",q2:"Automate the repetitive to free human time.",q3:"Show data with context, not just a pretty chart.",q4:"Learn theory, recognize patterns and build.",
+a_h:"Ask about <em>Gustavo.</em>",a_p:"A portfolio AI with curated knowledge about experience, projects, skills and goals. It is not Gustavo and does not invent what it does not know.",a_b:"Ask anything",
+x_h:"Shall we build <em>the next system?</em>",x_p:"I am looking for an internship in software, data, AI, automation or SAP. If your team needs someone curious, analytical and eager to build, let us talk.",x1:"Talk on LinkedIn",x2:"View GitHub",
+fab:"Ask the AI",base:"Curated base active",send:"Send",ph:"Ask about Gustavo",on:"SOUND ON",off:"SOUND OFF",
+hi:"Ask how he automated a process, which projects he built, where he studies, what he wants in an internship or how SAP fits in.",
+sg:["How did he automate HR?","Which projects has he built?","What internship is he seeking?","What is his SAP experience?"],
+fb:"I do not have that in the curated base. You can reach Gustavo on LinkedIn.",err:"The full AI is unavailable right now. Answering from the curated base:",
+kb:[["hr|enroll|automat|power automate","He automated an HR flow handling over 400 enrollments per semester with Power Automate, at EuroChem."],["project|github|repo","HR Enrollment Analytics (Python, SQL, SQLite), Snack Bar CRUD System (Python) and Financial Manager (Django, in development)."],["intern|seek|looking|goal","He is looking for an internship in software, data, AI, automation or SAP."],["sap|edp|neohype","He currently works in EDP customer service through NeoHype, using SAP IS-U."],["study|umc|universit|school","He studies Systems Analysis and Development at UMC, in Suzano."],["english|c1|ef set","He holds EF SET certified C1 English."],["power bi|dax|dashboard","He built a Power BI dashboard hub and presented it to the VP of People and Culture."],["stack|skill|tech|python|sql","Python, SQL, Power BI, DAX, Power Automate, SAP IS-U, Django and Git/GitHub."]]},
+es:{skip:"Saltar al contenido",n1:"Trayectoria",n2:"Proyectos",n3:"IA",n4:"Contacto",open:"Abierto a prácticas",
+h1:"Gustavo<br>Diaciunas<br><em>conecta sistemas.</em>",lead:"Estudiante de <b>Análisis y Desarrollo de Sistemas en la UMC</b>, en Suzano, Brasil. Convierto procesos reales en automatización, datos claros y software útil, con foco en <b>desarrollo, datos, IA y SAP</b>.",
+c1:"Ver proyectos",c2:"Preguntar a la IA",p1:"matrículas por semestre en flujo automatizado",p2:"inglés certificado EF SET",p4:"experiencia actual en atención EDP",
+j_h:"De la fila de tickets <em>al sistema.</em>",j_p:"Mi camino pasa por soporte, personas, datos y atención en operación real. Me enseñó a ver el proceso antes de automatizar la pantalla.",
+j1t:"Soporte que escucha el problema",j1p:"Experiencia en soporte de TI, entendiendo usuarios, fallas y el costo de un proceso mal diseñado.",j2t:"Automatización con impacto real",j2p:"Automaticé un flujo de RR. HH. con más de 400 matrículas por semestre usando Power Automate.",j3t:"Datos que llegan a la decisión",j3p:"Creé un hub de dashboards en Power BI y presenté el trabajo a la VP de Personas y Cultura.",j4t:"Operación, cliente y SAP",j4p:"Hoy trabajo en la atención de EDP vía NeoHype, usando SAP IS-U y aprendiendo la estructura detrás de la operación.",
+pr_h:"Proyectos como <em>módulos.</em>",pr_p:"Cada proyecto prueba una parte del sistema: datos, lógica de negocio, interfaz y evolución continua. Sin maquillaje de estado.",gh1:"En GitHub · Python / SQL",gh2:"En GitHub · Python / CRUD",dev:"En desarrollo · Django / Data",
+pa:"Análisis de matrículas de RR. HH. con Python, SQL y SQLite, conectando experiencia operativa, limpieza de datos y lectura para decidir.",pbt:"Sistema CRUD de Lonchería",pb:"Sistema en Python puro para productos, colaboradores y pedidos, con reglas de acceso y persistencia en archivos.",pc:"Aplicación web en Django para entender a dónde va el dinero, con historial mensual y evolución planeada para importar y validar hojas de cálculo.",pcs:"Construyendo con datos reales",repo:"Ver repositorio ↗",
+s_h:"La herramienta cambia. <em>La estructura queda.</em>",s_p:"Uso tecnología para reducir trabajo repetitivo, organizar datos y mejorar la experiencia de quien está al otro lado del sistema.",k1:"datos, lógica y automatización",k2:"dashboards e indicadores",k3:"flujos de RR. HH. y operación",k4:"atención y proceso EDP",k5:"web app en desarrollo",k6:"versionado y portafolio",
+q1:"Entender la estructura antes de derribar la cerca.",q2:"Automatizar lo repetitivo para liberar tiempo humano.",q3:"Mostrar datos con contexto, no solo un gráfico bonito.",q4:"Aprender teoría, reconocer patrones y construir.",
+a_h:"Pregunta sobre <em>Gustavo.</em>",a_p:"Una IA de portafolio, con conocimiento curado sobre experiencia, proyectos, skills y objetivos. No es Gustavo y no inventa lo que no sabe.",a_b:"Pregunta lo que quieras",
+x_h:"¿Construimos <em>el próximo sistema?</em>",x_p:"Busco prácticas en software, datos, IA, automatización o SAP. Si tu equipo necesita a alguien curioso, analítico y con ganas reales de construir, hablemos.",x1:"Hablar en LinkedIn",x2:"Ver GitHub",
+fab:"Preguntar a la IA",base:"Base curada activa",send:"Enviar",ph:"Pregunta sobre Gustavo",on:"SONIDO ON",off:"SONIDO OFF",
+hi:"Pregunta cómo automatizó un proceso, qué proyectos construyó, dónde estudia, qué busca en unas prácticas o cómo entra SAP en su trayectoria.",
+sg:["¿Cómo automatizó RR. HH.?","¿Qué proyectos hizo?","¿Qué prácticas busca?","¿Qué experiencia tiene con SAP?"],
+fb:"No tengo esa información en la base curada. Puedes hablar con Gustavo por LinkedIn.",err:"La IA completa no está disponible ahora. Respondiendo desde la base curada:",
+kb:[["rr|matr|automat|power automate","Automatizó un flujo de RR. HH. con más de 400 matrículas por semestre usando Power Automate, en EuroChem."],["proyect|github|repos","HR Enrollment Analytics (Python, SQL, SQLite), Sistema CRUD de Lonchería (Python) y Financial Manager (Django, en desarrollo)."],["pr[aá]ctica|busca|objetiv","Busca prácticas en software, datos, IA, automatización o SAP."],["sap|edp|neohype","Hoy trabaja en la atención de EDP vía NeoHype, usando SAP IS-U."],["estudia|umc|universidad","Estudia Análisis y Desarrollo de Sistemas en la UMC, en Suzano."],["ingl[eé]s|c1|ef set","Tiene inglés C1 certificado por EF SET."],["power bi|dax|dashboard","Creó un hub de dashboards en Power BI y lo presentó a la VP de Personas y Cultura."],["stack|skill|tecnolog|python|sql","Python, SQL, Power BI, DAX, Power Automate, SAP IS-U, Django y Git/GitHub."]]}};
+let lang=localStorage.getItem("gd-lang");if(!T[lang])lang=(navigator.language||"pt").slice(0,2);if(!T[lang])lang="pt";
+function setLang(l){lang=l;try{localStorage.setItem("gd-lang",l)}catch(e){}
+ document.documentElement.lang=l==="pt"?"pt-BR":l;const d=T[l];
+ $$("[data-t]").forEach(e=>e.textContent=d[e.dataset.t]);$$("[data-th]").forEach(e=>e.innerHTML=d[e.dataset.th]);
+ $$("[data-p]").forEach(e=>e.placeholder=d[e.dataset.p]);$$(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===l));
+ sndLabel();$("#mq").textContent=("PYTHON ✦ SQL ✦ POWER BI ✦ DAX ✦ POWER AUTOMATE ✦ SAP IS-U ✦ DJANGO ✦ ").repeat(4);
+ const s=$("#sug");s.replaceChildren(...d.sg.map(t=>{const b=document.createElement("button");b.type="button";b.textContent=t;b.onclick=()=>ask(t);return b}));
+ if(!$("#log").dataset.started)resetLog()}
+function resetLog(){$("#log").replaceChildren();msg(T[lang].hi,"b",true)}
 
-function applyLanguage(next){
- lang=translations[next]?next:"pt"; localStorage.setItem("gustavo-lang",lang);
- document.documentElement.lang=lang==="pt"?"pt-BR":lang;
- document.title=lang==="en"?"Gustavo Diaciunas | Software, Data, AI and Automation":lang==="es"?"Gustavo Diaciunas | Software, Datos, IA y Automatización":"Gustavo Diaciunas | Software, Dados, IA e Automação";
- $$("[data-i18n]").forEach(el=>{const v=translations[lang][el.dataset.i18n];if(v)el.textContent=v});
- $$("[data-i18n-html]").forEach(el=>{const v=translations[lang][el.dataset.i18nHtml];if(v)el.innerHTML=v});
- $$("[data-i18n-alt]").forEach(el=>{const v=translations[lang][el.dataset.i18nAlt];if(v)el.alt=v});
- $$("[data-i18n-placeholder]").forEach(el=>{const v=translations[lang][el.dataset.i18nPlaceholder];if(v)el.placeholder=v});
- $$("[data-lang]").forEach(el=>el.setAttribute("aria-pressed",String(el.dataset.lang===lang)));
- $$("[data-expand]").forEach(btn=>{btn.textContent=translations[lang][btn.closest(".project")?.classList.contains("open")?"closeProject":"expandProject"]});
- if(!history.length){messages.innerHTML="";addMessage(translations[lang].chatWelcome,"bot")}
-}
-function addMessage(text,type,note){
- const div=document.createElement("div");div.className="msg "+type;div.textContent=text;
- if(note){const s=document.createElement("small");s.textContent=note;div.appendChild(s)}
- messages.appendChild(div);messages.scrollTop=messages.scrollHeight;return div;
-}
-const normalize=t=>t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
-function localAnswer(q){
- const n=normalize(q);let best=null,scoreBest=0;
- for(const item of knowledge[lang]){let s=0;for(const k of item.keys)if(n.includes(normalize(k)))s+=k.length>4?2:1;if(s>scoreBest){best=item;scoreBest=s}}
- return scoreBest?best.answer:fallback[lang];
-}
-async function ask(question){
- const clean=question.trim().slice(0,600);if(!clean)return;
- addMessage(clean,"user");history.push({role:"user",content:clean});input.value="";chatButton.disabled=true;
- const thinking=addMessage(translations[lang].chatThinking,"bot");let answer="",note="";
- try{
-  const r=await fetch("/.netlify/functions/chat",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({message:clean,locale:lang,history:history.slice(-6)})});
-  const data=await r.json().catch(()=>({}));if(!r.ok||!data.answer)throw new Error("fallback");answer=String(data.answer).slice(0,3000);
- }catch(e){answer=localAnswer(clean);note=translations[lang].chatFallbackNote}
- thinking.remove();const rendered=addMessage("","bot");
- if(reduced){rendered.textContent=answer}else{
-  const step=Math.max(2,Math.ceil(answer.length/76));let shown=0,blips=0;
-  await new Promise(resolve=>{const timer=setInterval(()=>{shown=Math.min(answer.length,shown+step);rendered.textContent=answer.slice(0,shown);messages.scrollTop=messages.scrollHeight;
-   if(Sound.enabled&&blips++%3===0)Sound.type();
-   if(shown>=answer.length){clearInterval(timer);resolve()}},16)});
- }
- if(note){const s=document.createElement("small");s.textContent=note;rendered.appendChild(s)}
- history.push({role:"assistant",content:answer});chatButton.disabled=false;Sound.chime();input.focus();
-}
-$$("[data-lang]").forEach(el=>el.addEventListener("click",()=>{applyLanguage(el.dataset.lang);Sound.click()}));
-$$("[data-question]").forEach(el=>el.addEventListener("click",()=>{Sound.click();ask(el.textContent)}));
-form.addEventListener("submit",e=>{e.preventDefault();Sound.click();ask(input.value)});
-$("#year").textContent=new Date().getFullYear();applyLanguage(lang);
+/* ---------- Sound (original WebAudio synthesis, off by default) ---------- */
+const S={ctx:null,on:false,m:null,pad:[],lp:null,last:0,
+ init(){if(this.ctx)return;const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;const c=this.ctx=new AC();
+  this.m=c.createGain();this.m.gain.value=0;this.m.connect(c.destination);
+  this.lp=c.createBiquadFilter();this.lp.type="lowpass";this.lp.frequency.value=700;this.lp.connect(this.m);
+  [1,1.5,2,3.01].forEach((r,i)=>{const o=c.createOscillator(),g=c.createGain();o.type=i%2?"triangle":"sine";o.frequency.value=ROOT[0]*r;o.detune.value=(i-1.5)*6;g.gain.value=.05/(i+1);o.connect(g);g.connect(this.lp);o.start();this.pad.push([o,r])});
+  const l=c.createOscillator(),lg=c.createGain();l.frequency.value=.07;lg.gain.value=250;l.connect(lg);lg.connect(this.lp.frequency);l.start()},
+ set(v){this.on=v;if(!this.ctx)this.init();if(!this.ctx)return;this.ctx.resume();this.m.gain.setTargetAtTime(v?.5:0,this.ctx.currentTime,.2);if(v)this.chime()},
+ t(f,d,ty="sine",v=.08,at=0,to=0){if(!this.on||!this.ctx)return;const c=this.ctx,n=c.currentTime+at,o=c.createOscillator(),g=c.createGain();o.type=ty;o.frequency.setValueAtTime(f,n);if(to)o.frequency.exponentialRampToValueAtTime(to,n+d);
+  g.gain.setValueAtTime(0,n);g.gain.linearRampToValueAtTime(v,n+.008);g.gain.exponentialRampToValueAtTime(.0001,n+d);o.connect(g);g.connect(this.m);o.start(n);o.stop(n+d+.05)},
+ noise(d,f0,f1,v=.05){if(!this.on||!this.ctx)return;const c=this.ctx,n=c.currentTime,b=c.createBuffer(1,c.sampleRate*d,c.sampleRate),a=b.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=Math.random()*2-1;
+  const s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();s.buffer=b;f.type="bandpass";f.Q.value=3;f.frequency.setValueAtTime(f0,n);f.frequency.exponentialRampToValueAtTime(f1,n+d);
+  g.gain.setValueAtTime(0,n);g.gain.linearRampToValueAtTime(v,n+d*.3);g.gain.linearRampToValueAtTime(0,n+d);s.connect(f);f.connect(g);g.connect(this.m);s.start()},
+ tick(){this.t(1800,.04,"square",.012)},click(){this.t(520,.09,"triangle",.09);this.t(780,.12,"sine",.07,.05)},snap(){this.t(300,.1,"sine",.07,0,620)},
+ whoosh(){this.noise(.5,300,3200,.07)},sweep(i){this.noise(.9,500,2400,.04);if(this.ctx)this.pad.forEach(([o,r])=>o.frequency.setTargetAtTime(ROOT[i]*r,this.ctx.currentTime,.8))},
+ scroll(){this.t(900+Math.random()*200,.03,"sine",.01)},blip(){this.t(1200+Math.random()*500,.03,"square",.012)},chime(){[660,880,1320].forEach((f,i)=>this.t(f,.5,"sine",.06,i*.09))}};
+const sb=$("#snd");function sndLabel(){$("#sndT").textContent=T[lang][S.on?"on":"off"];sb.setAttribute("aria-pressed",S.on)}
+sb.onclick=()=>{S.set(!S.on);try{localStorage.setItem("gd-snd",S.on?"1":"0")}catch(e){}sndLabel();if(S.on)S.click()};
+document.addEventListener("visibilitychange",()=>{if(!S.ctx)return;document.hidden?S.ctx.suspend():S.on&&S.ctx.resume()});
+try{if(localStorage.getItem("gd-snd")==="1")addEventListener("pointerdown",()=>{if(!S.on&&!window.__s){window.__s=1;S.set(true);sndLabel()}},{once:true})}catch(e){}
 
-/* Loader counter, short and skippable */
-const loader=$("#loader");
-if(reduced){loader.remove()}else{
- let n=0;const count=$("#loaderCount"),bar=$("#loaderBar"),start=performance.now();
- const finish=()=>{loader.classList.add("done");setTimeout(()=>loader.remove(),850)};
- const step=t=>{const p=Math.min(1,(t-start)/900);n=Math.round(p*100);count.textContent=n;bar.style.width=n+"%";if(p<1)requestAnimationFrame(step);else finish()};
- requestAnimationFrame(step);loader.addEventListener("click",finish);addEventListener("keydown",finish,{once:true});
-}
+/* ---------- Interactions ---------- */
+$$(".lang button").forEach(b=>b.onclick=()=>{setLang(b.dataset.l);S.click()});
+$$("[data-s]").forEach(e=>{if(FINE)e.addEventListener("pointerenter",()=>S.tick());e.addEventListener("click",()=>{S.click();if(e.matches(".rl"))S.whoosh()})});
+$$(".mag").forEach(e=>{
+ if(FINE&&!RM){e.addEventListener("pointerenter",()=>S.snap());e.addEventListener("pointermove",ev=>{const r=e.getBoundingClientRect();e.style.transform=`translate(${(ev.clientX-r.left-r.width/2)*.18}px,${(ev.clientY-r.top-r.height/2)*.28}px)`});e.addEventListener("pointerleave",()=>e.style.transform="")}
+ e.addEventListener("pointerdown",ev=>{if(RM)return;const r=e.getBoundingClientRect(),s=document.createElement("span");s.className="rip";s.style.left=ev.clientX-r.left+"px";s.style.top=ev.clientY-r.top+"px";e.append(s);setTimeout(()=>s.remove(),650)})});
+const glow=$("#glow");let gt;
+addEventListener("pointermove",e=>{document.documentElement.style.setProperty("--mx",e.clientX+"px");document.documentElement.style.setProperty("--my",e.clientY+"px");glow.classList.add("on");clearTimeout(gt);if(e.pointerType!=="mouse")gt=setTimeout(()=>glow.classList.remove("on"),700);
+ if(FINE&&!RM){const c=$("#core").style;c.setProperty("--ry",((e.clientX/innerWidth-.5)*24)+"deg");c.setProperty("--rx",(-(e.clientY/innerHeight-.5)*24)+"deg")}},{passive:true});
+$$(".tilt").forEach(c=>{if(!FINE||RM)return;c.addEventListener("pointermove",e=>{const r=c.getBoundingClientRect();c.style.setProperty("--ty",((e.clientX-r.left)/r.width-.5)*10+"deg");c.style.setProperty("--tx2",-((e.clientY-r.top)/r.height-.5)*10+"deg")});c.addEventListener("pointerleave",()=>{c.style.setProperty("--ty","0deg");c.style.setProperty("--tx2","0deg")})});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.15});$$(".rv").forEach(e=>io.observe(e));
+let cur=-1;const co=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const i=+e.target.dataset.ch;if(i!==cur){cur=i;document.documentElement.style.setProperty("--a",CH[i]);S.sweep(i)}}}),{rootMargin:"-45% 0px -50% 0px"});$$("[data-ch]").forEach(e=>co.observe(e));
+let ly=0,tk=0;addEventListener("scroll",()=>{const h=document.documentElement.scrollHeight-innerHeight;$("#prog").style.transform=`scaleX(${h>0?scrollY/h:0})`;
+ $("#fab").classList.toggle("show",scrollY>innerHeight*.7&&!$("#sheet").classList.contains("open"));
+ if(!RM&&Math.abs(scrollY-ly)>140){ly=scrollY;S.scroll()}},{passive:true});
+$$("#core,.term,.card").forEach(()=>{});
 
-/* Overlays with focus return and Escape */
-let lastFocus=null;
-function openOverlay(id){
- lastFocus=document.activeElement;const o=$(id);o.classList.add("open");o.setAttribute("aria-hidden","false");o.removeAttribute("inert");document.body.style.overflow="hidden";Sound.whoosh();
- setTimeout(()=>o.querySelector(".close-btn")?.focus(),60);
-}
-function closeOverlays(){
- $$(".overlay.open").forEach(o=>{o.classList.remove("open");o.setAttribute("aria-hidden","true");o.setAttribute("inert","")});
- document.body.style.overflow="";Sound.click();lastFocus?.focus?.();
-}
-$$("[data-open-ai]").forEach(b=>b.addEventListener("click",()=>openOverlay("#aiOverlay")));
-$$("[data-open-contact]").forEach(b=>b.addEventListener("click",()=>openOverlay("#contactOverlay")));
-$$("[data-close]").forEach(b=>b.addEventListener("click",closeOverlays));
-$$(".overlay").forEach(o=>o.addEventListener("click",e=>{if(e.target===o)closeOverlays()}));
-addEventListener("keydown",e=>{
- if(e.key==="Escape"&&$(".overlay.open"))closeOverlays();
- if(e.key==="Tab"&&$(".overlay.open")){
-  const items=$$(".overlay.open button,.overlay.open a,.overlay.open input").filter(el=>!el.disabled&&el.offsetParent!==null);
-  if(!items.length)return;const first=items[0],last=items[items.length-1];
-  if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}
-  else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}
- }
-});
-$$("[data-expand]").forEach(btn=>btn.addEventListener("click",()=>{
- const card=btn.closest(".project"),open=card.classList.toggle("open");
- btn.setAttribute("aria-expanded",String(open));btn.textContent=translations[lang][open?"closeProject":"expandProject"];
- Sound.whoosh();burst(innerWidth/2,innerHeight*.62,34);
-}));
+/* ---------- GitHub-style grid + canvas field ---------- */
+(()=>{const g=$("#cg");let s=7;const r=()=>(s=(s*16807)%2147483647)/2147483647;for(let i=0;i<26*7;i++){const e=document.createElement("s"),v=r();e.className=v>.93?"a3":v>.8?"a2":v>.55?"a1":"";g.append(e)}})();
+const cv=$("#bg"),x=cv.getContext("2d");let W,H,P=[],pt={x:-999,y:-999},run=!document.hidden;
+function size(){const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;x.setTransform(d,0,0,d,0,0);const n=Math.min(110,Math.floor(W*H/14000));P=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.25,vy:(Math.random()-.5)*.25}));if(RM)draw()}
+function draw(){x.clearRect(0,0,W,H);const a=getComputedStyle(document.documentElement).getPropertyValue("--a").trim()||"#22d3ee";
+ for(const p of P){if(!RM){p.x+=p.vx;p.y+=p.vy;const dx=p.x-pt.x,dy=p.y-pt.y,d=dx*dx+dy*dy;if(d<14400){const f=(1-d/14400)*1.4;p.x+=dx*.02*f*3;p.y+=dy*.02*f*3}if(p.x<0)p.x=W;if(p.x>W)p.x=0;if(p.y<0)p.y=H;if(p.y>H)p.y=0}
+  x.fillStyle=a;x.globalAlpha=.35;x.fillRect(p.x,p.y,1.6,1.6)}
+ x.lineWidth=.5;for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j++){const dx=P[i].x-P[j].x,dy=P[i].y-P[j].y,d=dx*dx+dy*dy;if(d<9000){x.globalAlpha=.12*(1-d/9000);x.strokeStyle=a;x.beginPath();x.moveTo(P[i].x,P[i].y);x.lineTo(P[j].x,P[j].y);x.stroke()}}
+ x.globalAlpha=1}
+function loop(){if(run&&!RM){draw();requestAnimationFrame(loop)}}
+addEventListener("pointermove",e=>{pt.x=e.clientX;pt.y=e.clientY},{passive:true});addEventListener("resize",size);
+document.addEventListener("visibilitychange",()=>{run=!document.hidden;if(run)loop()});size();loop();
 
-/* Reveal and counters */
-const revealIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("visible");revealIO.unobserve(e.target)}}),{threshold:.1,rootMargin:"0px 0px -5% 0px"});
-$$(".reveal").forEach((el,i)=>{el.style.transitionDelay=(i%3)*90+"ms";revealIO.observe(el)});
-const counterIO=new IntersectionObserver(es=>es.forEach(e=>{
- if(!e.isIntersecting)return;counterIO.unobserve(e.target);const target=+e.target.dataset.count,t0=performance.now();
- const tick=t=>{const p=reduced?1:Math.min(1,(t-t0)/1300);e.target.textContent=Math.round(target*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(tick)};
- requestAnimationFrame(tick);
-}),{threshold:.5});
-$$("[data-count]").forEach(el=>counterIO.observe(el));
-
-/* Chapter palette, core camera and scroll progress */
-const chapters=$$(".chapter");let currentChapter=0,pointerX=0,pointerY=0,dragX=0,dragY=0,dragVX=0;
-const coreStates=[
- {x:0,y:0,s:1,r:0},{x:-.34,y:-.08,s:.58,r:55},{x:.36,y:.02,s:.72,r:130},
- {x:-.38,y:.1,s:.5,r:205},{x:0,y:-.04,s:.86,r:285},{x:0,y:.12,s:.62,r:360}
-];
-function updateScene(){
- const max=document.documentElement.scrollHeight-innerHeight;
- const progress=max>0?scrollY/max:0;
- document.documentElement.style.setProperty("--progress",progress.toFixed(4));
- let active=0,best=1e9;
- chapters.forEach((ch,i)=>{const r=ch.getBoundingClientRect(),d=Math.abs(r.top+r.height/2-innerHeight/2);if(d<best){best=d;active=i}});
- if(active!==currentChapter){
-  currentChapter=active;document.body.dataset.chapter=String(active);Sound.setChapter(active);burst(innerWidth/2,innerHeight/2,30);
-  $("#chapterNow").textContent=String(active).padStart(2,"0");$("#chapterName").textContent=chapters[active].dataset.name||"SYSTEM";
- }
- const ch=chapters[active],r=ch.getBoundingClientRect();
- const local=Math.min(1,Math.max(0,(innerHeight*.5-r.top)/Math.max(1,r.height)));
- const a=coreStates[active],b=coreStates[Math.min(coreStates.length-1,active+1)],mix=reduced?0:local;
- const lerp=(u,v)=>u+(v-u)*mix;
- const cx=(lerp(a.x,b.x)*innerWidth)+pointerX*18+dragX;
- const cy=(lerp(a.y,b.y)*innerHeight)+pointerY*14+dragY;
- document.documentElement.style.setProperty("--core-x",cx+"px");
- document.documentElement.style.setProperty("--core-y",cy+"px");
- document.documentElement.style.setProperty("--core-s",lerp(a.s,b.s).toFixed(3));
- document.documentElement.style.setProperty("--core-r",(lerp(a.r,b.r)+progress*80).toFixed(1)+"deg");
- document.documentElement.style.setProperty("--aura-x",(pointerX*90)+"px");
- document.documentElement.style.setProperty("--photo-y",(-progress*46)+"px");
-}
-let scrollQueued=false,lastScrollY=scrollY;
-addEventListener("scroll",()=>{
- if(Math.abs(scrollY-lastScrollY)>90){Sound.scroll();lastScrollY=scrollY}
- if(!scrollQueued){scrollQueued=true;requestAnimationFrame(()=>{updateScene();scrollQueued=false})}
-},{passive:true});
-addEventListener("resize",updateScene);
-
-/* Canvas particles: lightweight, chapter colored, touch reactive */
-const canvas=$("#scene"),ctx2=canvas.getContext("2d");
-let W=0,H=0,particles=[],bursts=[],running=!reduced,lastFrame=0;
-const palette=[["#00d4c8","#c8ff3d","#ffffff"],["#f5c451","#00d4c8","#ffffff"],["#9b7bff","#ff7ad9","#ffffff"],["#ff7ad9","#f5c451","#ffffff"],["#55e68a","#00d4c8","#ffffff"],["#ff8a5c","#c8ff3d","#ffffff"]];
-function resizeCanvas(){
- const dpr=Math.min(devicePixelRatio||1,innerWidth<700?1.25:1.6);
- W=innerWidth;H=innerHeight;canvas.width=W*dpr;canvas.height=H*dpr;ctx2.setTransform(dpr,0,0,dpr,0,0);
- const count=reduced?0:innerWidth<700?58:110;
- particles=Array.from({length:count},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2.1+.4,vx:(Math.random()-.5)*.22,vy:(Math.random()-.5)*.22,a:Math.random()*.65+.18,c:Math.floor(Math.random()*3)}));
-}
-function burst(x,y,n=24){
- if(reduced)return;const colors=palette[currentChapter]||palette[0];
- for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,s=Math.random()*3.4+.6;
- bursts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:1,r:Math.random()*2.6+.7,c:colors[i%colors.length]})}
-}
-function draw(t){
- if(!running)return;
- if(t-lastFrame>16){
-  lastFrame=t;ctx2.clearRect(0,0,W,H);const colors=palette[currentChapter]||palette[0];
-  const cx=W/2+(parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--core-x"))||0);
-  const cy=H/2+(parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--core-y"))||0);
-  for(const p of particles){
-   const dx=cx-p.x,dy=cy-p.y,d=Math.hypot(dx,dy)||1;
-   p.vx+=dx/d*.0035;p.vy+=dy/d*.0035;p.vx*=.985;p.vy*=.985;p.x+=p.vx;p.y+=p.vy;
-   if(p.x<-20)p.x=W+20;if(p.x>W+20)p.x=-20;if(p.y<-20)p.y=H+20;if(p.y>H+20)p.y=-20;
-   ctx2.globalAlpha=p.a;ctx2.fillStyle=colors[p.c];ctx2.beginPath();ctx2.arc(p.x,p.y,p.r,0,Math.PI*2);ctx2.fill();
-   if(d<230){ctx2.globalAlpha=(1-d/230)*.16;ctx2.strokeStyle=colors[p.c];ctx2.beginPath();ctx2.moveTo(p.x,p.y);ctx2.lineTo(cx,cy);ctx2.stroke()}
-  }
-  bursts=bursts.filter(b=>b.life>0);
-  for(const b of bursts){b.x+=b.vx;b.y+=b.vy;b.vx*=.94;b.vy*=.94;b.life-=.018;ctx2.globalAlpha=Math.max(0,b.life);ctx2.fillStyle=b.c;ctx2.beginPath();ctx2.arc(b.x,b.y,b.r,0,Math.PI*2);ctx2.fill()}
-  ctx2.globalAlpha=1;
- }
- requestAnimationFrame(draw);
-}
-resizeCanvas();addEventListener("resize",resizeCanvas);
-if(running)requestAnimationFrame(draw);
-document.addEventListener("visibilitychange",()=>{running=!reduced&&!document.hidden;if(running)requestAnimationFrame(draw)});
-
-/* Pointer, touch drag core, magnetic and cursor */
-const core=$("#core");let dragging=false,startX=0,startY=0,baseDragX=0,baseDragY=0;
-core.addEventListener("pointerdown",e=>{dragging=true;startX=e.clientX;startY=e.clientY;baseDragX=dragX;baseDragY=dragY;core.setPointerCapture?.(e.pointerId);burst(e.clientX,e.clientY,18);Sound.snap()});
-core.addEventListener("pointermove",e=>{
- if(!dragging)return;const nx=baseDragX+(e.clientX-startX),ny=baseDragY+(e.clientY-startY);
- dragVX=nx-dragX;dragX=Math.max(-innerWidth*.38,Math.min(innerWidth*.38,nx));dragY=Math.max(-innerHeight*.3,Math.min(innerHeight*.3,ny));
- if(Math.abs(dragVX)>7)Sound.drag(dragVX);updateScene();
-});
-const endDrag=()=>{if(!dragging)return;dragging=false;Sound.snap();burst(innerWidth/2+dragX,innerHeight/2+dragY,28);
- const spring=()=>{dragX*=.86;dragY*=.86;updateScene();if(Math.abs(dragX)>1||Math.abs(dragY)>1)requestAnimationFrame(spring);else{dragX=0;dragY=0;updateScene()}};spring()};
-core.addEventListener("pointerup",endDrag);core.addEventListener("pointercancel",endDrag);
-addEventListener("pointermove",e=>{
- pointerX=(e.clientX/innerWidth-.5)*2;pointerY=(e.clientY/innerHeight-.5)*2;
- if(!scrollQueued){scrollQueued=true;requestAnimationFrame(()=>{updateScene();scrollQueued=false})}
- if(e.pointerType==="touch"&&Math.random()<.24)burst(e.clientX,e.clientY,2);
-},{passive:true});
-addEventListener("pointerdown",e=>burst(e.clientX,e.clientY,12),{passive:true});
-$$("a,button,.project,.node-card,.skill").forEach(el=>{
- el.addEventListener("pointerenter",()=>{document.body.classList.add("cursor-hot");Sound.hover()});
- el.addEventListener("pointerleave",()=>document.body.classList.remove("cursor-hot"));
-});
-$$("a,button").forEach(el=>el.addEventListener("click",()=>{if(el.id!=="soundToggle")Sound.click()}));
-if(fine&&!reduced){
- document.body.classList.add("cursor-on");
- const dot=$(".cursor"),ring=$(".cursor-ring");let mx=innerWidth/2,my=innerHeight/2,rx=mx,ry=my;
- addEventListener("pointermove",e=>{mx=e.clientX;my=e.clientY;dot.style.transform=`translate(${mx-3.5}px,${my-3.5}px)`},{passive:true});
- (function cursorLoop(){rx+=(mx-rx)*.16;ry+=(my-ry)*.16;const s=ring.offsetWidth/2;ring.style.transform=`translate(${rx-s}px,${ry-s}px)`;requestAnimationFrame(cursorLoop)})();
- $$(".magnetic").forEach(el=>{
-  el.addEventListener("pointermove",e=>{const r=el.getBoundingClientRect(),x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2;el.style.transform=`translate(${x*.18}px,${y*.24}px)`});
-  el.addEventListener("pointerleave",()=>{el.style.transform="";Sound.snap()});
- });
- $$(".project,.node-card").forEach(card=>{
-  card.addEventListener("pointermove",e=>{const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
-   card.style.transform=`perspective(1100px) rotateY(${x*7}deg) rotateX(${-y*6}deg) translateY(-4px)`});
-  card.addEventListener("pointerleave",()=>card.style.transform="");
- });
-}
-updateScene();
+/* ---------- AI sheet ---------- */
+const sh=$("#sheet"),log=$("#log");let last=null,busy=false;
+function msg(t,w,instant){const m=document.createElement("div");m.className="m "+w;log.append(m);if(w==="u"||instant||RM){m.textContent=t;log.scrollTop=log.scrollHeight;return Promise.resolve()}
+ return new Promise(res=>{let i=0;const id=setInterval(()=>{i+=2;m.textContent=t.slice(0,i);if(i%4===0)S.blip();log.scrollTop=log.scrollHeight;if(i>=t.length){clearInterval(id);m.textContent=t;S.chime();res()}},16)})}
+function open(){last=document.activeElement;sh.classList.add("open");$("#fab").classList.remove("show");S.whoosh();$("#q").focus();document.body.style.overflow="hidden"}
+function close(){sh.classList.remove("open");document.body.style.overflow="";(last||document.body).focus?.();dispatchEvent(new Event("scroll"))}
+$("#askBtn").onclick=$("#askBtn2").onclick=$("#fab").onclick=open;$("#x").onclick=close;
+sh.addEventListener("keydown",e=>{if(e.key==="Escape")close();if(e.key==="Tab"){const f=$$("button,input",sh).filter(n=>n.offsetParent);const a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
+function local(q){const d=T[lang];for(const [k,a] of d.kb)if(new RegExp(k,"i").test(q))return a;return d.fb}
+async function ask(q){q=q.trim().slice(0,300);if(!q||busy)return;busy=true;log.dataset.started=1;$("#sug").style.display="none";await msg(q,"u");S.click();let a;
+ try{const c=new AbortController(),t=setTimeout(()=>c.abort(),9000);const r=await fetch(AI_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:q,lang}),signal:c.signal});clearTimeout(t);if(!r.ok)throw 0;const j=await r.json();a=String(j.reply||j.answer||"");if(!a)throw 0}catch(e){a=local(q)}
+ await msg(a,"b");busy=false}
+$("#f").onsubmit=e=>{e.preventDefault();const i=$("#q"),v=i.value;i.value="";ask(v)};
+$("#q").addEventListener("input",()=>S.blip());
+setLang(lang);
 })();
 </script>
 </body>
